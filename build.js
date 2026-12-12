@@ -603,6 +603,36 @@ function cleanInline(t) {
   return t.replace(/\{([^{}|]+)\s*\|\s*[^{}]+\}/g, "$1").replace(/\(\(([^()]+)\)\)/g, "$1");
 }
 
+function bodyClasses(b) {
+  const c = b.classes;
+  if (Array.isArray(c)) return c;
+  if (typeof c === "string") return c.split(/[ ,]+/).filter(Boolean);
+  return [];
+}
+const WITNESS_LABEL = { "codex-ii": "Codex II", "codex-iv": "Codex IV", "berlin-codex": "Berlin Codex", "codex-iii": "Codex III" };
+function renderZinnerJohn(j, mode) {
+  // mode: "all" (full synoptic, II,1) | "short" (Codex III, III,1) | "long" (Codex IV, IV,1)
+  const order = ["codex-ii", "codex-iv", "berlin-codex", "codex-iii"];
+  let out = "";
+  j.chapters.forEach(c => {
+    if (c.title) out += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + esc(cleanInline(c.title)) + "</b></font></p>\n";
+    const rank = cl => Math.min(...cl.map(k => { const i = order.indexOf(k); return i < 0 ? 9 : i; }));
+    const bodies = (c.bodies || []).map(b => ({ b, cl: bodyClasses(b) }))
+      .filter(x => mode === "all" ? true : mode === "short" ? x.cl.includes("codex-iii") : x.cl.includes("codex-iv") || x.cl.includes("codex-ii"))
+      .sort((x, y) => rank(x.cl) - rank(y.cl));
+    const showLabels = mode === "all" && bodies.length > 1;
+    for (const { b, cl } of bodies) {
+      if (showLabels)
+        out += "<p><font size=\"3\" color=\"#800000\"><i>Witness: " + esc(cl.map(k => WITNESS_LABEL[k] || k).join(" + ")) + "</i></font></p>\n";
+      for (const line of (b.body || [])) {
+        if (!line.trim()) continue;
+        out += "<p><font size=\"4\">" + zinnerLine(line) + "</font></p>\n";
+      }
+    }
+  });
+  return out;
+}
+
 async function buildNH() {
   const lkDir = path.join(SRC, "nhlk");
   mkdirp(lkDir);
@@ -618,25 +648,40 @@ async function buildNH() {
     indexRows += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + cname + "</b></font><br>\n<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\">\n";
     for (const [sigla, title, lkFile, richFile] of list) {
       const slug = sigla.replace(",", "").toLowerCase();
-      if (lkFile === "PLACEHOLDER_APOCRYPHON_OF_JOHN" || lkFile === "PLACEHOLDER_FORMS_OF_PRAYER") {
-        const isApJ = lkFile === "PLACEHOLDER_APOCRYPHON_OF_JOHN";
+      // Apocryphon of John: synoptic Zinner JSON (public domain)
+      if (lkFile === "PLACEHOLDER_APOCRYPHON_OF_JOHN") {
+        const jp = path.join(SRC, "nh", "zj-john.json");
+        if (fs.existsSync(jp)) {
+          const j = JSON.parse(fs.readFileSync(jp, "utf8"));
+          const mode = sigla === "III,1" ? "short" : sigla === "IV,1" ? "long" : "all";
+          const main = renderZinnerJohn(j, mode);
+          const intro = {
+            all: "The complete synoptic translation: the long version as copied in Codices II and IV, set beside the Berlin Codex copy and the damaged shorter copy of Codex III, so every bracketed gap in one witness stands beside the whole words of another.",
+            short: "The shorter recension of the Secret Book of John, from Nag Hammadi Codex III (the most damaged of the four copies), in the public-domain translation of Samuel Zinner. The complete longer version is at II,1.",
+            long: "The long version of the Secret Book of John as found in Nag Hammadi Codex IV, virtually identical to Codex II with minor variations, in the public-domain translation of Samuel Zinner."
+          }[mode];
+          const html = page(title + " - Nag Hammadi Library (" + sigla + ")",
+            "<center><font size=\"6\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font><br>" +
+            "<font size=\"2\" face=\"Times New Roman\">Nag Hammadi Codex " + num + ", tractate " + sigla + "</font></center>\n" +
+            "<hr noshade size=\"1\">\n" +
+            "<p><font size=\"2\" face=\"Times New Roman\"><i>English translation from the Coptic by Samuel Zinner, edited by Mark M. Mattison, committed to the public domain. " + esc(intro) + "</i></font></p>\n" +
+            "<hr noshade size=\"1\">\n" + main,
+            navBar("../../"), "../../");
+          fs.writeFileSync(path.join(txtDir, slug + ".html"), localiseImages(html, "../coptic/images/"));
+          indexRows += "<tr><td valign=\"top\"><font size=\"3\">" + sigla + "</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"texts/" + slug + ".html\">" + esc(title) + "</a></font></td></tr>\n";
+          done++;
+          continue;
+        }
+      }
+      if (lkFile === "PLACEHOLDER_FORMS_OF_PRAYER") {
         const html = page(title + " - Nag Hammadi Library (" + sigla + ")",
           "<center><font size=\"6\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font><br>" +
           "<font size=\"2\" face=\"Times New Roman\">Nag Hammadi Codex " + num + ", tractate " + sigla + "</font></center>\n" +
           "<hr noshade size=\"1\">\n" +
-          (isApJ ?
-            "<p><font size=\"4\" face=\"Times New Roman\">This is the flagship gnostic scripture: the book the Savior revealed to John concerning the incomprehensible and invisible Spirit, the Barbelo-Aeon, the First Man, and the fall of Sophia. Four ancient copies survive: three in the Nag Hammadi codices (II,1 long version, III,1 short version, IV,1 revised version) and one in the Berlin Codex. Each copy is torn where the others are whole, so the four are read together.</font></p>\n" +
-            "<p><font size=\"4\" face=\"Times New Roman\">The public-domain English translation of Samuel Zinner, \"The Secret Writing According to John: a Public Domain Synoptic Translation\" (edited by Mark M. Mattison), is published by its editors at:</font></p>\n" +
-            "<p><font size=\"4\"><a href=\"https://www.academia.edu/127214950/The_Secret_Writing_According_to_John_A_Public_Domain_Synoptic_Translation\">academia.edu: The Secret Writing According to John</a> &mdash; Samuel Zinner, public domain</font></p>\n" +
-            "<p><font size=\"4\">Read online: the Waldstein &amp; Wisse synopsis, edited by Lance Owens for the Gnostic Society Library: " +
-            "<a href=\"http://gnosis.org/naghamm/apocjn-long.html\">gnosis.org: long version (II,1/IV,1)</a> and " +
-            "<a href=\"http://gnosis.org/naghamm/apocjn-short.html\">short version (III,1/Berlin)</a> " +
-            "<font size=\"2\" color=\"#800000\">(translation copyright its author, free to read at that address)</font></font></p>\n" +
-            "<p><font size=\"2\" face=\"Times New Roman\">It is not mirrored here because the hosting page blocks automated copying. When a text copy is obtained it will be built into this section by build.js like every other tractate. Manuscript photographs of all four copies: <a href=\"https://ccdl.claremont.edu/digital/collection/nha\">Claremont Nag Hammadi Archive</a>.</font></p>" :
-            "<p><font size=\"4\" face=\"Times New Roman\">Codex XII leaf 2 held fragments of a \"Forms of Prayer\" text, badly burned and torn; only a handful of lines survive, printed in the scholarly edition of Codex XII (Bahnsen/Jacobs, Nag Hammadi Studies 13, Brill 1980). The complete parallel prayer-text of the same tradition is the Trimorphic Protennoia, <a href=\"xiii1.html\">readable here (XIII,1)</a>.</font></p>"),
+          "<p><font size=\"4\" face=\"Times New Roman\">Codex XII leaf 2 held fragments of a \"Forms of Prayer\" text, badly burned and torn; only a handful of lines survive, printed in the scholarly edition of Codex XII (Bahnsen/Jacobs, Nag Hammadi Studies 13, Brill 1980). The complete parallel prayer-text of the same tradition is the Trimorphic Protennoia, <a href=\"xiii1.html\">readable here (XIII,1)</a>.</font></p>",
           navBar("../../"), "../../");
         fs.writeFileSync(path.join(txtDir, slug + ".html"), html);
-        indexRows += "<tr><td valign=\"top\"><font size=\"3\">" + sigla + "</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"texts/" + slug + ".html\">" + esc(title) + "</a></font>" + (isApJ ? " <font size=\"2\" color=\"#800000\"><i>(PD translation hosted externally)</i></font>" : "") + "</font></td></tr>\n";
+        indexRows += "<tr><td valign=\"top\"><font size=\"3\">" + sigla + "</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"texts/" + slug + ".html\">" + esc(title) + "</a></font></td></tr>\n";
         continue;
       }
       if (!cache[lkFile]) {
@@ -1078,7 +1123,7 @@ function buildEvidence() {
     "which codex witness it translates, the translator's name, and the SHA-256 fingerprint of the source file at translation time. The table below is generated from that metadata, not typed by hand.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>4. The codex colophons.</b> Ancient books end by naming themselves. The closing lines of each tractate (shown below, where preserved) " +
     "match the titles handed down in the standard scholarly editions (the Nag Hammadi Studies series, Brill, and the French critical edition at naghammadi.org).</font></p>\n" +
-    "<p><font size=\"4\" face=\"Times New Roman\"><b>Is the translation itself reputable?</b> Samuel Zinner holds a Ph.D. from the University of Nebraska-Lincoln (2002) with eighteen credit hours of graduate Greek plus Coptic text work, has served as a peer-review referee for academic journals, and published his monograph <i>The Gospel of Thomas: In the Light of Early Jewish, Christian and Islamic Esoteric Trajectories</i> (Matheson Trust, 2011) with articles in journals such as <i>Holocaust and Genocide Studies</i> (Oxford University Press). His Nag Hammadi work was edited by Mark M. Mattison, editor of the Other Gospels research site, with the explicit purpose above: a translation free enough for anyone to copy. Where his rendering differs from the standard scholarly ones (for example, \"he wrote them, even Judah the Twin\" for the Coptic of Thomas 1, where Lambdin wrote \"Didymos Judas Thomas wrote them down\"), it is not error: the Coptic is genuinely ambiguous, and Zinner prints such choices openly with notes. Compare any passage against the manuscript photographs on this site: the translation follows the ink.</font></p>\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\"><b>Is the translation itself reputable?</b> Samuel Zinner holds a Ph.D. from the University of Nebraska-Lincoln (2002) with eighteen credit hours of graduate Greek plus Coptic text work, has served as a peer-review referee for academic journals, and published his monograph <i>The Gospel of Thomas: In the Light of Early Jewish, Christian and Islamic Esoteric Trajectories</i> (Matheson Trust, 2011). His Nag Hammadi work was edited by Mark M. Mattison, editor of the Other Gospels research site, with the explicit purpose above: a translation free enough for anyone to copy. Where his rendering differs from the standard scholarly ones (for example, \"he wrote them, even Judah the Twin\" for the Coptic of Thomas 1, where Lambdin wrote \"Didymos Judas Thomas wrote them down\"), it is not error: the Coptic is genuinely ambiguous, and Zinner prints such choices openly with notes. Compare any passage against the manuscript photographs on this site: the translation follows the ink.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>5. Torn pages.</b> The brackets [ . . . ] you see throughout are honest scholarship, not gaps in this copy: the manuscripts are damaged. " +
     "Where one codex is torn, another copy of the same book fills the hole (the Apocryphon of John survives in four copies, the First Apocalypse of James in three, Eugnostos in two). " +
     "The facsimile galleries show the actual damaged leaves.</font></p>\n" +
@@ -1138,4 +1183,4 @@ async function main() {
 }
 // =========================================================
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { cleanEn, lkSegments, renderZinnerChapters, zinnerLine, esc, CODEX, LK_REPO, APO, parseApocryphaTxt, italics, psBody, psTransform, navBar, splitTitle, cleanInline };
+module.exports = { cleanEn, lkSegments, renderZinnerChapters, zinnerLine, esc, CODEX, LK_REPO, APO, parseApocryphaTxt, italics, psBody, psTransform, navBar, splitTitle, cleanInline, renderZinnerJohn };

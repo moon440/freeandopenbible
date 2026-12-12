@@ -173,13 +173,31 @@ let fails = 0, units = 0, pages = 0;
 
 // ---------- NH Zinner JSON ----------
 {
-  const pairs = [["zj-thomas.json", "ii2"], ["zj-philip.json", "ii3"], ["zj-truth.json", "i3"], ["zj-plato.json", "vi5"]];
-  for (const [jf, slug] of pairs) {
+  const pairs = [["zj-thomas.json", "ii2", null], ["zj-philip.json", "ii3", null], ["zj-truth.json", "i3", null], ["zj-plato.json", "vi5", null],
+    ["zj-john.json", "ii1", "all"], ["zj-john.json", "iii1", "short"], ["zj-john.json", "iv1", "long"]];
+  const WL = { "codex-ii": "Codex II", "codex-iv": "Codex IV", "berlin-codex": "Berlin Codex", "codex-iii": "Codex III" };
+  for (const [jf, slug, mode] of pairs) {
     const j = JSON.parse(fs.readFileSync(SRC + "/nh/" + jf, "utf8"));
     const arr = [];
-    for (const c of j.chapters) {
-      if (c.title) arr.push(B.cleanInline(c.title));
-      for (const line of (c.body || [])) arr.push(B.zinnerLine(line));
+    if (mode) {
+      const order = ["codex-ii", "codex-iv", "berlin-codex", "codex-iii"];
+      const rank = cl => Math.min(...cl.map(k => { const i = order.indexOf(k); return i < 0 ? 9 : i; }));
+      const bodyClasses = b => Array.isArray(b.classes) ? b.classes : (typeof b.classes === "string" ? b.classes.split(/[ ,]+/).filter(Boolean) : []);
+      for (const c of j.chapters) {
+        if (c.title) arr.push(B.cleanInline(c.title));
+        const bodies = (c.bodies || []).map(b => ({ b, cl: bodyClasses(b) }))
+          .filter(x => mode === "all" ? true : mode === "short" ? x.cl.includes("codex-iii") : x.cl.includes("codex-iv") || x.cl.includes("codex-ii"))
+          .sort((x, y) => rank(x.cl) - rank(y.cl));
+        for (const { b, cl } of bodies) {
+          if (mode === "all" && bodies.length > 1) arr.push("Witness: " + cl.map(k => WL[k] || k).join(" + "));
+          for (const line of (b.body || [])) if (line.trim()) arr.push(B.zinnerLine(line));
+        }
+      }
+    } else {
+      for (const c of j.chapters) {
+        if (c.title) arr.push(B.cleanInline(c.title));
+        for (const line of (c.body || [])) arr.push(B.zinnerLine(line));
+      }
     }
     const html = fs.readFileSync(SITE + "/nag-hammadi/texts/" + slug + ".html", "utf8");
     pages++;
@@ -187,8 +205,8 @@ let fails = 0, units = 0, pages = 0;
     else {
       // include the LK appendix units on the same page so removal is complete
       const lkFor = { ii2: "NHC_II_2_GOSPEL_OF_THOMAS_FR_LK.md", ii3: "NHC_II_3_GOSPEL_OF_PHILIP_FR_LK.md", i3: "NHC_I_3_GOSPEL_OF_TRUTH_FR_LK.md", vi5: "NHC_VI_5_PLATOS_REPUBLIC_FR_LK.md" }[slug];
-      const lkUnits = lkFor ? B.lkSegments(fs.readFileSync(SRC + "/nhlk/" + lkFor, "utf8")).map(s => B.cleanEn(s.en)) : [];
-      if (!leftoverCheck(html, arr.concat(lkUnits), "ZJ " + slug, "full translation by samuel zinner edited mark m mattison " + ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || ""))) { fails++; }
+      const lkUnits = lkFor && fs.existsSync(SRC + "/nhlk/" + lkFor) ? B.lkSegments(fs.readFileSync(SRC + "/nhlk/" + lkFor, "utf8")).map(s => B.cleanEn(s.en)) : [];
+      if (!leftoverCheck(html, arr.concat(lkUnits), "ZJ " + slug, "full translation by samuel zinner edited mark m mattison witness codex ii iv berlin iii english from coptic committed public domain red p n marks page numbers manuscript nag hammadi tractate the synoptic complete longer shorter version as found in virtually identical minor variations most damaged copy readable here secret book john four copies copied and set beside so every bracketed gap in one witness stands whole words of another long revision this flagship gnostic scripture savior revealed concerning incomprehensible invisible spirit barbelo aeon first man fall sophia each torn where others are read together " + ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || ""))) { fails++; }
     }
     units += arr.length;
   }
@@ -221,7 +239,7 @@ let fails = 0, units = 0, pages = 0;
     const html = fs.readFileSync(SITE + "/nag-hammadi/coptic/gospel-of-thomas.html", "utf8");
     pages++;
     if (!monotonicFind(stream(html), arr, "COPT thomas")) { cf++; fails++; }
-    else leftoverCheck(html, arr, "COPT thomas", "gospel thomas coptic sahidic codex ii pages 32 41 to written were ad 340 the in about that brackets follow editor gap manuscript supplied reading scribal error boxes appear letters install font antinoou scriptorium english side need special transcription from open corpus cc by photographs every leaf sit manuscript gallery this site");
+    else if (!leftoverCheck(html, arr, "COPT thomas", "gospel of thomas coptic text sahidi sahidic codex ii pages 32 to 41 the codices were written in about ad 340 brackets follow editor gap manuscript supplied reading scribal error if boxes appear instead letters install font antinoou free from scriptorium english need no special transcription open corpus cc by photographs every leaf sit gallery this site")) { cf++; fails++; }
   }
   for (const xf of fs.readdirSync(SRC + "/pscopt")) {
     const x = fs.readFileSync(SRC + "/pscopt/" + xf, "utf8");
