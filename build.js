@@ -485,17 +485,28 @@ function collectFacsimiles(slug, texts) {
 
 function cleanEn(en) {
   let t = esc(en);
-  // strip ALL footnote apparatus variants that leaked from the markdown export
+  // strip footnote backlinks first
   t = t.replace(/\[?(\\?\[?\d+\\?\]?)\]?\(#_ftn[a-z]*\d*\)/g, "");
   t = t.replace(/\(#_ftn[a-z]*\d*\)/g, "");
-  // markdown page links: [[13](claremont)] or [[A](claremont)] -> tiny red codex page link
-  t = t.replace(/\[([^\]\[]*(?:\[\d+\])?)\]\((https:\/\/ccdl\.claremont\.edu[^)]+)\)/g,
-    function (whole, label, url) {
-      const plain = label.replace(/[*\[\]]/g, "").trim();
-      return ' <a href="' + url + '" target="_blank"><font size="1" color="#800000">[p.' + plain + ']</font></a> ';
-    });
-  t = t.replace(/\[\[\*\*(\d+)\*\*\]\((https:[^)]+)\)\]/g, ' <a href="$2" target="_blank"><font size="1" color="#800000">[p.$1]</font></a> ');
-  t = t.replace(/\[\[\*\*(\d+)\*\*\]\([^)]*\)\]/g, ' <font size="1" color="#800000">[p.$1]</font> ');
+  // markdown page-marker links BEFORE bold conversion: [[**13**](url)], [[A](url)], [[<b>46</b>\]](url)
+  t = t.replace(/\[\[([^\]]*?)\\?\]\]\((https?:\/\/[^)]+)\)/g, function (whole, label, url) {
+    const plain = label.replace(/<[^>]+>/g, "").replace(/[*\[\]\\]/g, "").trim();
+    if (/ccdl\.claremont\.edu/.test(url)) {
+      const id = (url.match(/(?:\/id\/|image\/nha\/)(\d+)/) || [])[1];
+      if (id) return ' <a href="../coptic/images/' + id + '.jpg" target="_blank"><font size="1" color="#800000">[p.' + plain + ']</font></a> ';
+    }
+    return ' <font size="1" color="#800000">[' + plain + ']</font> ';
+  });
+  // remaining simple markdown links: keep the label, drop the target
+  t = t.replace(/\[([^\]\[]{1,40}?)\]\((?:https?:\/\/[^)]+|#[^)]*)\)/g, function (m, label) {
+    return label.replace(/<[^>]+>/g, "").replace(/[*\\\[\]]/g, "").trim();
+  });
+  // markdown escape leftovers
+  t = t.replace(/\[\\?\]\]\((https?:\/\/[^)]+)\)/g, function (m, url) {
+    const id = (url.match(/(?:\/id\/|image\/nha\/)(\d+)/) || [])[1];
+    return id ? ' <a href="../coptic/images/' + id + '.jpg" target="_blank"><font size="1" color="#800000">[codex]</font></a> ' : " ";
+  });
+  t = t.replace(/\\\[/g, "[").replace(/\\\]/g, "]");
   t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   t = t.replace(/(^|[\s(])\*([^*\n]{2,200}?)\*($|[\s).,;:?])/g, "$1<i>$2</i>$3");
   t = t.replace(/\\?\[(\d+)\\?\]/g, "<font size=\"1\" color=\"#800000\">[$1]</font>");
@@ -509,13 +520,13 @@ function renderZinnerChapters(json) {
     if (c.title) out += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + esc(cleanInline(c.title)) + "</b></font></p>\n";
     (c.body || []).forEach(line => {
       let t = line;
-      t = t.replace(/\u00ab(\d+)\|(\d+)\/default\.jpg\u00bb/g, ' <a href="' + CCDL + '$2/default.jpg" target="_blank"><font size="1" color="#800000">[p.$1]</font></a> ');
+      t = esc(t);
+      t = t.replace(/\u00ab(\d+)\|(\d+)\/default\.jpg\u00bb/g, ' <a href="../coptic/images/$2.jpg" target="_blank"><font size="1" color="#800000">[p.$1]</font></a> ');
       for (let pass = 0; pass < 3; pass++) t = t.replace(/\{([^{}|]*?):(\d+)\}/g, "$1");  // {word:note} -> word (handles nesting)
       t = t.replace(/\{([^{}|]+)\s*\|\s*[^{}]+\}/g, "$1");   // {Thomas 2 | /thomas/#2} -> Thomas 2
       t = t.replace(/\{\s*\d*\s*\}/g, "");                    // any leftover bare braces
+      t = t.replace(/&lt;r&gt;|&lt;\/r&gt;/g, "");
       t = t.replace(/\(\(([^()]+)\)\)/g, "<i>$1</i>");        // ((coptic translit))
-      t = t.replace(/<\/?r>/g, "");
-      t = esc(t);
       t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
       t = t.replace(/\[(\d+)\](?!\()/g, "");                  // orphan note refs
       out += "<p><font size=\"4\">" + t + "</font></p>\n";
@@ -744,6 +755,26 @@ function buildHome() {
   fs.writeFileSync(path.join(OUT, "index.html"), html);
 }
 
+// strips gnosis.org page furniture (banner, nav, promos) — keeps all book text
+function psBody(s) {
+  let b0 = s.search(/<body[^>]*>/i); b0 = b0 < 0 ? 0 : s.indexOf(">", b0) + 1;
+  let end = s.search(/<\/BODY>/i);
+  let body = s.slice(b0, end < 0 ? s.length : end);
+  body = body.replace(/<link[^>]*>/gi, "");
+  body = body.replace(/<img[^>]*GnosticSocietyLibrary[^>]*>/gi, "");
+  body = body.replace(/<p[^>]*>\s*(<br>)?\s*<\/p>/gi, "");
+  body = body.replace(/<CENTER>\s*(<p[^>]*>\s*(<br>)?\s*<\/p>)*\s*(<p><font size="\+2">[\s\S]*?)?<hr>/i, "<hr>");
+  body = body.replace(/<A HREF="index\.htm">Index<\/A>[^<]*&nbsp;\s*/gi, "");
+  body = body.replace(/<A HREF="ps\d{3}\.htm">Previous<\/A>[^<]*&nbsp;\s*/gi, "");
+  body = body.replace(/<A HREF="ps\d{3}\.htm">Next[^<]*<\/A>/gi, "");
+  body = body.replace(/<p><HR>\s*<CENTER>\s*<A HREF="ps\d{3}\.htm">Next[^<]*<\/A>\s*<\/CENTER>/gi, "");
+  body = body.replace(/<p[^>]*align="center"[^>]*>\s*<A HREF="http:\/\/gnosis\.org[^>]*>[\s\S]*?<\/A>\s*<\/p>/gi, "");
+  body = body.replace(/<p[^>]*>\s*<A[^>]*HREF="https?:\/\/[^"]*"[^>]*>[\s\S]*?<\/A>\s*<\/p>/gi, "");
+  body = body.replace(/<\/?CENTER>/gi, "");
+  body = body.replace(/<A[^>]*HREF="https?:\/\/[^"]*"[^>]*>([\s\S]*?)<\/A>/gi, "$1");
+  return body;
+}
+
 // =========================================================
 // PART 2c — PISTIS SOPHIA (Askew Codex; Mead 1921 English + Coptic)
 // =========================================================
@@ -769,20 +800,12 @@ function buildPistisSophia() {
     let s = fs.readFileSync(path.join(psSrc, f), "utf8");
     const titleFull = ((s.match(/<TITLE>([^<]*)<\/TITLE>/i) || [])[1] || f).trim();
     const title = titleFull.replace(/^Pistis Sophia:\s*/, "");
-    // body slice
-    let b0 = s.search(/<body[^>]*>/i); b0 = b0 < 0 ? 0 : s.indexOf(">", b0) + 1;
-    let body = s.slice(b0, s.search(/<\/BODY>/i) < 0 ? s.length : s.search(/<\/BODY>/i));
-    body = body.replace(/<link[^>]*>/gi, "");
-    // drop the Gnostic Society banner image + its CENTER
-    body = body.replace(/<img[^>]*GnosticSocietyLibrary[^>]*>/gi, "");
-    body = body.replace(/<p[^>]*>\s*(<br>)?\s*<\/p>/gi, "");
-    body = body.replace(/<CENTER>\s*(<p[^>]*>\s*(<br>)?\s*<\/p>)*\s*(<p><font size="\+2">[\s\S]*?)?<hr>/i, "<hr>");
-    // drop nav block: Index/Previous/Next anchors and following hr
-    body = body.replace(/<A HREF="index\.htm">Index<\/A>[^<]*&nbsp;\s*/gi, "");
-    body = body.replace(/<A HREF="ps\d{3}\.htm">Previous<\/A>[^<]*&nbsp;\s*/gi, "");
-    body = body.replace(/<A HREF="ps\d{3}\.htm">Next[^<]*<\/A>/gi, "");
-    body = body.replace(/<p><HR>\s*<CENTER>\s*<A HREF="ps\d{3}\.htm">Next[^<]*<\/A>\s*<\/CENTER>/gi, "");
-    body = body.replace(/<p[^>]*align="center"[^>]*>\s*<A HREF="http:\/\/gnosis\.org[^>]*>[\s\S]*?<\/A>\s*<\/p>/gi, "");
+    let body = psBody(s);
+    // drop external promo links (amazon/gnosis book buttons) and orphan CENTER close
+    body = body.replace(/<p[^>]*>\s*<A[^>]*HREF="https?:\/\/[^"]*"[^>]*>[\s\S]*?<\/A>\s*<\/p>/gi, "");
+    body = body.replace(/<\/?CENTER>/gi, "");
+    // remaining external anchors: keep text, drop link
+    body = body.replace(/<A[^>]*HREF="https?:\/\/[^"]*"[^>]*>([\s\S]*?)<\/A>/gi, "$1");
     // margnotes
     body = body.replace(/<span class="margnote">([\s\S]*?)<\/span>/gi,
       (m, note) => '<font size="2" color="#006600"><i>' + note.replace(/<\/?FONT[^>]*>/gi, "") + "</i></font><br>");
@@ -915,4 +938,6 @@ async function main() {
   console.log("Pistis Sophia pages:", ps.pages, "coptic:", ps.coptic);
   console.log("Site written to", OUT);
 }
-main().catch(e => { console.error(e); process.exit(1); });
+// =========================================================
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+module.exports = { cleanEn, lkSegments, renderZinnerChapters, esc, CODEX, LK_REPO, APO, parseApocryphaTxt, italics, psBody };
