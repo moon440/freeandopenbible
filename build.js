@@ -1,0 +1,913 @@
+// build.js — regenerates the whole site (KJV Pure Cambridge + Apocrypha + Nag Hammadi library)
+// Run:  node build.js     (needs internet only the first time, for the downloads)
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const https = require("https");
+
+const ROOT = __dirname;
+const SRC = path.join(ROOT, "_src");
+const OUT = path.join(ROOT, "site");
+const NL = "\r\n";
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function mkdirp(p) { fs.mkdirSync(p, { recursive: true }); }
+
+// ---------- retro page template ----------
+function page(title, body, nav) {
+  return (
+    "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\">" + NL +
+    "<html>" + NL + "<head>" + NL +
+    "<title>" + esc(title) + "</title>" + NL +
+    "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">" + NL +
+    "</head>" + NL +
+    "<body bgcolor=\"#FFFFFF\" text=\"#000000\" link=\"#0000EE\" vlink=\"#551A8B\" alink=\"#FF0000\">" + NL +
+    (nav || "") + NL + body + NL +
+    "<hr noshade size=\"1\">" + NL +
+    "<p><font size=\"2\" face=\"Times New Roman\">King James Bible &amp; Nag Hammadi Library. A private offline reading room.<br>" +
+    "No JavaScript. No cookies. Nothing to install.<br>" +
+    "Last updated 12 December 2026.</font></p>" + NL +
+    "</body></html>" + NL
+  );
+}
+
+// relHome = path from current page up to site root, WITH trailing slash
+function navBar(relHome) {
+  return (
+    "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\" width=\"100%\"><tr>" +
+    "<td bgcolor=\"#EEEEEE\"><font size=\"2\" face=\"Times New Roman\">[" +
+    "<a href=\"" + relHome + "index.html\">Home</a>] &nbsp; [" +
+    "<a href=\"" + relHome + "bible/index.html\">King James Bible</a>] &nbsp; [" +
+    "<a href=\"" + relHome + "apocrypha/index.html\">Apocrypha</a>] &nbsp; [" +
+    "<a href=\"" + relHome + "nag-hammadi/index.html\">Nag Hammadi Library</a>] &nbsp; [" +
+    "<a href=\"" + relHome + "pistis-sophia/index.html\">Pistis Sophia</a>]" +
+    "</font></td></tr></table>" + NL
+  );
+}
+
+// =========================================================
+// PART 1 — KING JAMES BIBLE, PURE CAMBRIDGE EDITION (66 books)
+// =========================================================
+const BOOKS = {
+  Ge:["Genesis","genesis","OT"], Ex:["Exodus","exodus","OT"], Le:["Leviticus","leviticus","OT"],
+  Nu:["Numbers","numbers","OT"], De:["Deuteronomy","deuteronomy","OT"], Jos:["Joshua","joshua","OT"],
+  Jg:["Judges","judges","OT"], Ru:["Ruth","ruth","OT"], "1Sa":["1 Samuel","1samuel","OT"],
+  "2Sa":["2 Samuel","2samuel","OT"], "1Ki":["1 Kings","1kings","OT"], "2Ki":["2 Kings","2kings","OT"],
+  "1Ch":["1 Chronicles","1chronicles","OT"], "2Ch":["2 Chronicles","2chronicles","OT"],
+  Ezr:["Ezra","ezra","OT"], Ne:["Nehemiah","nehemiah","OT"], Es:["Esther","esther","OT"],
+  Job:["Job","job","OT"], Ps:["Psalms","psalms","OT"], Pr:["Proverbs","proverbs","OT"],
+  Ec:["Ecclesiastes","ecclesiastes","OT"], Song:["Song of Solomon","song","OT"],
+  Isa:["Isaiah","isaiah","OT"], Jer:["Jeremiah","jeremiah","OT"], La:["Lamentations","lamentations","OT"],
+  Eze:["Ezekiel","ezekiel","OT"], Da:["Daniel","daniel","OT"], Ho:["Hosea","hosea","OT"],
+  Joe:["Joel","joel","OT"], Am:["Amos","amos","OT"], Ob:["Obadiah","obadiah","OT"],
+  Jon:["Jonah","jonah","OT"], Mic:["Micah","micah","OT"], Na:["Nahum","nahum","OT"],
+  Hab:["Habakkuk","habakkuk","OT"], Zep:["Zephaniah","zephaniah","OT"], Hag:["Haggai","haggai","OT"],
+  Zec:["Zechariah","zechariah","OT"], Mal:["Malachi","malachi","OT"],
+  Mt:["The Gospel According to St. Matthew","matthew","NT"],
+  Mr:["The Gospel According to St. Mark","mark","NT"],
+  Lu:["The Gospel According to St. Luke","luke","NT"],
+  Joh:["The Gospel According to St. John","john","NT"],
+  Ac:["The Acts of the Apostles","acts","NT"],
+  Ro:["The Epistle of Paul the Apostle to the Romans","romans","NT"],
+  "1Co":["The First Epistle of Paul the Apostle to the Corinthians","1corinthians","NT"],
+  "2Co":["The Second Epistle of Paul the Apostle to the Corinthians","2corinthians","NT"],
+  Ga:["The Epistle of Paul the Apostle to the Galatians","galatians","NT"],
+  Eph:["The Epistle of Paul the Apostle to the Ephesians","ephesians","NT"],
+  Php:["The Epistle of Paul the Apostle to the Philippians","philippians","NT"],
+  Col:["The Epistle of Paul the Apostle to the Colossians","colossians","NT"],
+  "1Th":["The First Epistle of Paul the Apostle to the Thessalonians","1thessalonians","NT"],
+  "2Th":["The Second Epistle of Paul the Apostle to the Thessalonians","2thessalonians","NT"],
+  "1Ti":["The First Epistle of Paul the Apostle to Timothy","1timothy","NT"],
+  "2Ti":["The Second Epistle of Paul the Apostle to Timothy","2timothy","NT"],
+  Tit:["The Epistle of Paul the Apostle to Titus","titus","NT"],
+  Phm:["The Epistle of Paul the Apostle to Philemon","philemon","NT"],
+  Heb:["The Epistle of Paul the Apostle to the Hebrews","hebrews","NT"],
+  Jas:["The General Epistle of James","james","NT"],
+  "1Pe":["The First Epistle General of Peter","1peter","NT"],
+  "2Pe":["The Second Epistle General of Peter","2peter","NT"],
+  "1Jo":["The First Epistle General of John","1john","NT"],
+  "2Jo":["The Second Epistle General of John","2john","NT"],
+  "3Jo":["The Third Epistle General of John","3john","NT"],
+  Jude:["The General Epistle of Jude","jude","NT"],
+  Re:["The Revelation of St. John the Divine","revelation","NT"]
+};
+
+function italics(t) {
+  // PCE convention: words supplied by the translators are printed in italics.
+  return esc(t)
+    .replace(/\[([^\[\]<>]{1,80}?)\]/g, "<i>$1</i>")
+    .replace(/<<([^<>]+)>>/g, "<i>$1</i>")
+    .replace(/\u27e8([^\u27e8\u27e9]+)\u27e9/g, "<i>$1</i>")
+    .replace(/&para;/g, "<font color=\"#800000\">&para;</font>");
+}
+
+function buildBible() {
+  const raw = fs.readFileSync(path.join(SRC, "TEXT-PCE.txt"), "latin1");
+  const lines = raw.split(/\r*\n|\r/);
+  const re = /^([A-Za-z0-9]{2,4}) (\d+):(\d+) (.*)$/;
+  const data = {};
+  const order = [];
+  for (const l of lines) {
+    const m = l.match(re);
+    if (!m) continue;
+    if (!data[m[1]]) { data[m[1]] = {}; order.push(m[1]); }
+    if (!data[m[1]][+m[2]]) data[m[1]][+m[2]] = {};
+    data[m[1]][+m[2]][+m[3]] = m[4];
+  }
+  mkdirp(path.join(OUT, "bible"));
+
+  for (const ab of order) {
+    const [name, slug] = BOOKS[ab];
+    mkdirp(path.join(OUT, "bible", slug));
+    const chs = Object.keys(data[ab]).map(Number).sort((a, b) => a - b);
+    const lastCh = chs[chs.length - 1];
+    for (const ch of chs) {
+      let body = "";
+      const vs = Object.keys(data[ab][ch]).map(Number).sort((a, b) => a - b);
+      for (const v of vs) {
+        let t = data[ab][ch][v];
+        let title = null;
+        const tm = t.match(/^<<(.+?)>>\s*(.*)$/);
+        if (tm) { title = tm[1]; t = tm[2]; }
+        if (title) body += "<p><font size=\"2\"><center><i>&#9670; " + esc(title) + " &#9670;</i></center></font>\n";
+        body += "<font size=\"4\"><b><a name=\"" + v + "\">" + v + "</a></b> " + italics(t) + "</font><br>\n";
+      }
+      // chapter list (same folder: plain filenames)
+      const mkLink = (c) => c === ch ? "<b>" + c + "</b>" : "<a href=\"" + c + ".html\">" + c + "</a>";
+      let chaplinks;
+      if (chs.length > 30) {
+        const size = chs.length > 100 ? 10 : 30;
+        const blocks = [];
+        for (let i = 0; i < chs.length; i += size) blocks.push(chs.slice(i, i + size).map(mkLink).join(" "));
+        chaplinks = blocks.join(" &nbsp;&#183;&nbsp; ");
+      } else chaplinks = chs.map(mkLink).join(" ");
+
+      const prev = ch > 1 ? (ch - 1) + ".html" : null;
+      const next = ch < lastCh ? (ch + 1) + ".html" : null;
+      const chapRow = (pp, nn) => "<p><font size=\"2\" face=\"Times New Roman\">[" +
+        (pp ? "<a href=\"" + pp + "\">&lt;&lt; Previous Chapter</a>" : "<font color=\"#808080\">&lt;&lt; Previous Chapter</font>") +
+        "] &nbsp; [<a href=\"index.html\">" + esc(name) + "</a>] &nbsp; [" +
+        (nn ? "<a href=\"" + nn + "\">Next Chapter &gt;&gt;</a>" : "<font color=\"#808080\">Next Chapter &gt;&gt;</font>") +
+        "]</font></p>\n";
+      const nav = navBar("../../") + chapRow(prev, next);
+      const html = page(name + " " + ch + " - Authorized King James Version (Pure Cambridge Edition)",
+        "<center><font size=\"6\" face=\"Times New Roman\"><b>" + esc(name) + "</b></font><br>" +
+        "<font size=\"4\">CHAPTER " + ch + "</font></center>\n<hr noshade size=\"1\">\n" +
+        "<p><font size=\"2\">" + chaplinks + "</font></p>\n<hr noshade size=\"1\">\n" +
+        body + "\n<hr noshade size=\"1\">\n" + chapRow(prev, next) +
+        "<p><font size=\"2\" face=\"Times New Roman\">Words in <i>italics</i> are supplied by the translators. " +
+        "Sentences marked &#9670; are the ancient chapter headings.</font></p>",
+        nav);
+      fs.writeFileSync(path.join(OUT, "bible", slug, ch + ".html"), html);
+    }
+    // book front page (same folder level)
+    const links = chs.map(c => "<a href=\"" + c + ".html\">" + c + "</a>").join(" &nbsp;");
+    const html = page(name + " - King James Bible contents",
+      "<center><font size=\"6\" face=\"Times New Roman\"><b>" + esc(name) + "</b></font><br>" +
+      "<font size=\"2\" face=\"Times New Roman\">" + chs.length + " chapters</font></center>\n" +
+      "<hr noshade size=\"1\">\n" +
+      "<p>Go to a chapter:<br><font size=\"4\">" + links + "</font></p>",
+      navBar("../../"));
+    fs.writeFileSync(path.join(OUT, "bible", slug, "index.html"), html);
+  }
+
+  // book list (depth 1 -> relHome "../")
+  const col = (ab) => {
+    const [name, slug] = BOOKS[ab];
+    const chs = Object.keys(data[ab]).length;
+    return "<td width=\"50%\"><font size=\"4\"><a href=\"" + slug + "/index.html\">" + esc(name) + "</a></font>" +
+      "<font size=\"2\"> (" + chs + " ch.)</font></td>";
+  };
+  const ot = order.filter(a => BOOKS[a][2] === "OT");
+  const nt = order.filter(a => BOOKS[a][2] === "NT");
+  const twoCol = (list) => {
+    let out = "";
+    for (let i = 0; i < list.length; i += 2)
+      out += "<tr>" + col(list[i]) + (list[i + 1] ? col(list[i + 1]) : "<td></td>") + "</tr>\n";
+    return out;
+  };
+  const html = page("The Authorized King James Version - Pure Cambridge Edition - contents",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>THE HOLY BIBLE</b></font><br>" +
+    "<font size=\"4\" face=\"Times New Roman\">Authorized King James Version</font><br>" +
+    "<font size=\"3\">PURE CAMBRIDGE EDITION</font></center>\n<hr noshade size=\"1\">\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">The Old Testament (39 books):</font></p>\n" +
+    "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\" width=\"100%\">\n" + twoCol(ot) + "</table>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">The New Testament (27 books):</font></p>\n" +
+    "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\" width=\"100%\">\n" + twoCol(nt) + "</table>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">66 books, 1,189 chapters, 31,102 verses. " +
+    "The apocryphal books added by some publishers are kept in their own place: " +
+    "<a href=\"../apocrypha/index.html\">The Apocrypha</a>. " +
+    "Electronic text of the Pure Cambridge Edition published freely at " +
+    "<a href=\"http://www.bibleprotector.com\">bibleprotector.com</a>.</font></p>",
+    navBar("../"));
+  fs.writeFileSync(path.join(OUT, "bible", "index.html"), html);
+  return order.length;
+}
+
+// =========================================================
+// PART 1b — THE APOCRYPHA (King James tradition, NOT the Pure Cambridge text)
+// =========================================================
+const APO_DIR = "https://raw.githubusercontent.com/school-of-prophets/bible-kjv/main/content/apo/";
+const APO = [
+  ["1-esdras", "1 Esdras"], ["2-esdras", "2 Esdras"], ["tobit", "Tobit"], ["judith", "Judith"],
+  ["esther", "The Rest of Esther (Additions to Esther)"], ["wisdom-of-solomon", "The Wisdom of Solomon"],
+  ["ecclesiasticus", "Ecclesiasticus (The Wisdom of Jesus the Son of Sirach)"], ["baruch", "Baruch"],
+  ["letter-of-jeremiah", "The Epistle of Jeremiah"], ["prayer-of-azariah", "The Prayer of Azariah and the Song of the Three Holy Children"],
+  ["susanna", "Susanna (Bel and the Dragon, Part I)"], ["bel-and-the-dragon", "Bel and the Dragon"],
+  ["prayer-of-manasseh", "The Prayer of Manasseh"], ["1-maccabees", "1 Maccabees"], ["2-maccabees", "2 Maccabees"]
+];
+
+function parseApocryphaTxt(txt) {
+  // format: "chapter: N" then "N. verse text" paragraphs
+  const chapters = [];
+  let cur = null;
+  for (const raw of txt.split(/\r*\n/)) {
+    const l = raw.trim();
+    if (!l) continue;
+    const cm = l.match(/^chapter:\s*(?:chapter\s+)?(\d+)\s*$/i);
+    if (cm) { cur = { num: +cm[1], verses: [] }; chapters.push(cur); continue; }
+    if (/^viewer-path:/i.test(l) || /^---/.test(l) || /^book:/i.test(l)) continue;
+    if (!cur) continue;
+    const vm = l.match(/^(\d+)\.\s+(.*)$/);
+    if (vm) cur.verses.push({ n: +vm[1], t: vm[2] });
+    else if (cur.verses.length) cur.verses[cur.verses.length - 1].t += " " + l;
+  }
+  return chapters;
+}
+
+async function buildApocrypha() {
+  const cache = path.join(SRC, "apocrypha");
+  mkdirp(cache);
+  const dir = path.join(OUT, "apocrypha");
+  mkdirp(dir);
+  let rows = "";
+  for (const [file, title] of APO) {
+    const local = path.join(cache, file + ".txt");
+    if (!fs.existsSync(local)) {
+      try {
+        const d = await fetchUrl(APO_DIR + file + ".txt");
+        fs.writeFileSync(local, d);
+        await new Promise(r => setTimeout(r, 120));
+      } catch (e) { rows += "<tr><td><font size=\"4\">" + esc(title) + " <font size=\"2\">(not downloaded: " + esc(e.message) + ")</font></font></td></tr>\n"; continue; }
+    }
+    const slug = file;
+    mkdirp(path.join(dir, slug));
+    const chapters = parseApocryphaTxt(fs.readFileSync(local, "utf8"));
+    for (const c of chapters) {
+      let body = "";
+      for (const v of c.verses) body += "<font size=\"4\"><b>" + v.n + "</b> " + italics(v.t) + "</font><br>\n";
+      const mkLink = (cc) => cc.num === c.num ? "<b>" + cc.num + "</b>" : "<a href=\"" + cc.num + ".html\">" + cc.num + "</a>";
+      const chaplinks = chapters.map(mkLink).join(" ");
+      const prevC = chapters[chapters.indexOf(c) - 1], nextC = chapters[chapters.indexOf(c) + 1];
+      const html = page(title + " " + c.num + " - Apocrypha",
+        "<center><font size=\"5\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font><br>" +
+        "<font size=\"4\">CHAPTER " + c.num + "</font></center>\n<hr noshade size=\"1\">\n" +
+        "<p><font size=\"2\">" + chaplinks + "</font></p>\n<hr noshade size=\"1\">\n" + body,
+        navBar("../../") + "<p><font size=\"2\" face=\"Times New Roman\">[" +
+        (prevC ? "<a href=\"" + prevC.num + ".html\">&lt;&lt; Previous Chapter</a>" : "<font color=\"#808080\">&lt;&lt; Previous Chapter</font>") +
+        "] &nbsp; [<a href=\"index.html\">" + esc(title) + "</a>] &nbsp; [" +
+        (nextC ? "<a href=\"" + nextC.num + ".html\">Next Chapter &gt;&gt;</a>" : "<font color=\"#808080\">Next Chapter &gt;&gt;</font>") + "]</font></p>");
+      fs.writeFileSync(path.join(dir, slug, c.num + ".html"), html);
+    }
+    const links = chapters.map(cc => "<a href=\"" + cc.num + ".html\">" + cc.num + "</a>").join(" &nbsp;");
+    const bi = page(title + " - Apocrypha contents",
+      "<center><font size=\"5\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font></center>\n" +
+      "<p>Go to a chapter:<br><font size=\"4\">" + links + "</font></p>",
+      navBar("../../"));
+    fs.writeFileSync(path.join(dir, slug, "index.html"), bi);
+    rows += "<tr><td><font size=\"4\"><a href=\"" + slug + "/index.html\">" + esc(title) + "</a></font>" +
+      "<font size=\"2\"> (" + chapters.length + " ch.)</font></td></tr>\n";
+  }
+  const html = page("The Apocrypha (King James Version)",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>THE APOCRYPHA</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">books printed with some King James Bibles, in the order of the 1611 edition</font></center>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">These books are not part of the 66 books of the Pure Cambridge Edition. " +
+    "They are kept here separately, in the plain King James tradition of the text, for reference. " +
+    "The Jews did not receive them into the canon; the 1611 translators set them by themselves between the testaments.</font></p>\n" +
+    "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\">\n" + rows + "</table>",
+    navBar("../"));
+  fs.writeFileSync(path.join(dir, "index.html"), html);
+}
+
+// =========================================================
+// PART 2 — NAG HAMMADI LIBRARY
+// =========================================================
+const LK_REPO = "Lux-Kybernetica/NAG_HAMMADI_PUBLIC_RELEASE/main/translations/";
+
+const CODEX = [
+  ["I", "Codex I (The Jung Codex)", [
+    ["I,1", "The Prayer of the Apostle Paul", "NHC_I_1_PRAYER_OF_PAUL_FR_LK.md", null],
+    ["I,2", "The Secret Book of James (Apocryphon of James)", "NHC_I_2_SECRET_BOOK_OF_JAMES_FR_LK.md", null],
+    ["I,3", "The Gospel of Truth", "NHC_I_3_GOSPEL_OF_TRUTH_FR_LK.md", "zj-truth.json"],
+    ["I,4", "The Treatise on the Resurrection", "NHC_I_4_TREATISE_ON_THE_RESURRECTION_FR_LK.md", null],
+    ["I,5", "The Tripartite Tractate", "NHC_I_5_TRIPARTATE_TRACTATE_FR_LK.md", null]
+  ]],
+  ["II", "Codex II", [
+    ["II,1", "The Apocryphon of John (The Secret Book)", "NHC_III_2_IV_2_SACRED_BOOK_GREAT_UNSEEN_SPIRIT_FR_LK.md", null],
+    ["II,2", "The Gospel of Thomas", "NHC_II_2_GOSPEL_OF_THOMAS_FR_LK.md", "zj-thomas.json"],
+    ["II,3", "The Gospel of Philip", "NHC_II_3_GOSPEL_OF_PHILIP_FR_LK.md", "zj-philip.json"],
+    ["II,4", "The Hypostasis of the Archons", "NHC_II_4_SUBSTANCE_OF_THE_ARCHONS_FR_LK.md", null],
+    ["II,5", "On the Origin of the World", "NHC_II_5_ON_THE_ORIGIN_OF_THE_WORLD_FR_LK.md", null],
+    ["II,6", "The Exegesis on the Soul", "NHC_II_6_EXEGESIS_ON_THE_SOUL_FR_LK.md", null],
+    ["II,7", "The Book of Thomas the Contender", "NHC_II_7_BOOK_OF_THOMAS_THE_CONTENDER_FR_LK.md", null]
+  ]],
+  ["III", "Codex III", [
+    ["III,1", "The Apocryphon of John (shorter recension)", "NHC_III_2_IV_2_SACRED_BOOK_GREAT_UNSEEN_SPIRIT_FR_LK.md", null],
+    ["III,2", "The Sacred Book of the Great Unseen Spirit (Gospel of the Egyptians)", "NHC_III_2_IV_2_SACRED_BOOK_GREAT_UNSEEN_SPIRIT_FR_LK.md", null],
+    ["III,3", "Eugnostos the Blessed", "NHC_III_3_V_1_EUGNOSTOS_THE_BLESSED_FR_LK.md", null],
+    ["III,4", "The Sophia of Jesus Christ", "NHC_III_4_BG_8502_3_SOPHIA_OF_JESUS_CHRIST_FR_LK.md", null],
+    ["III,5", "The First Revelation of James", "NHC_V_3_TC_2_POXY_5533_FIRST_APOCALYPSE_JAMES_FR_LK.md", null],
+    ["III,6", "The Discourse of the Saviour (Dialogues of the Saviour)", "NHC_III_5_DIALOGUE_OF_THE_SAVIOR_FR_LK.md", null]
+  ]],
+  ["IV", "Codex IV", [
+    ["IV,1", "The Apocryphon of John (final recension)", "NHC_III_2_IV_2_SACRED_BOOK_GREAT_UNSEEN_SPIRIT_FR_LK.md", null],
+    ["IV,2", "The Gospel according to the Egyptians", "NHC_III_2_IV_2_SACRED_BOOK_GREAT_UNSEEN_SPIRIT_FR_LK.md", null],
+    ["IV,3", "The Revelation of Paul (Apocalypse of Paul)", "NHC_V_2_APOCALYPSE_OF_PAUL_FR_LK.md", null]
+  ]],
+  ["V", "Codex V", [
+    ["V,1", "Eugnostos the Blessed", "NHC_III_3_V_1_EUGNOSTOS_THE_BLESSED_FR_LK.md", null],
+    ["V,2", "The Revelation of Paul (Apocalypse of Paul)", "NHC_V_2_APOCALYPSE_OF_PAUL_FR_LK.md", null],
+    ["V,3", "The First Revelation of James", "NHC_V_3_TC_2_POXY_5533_FIRST_APOCALYPSE_JAMES_FR_LK.md", null],
+    ["V,4", "The Second Revelation of James", "NHC_V_4_SECOND_APOCALYPSE_OF_JAMES_FR_LK.md", null],
+    ["V,5", "The Revelation of Adam (Apocalypse of Adam)", "NHC_V_5_APOCALYPSE_OF_ADAM_FR_LK.md", null]
+  ]],
+  ["VI", "Codex VI", [
+    ["VI,1", "The Acts of Peter and the Twelve Apostles", "NHC_VI_1_ACTS_OF_PETER_AND_THE_TWELVE_FR_LK.md", null],
+    ["VI,2", "The Thunder, a Perfect Mind", "NHC_VI_2_THUNDER_PERFECT_MIND_FR_LK.md", null],
+    ["VI,3", "The Authoritative Teaching (The Authentic Logos)", "NHC_VI_3_AUTHENTIC_LOGOS_FR_LK.md", null],
+    ["VI,4", "The Concept of Our Great Power", "NHC_VI_4_IDEA_OF_OUR_GREAT_POWER_FR_LK.md", null],
+    ["VI,5", "Plato, Republic 588A-589B (excerpt)", "NHC_VI_5_PLATOS_REPUBLIC_FR_LK.md", "zj-plato.json"],
+    ["VI,6", "The Discourse on the Eighth and Ninth", "NHC_VI_6_DISCOURSE_ON_THE_EIGHTH_AND_NINTH_FR_LK.md", null],
+    ["VI,7", "The Prayer of Thanksgiving", "NHC_VI_7_PRAYER_OF_THANKSGIVING_FR_LK.md", null],
+    ["VI,8", "The Divine Word (from the Perfect Discourse)", "NHC_VI_8_EXCERPT_FROM_THE_PERFECT_DISCOURSE_FR_LK.md", null]
+  ]],
+  ["VII", "Codex VII", [
+    ["VII,1", "The Paraphrase of Shem", "NHC_VII_1_PARAPHRASE_OF_SHEM_FR_LK.md", null],
+    ["VII,2", "The Second Treatise of the Great Seth", "NHC_VII_2_SECOND_DISCOURSE_GREAT_SETH_FR_LK.md", null],
+    ["VII,3", "The Revelation of Peter (Apocalypse of Peter)", "NHC_VII_3_APOCALYPSE_OF_PETER_FR_LK.md", null],
+    ["VII,4", "The Teachings of Silvanus", "NHC_VII_4_TEACHINGS_OF_SILVANUS_FR_LK.md", null],
+    ["VII,5", "The Three Steles of Seth", "NHC_VII_5_THREE_STELES_OF_SETH_FR_LK.md", null]
+  ]],
+  ["VIII", "Codex VIII", [
+    ["VIII,1", "Zostrianos", "NHC_VIII_1_ZOSTRIANOS_FR_LK.md", null],
+    ["VIII,2", "The Letter of Peter to Philip", "NHC_VIII_2_TC_1_LETTER_OF_PETER_TO_PHILIP_FR_LK.md", null]
+  ]],
+  ["IX", "Codex IX", [
+    ["IX,1", "Melchizedek", "NHC_IX_1_MELCHIZEDEK_FR_LK.md", null],
+    ["IX,2", "The Thought of Norea", "NHC_IX_2_THOUGHT_OF_NOREA_FR_LK.md", null],
+    ["IX,3", "The Testimony of Truth", "NHC_IX_3_TESTIMONY_OF_TRUTH_FR_LK.md", null]
+  ]],
+  ["X", "Codex X", [
+    ["X", "Marsanes", "NHC_X_MARSANES_FR_LK.md", null]
+  ]],
+  ["XI", "Codex XI", [
+    ["XI,1", "The Interpretation of Knowledge", "NHC_XI_1_INTERPRETATION_OF_KNOWLEDGE_FR_LK.md", null],
+    ["XI,2", "A Valentinian Exposition (with the Great Declaration and an Eucharist Prayer)", "NHC_XI_2_VALENTINIAN_EXPOSITION_FR_LK.md", null],
+    ["XI,3", "Allogenes (The Stranger)", "NHC_XI_3_THE_STRANGER_ALLOGENES_FR_LK.md", null],
+    ["XI,4", "Hypsiphrone (The Perfect Proclamation)", "NHC_XI_4_HYPSIPHRONE_FR_LK.md", null]
+  ]],
+  ["XII", "Codex XII", [
+    ["XII,1", "The Sentences of Sextus", "NHC_XII_1_SENTENCES_OF_SEXTUS_FR_LK.md", null],
+    ["XII,2", "The Forms of Prayer (fragments)", "NHC_XIII_1_THREE_FORMS_OF_PRIMAL_THOUGHT_FR_LK.md", null]
+  ]],
+  ["XIII", "Codex XIII", [
+    ["XIII,1", "Trimorphic Protennoia (Three Forms of First Thought)", "NHC_XIII_1_THREE_FORMS_OF_PRIMAL_THOUGHT_FR_LK.md", null],
+    ["XIII,2", "On the Origin of the World (copy)", "NHC_II_5_ON_THE_ORIGIN_OF_THE_WORLD_FR_LK.md", null]
+  ]]
+];
+
+function fetchUrl(url) {
+  return new Promise((resolve, reject) => {
+    https.get(url, { headers: { "User-Agent": "Mozilla/5.0 (offline library builder)" } }, res => {
+      if (res.statusCode >= 301 && res.statusCode < 400 && res.headers.location) {
+        return fetchUrl(new URL(res.headers.location, url).href).then(resolve, reject);
+      }
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error("HTTP " + res.statusCode)); }
+      const ch = []; res.on("data", c => ch.push(c));
+      res.on("end", () => resolve(Buffer.concat(ch).toString("utf8")));
+      res.on("error", reject);
+    }).on("error", reject);
+  });
+}
+
+// parse LK markdown into aligned segments with their KIND
+function lkSegments(md) {
+  const segs = [];
+  // block: <!-- SOURCE-ID: ... --> ... <!-- KIND: x --> ... <!-- EN ... -->
+  const re = /<!-- SOURCE-ID:\s*([^\n>]+?)\s*-->[\s\S]*?<!-- KIND:\s*([a-z_]+)\s*-->[\s\S]*?<!-- EN\n([\s\S]*?)\n-->/g;
+  let m;
+  while ((m = re.exec(md))) {
+    const kind = m[2];
+    let en = m[3].trim();
+    if (!en) continue;
+    if (kind === "footnote") continue;               // apparatus, not text
+    if (/^Notes$/i.test(en)) continue;
+    if (/^\[?\[?\d+\]?\]?\(#_ftn/.test(en)) continue; // stray backlinks
+    segs.push({ id: m[1], kind, en });
+  }
+  if (!segs.length) {
+    for (const b of md.matchAll(/<!-- EN\n([\s\S]*?)\n-->/g)) {
+      let en = b[1].trim();
+      if (en && !/\(#_ftn/.test(en)) segs.push({ id: "", kind: en.length < 80 && !/[.;]$/.test(en) ? "section_heading" : "primary_text", en });
+    }
+  }
+  return segs;
+}
+
+const CCDL = "https://ccdl.claremont.edu/digital/api/singleitem/image/nha/";
+const facsimiles = {}; // slug -> [{page, id}]
+const IMG_SRC = path.join(SRC, "facimg");
+const IMG_OUT = path.join(OUT, "nag-hammadi", "coptic", "images");
+
+function fetchBinary(url) {
+  return new Promise((resolve, reject) => {
+    https.get(url, { headers: { "User-Agent": "Mozilla/5.0 (offline library builder)" } }, res => {
+      if (res.statusCode >= 301 && res.statusCode < 400 && res.headers.location) {
+        return fetchBinary(new URL(res.headers.location, url).href).then(resolve, reject);
+      }
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error("HTTP " + res.statusCode)); }
+      const ch = []; res.on("data", c => ch.push(c));
+      res.on("end", () => resolve(Buffer.concat(ch)));
+      res.on("error", reject);
+    }).on("error", reject);
+  });
+}
+
+async function mirrorImages(ids) {
+  mkdirp(IMG_SRC); mkdirp(IMG_OUT);
+  let ok = 0, skipped = 0, failed = [];
+  let queue = ids.slice();
+  async function worker() {
+    while (queue.length) {
+      const id = queue.shift();
+      const cache = path.join(IMG_SRC, id + ".jpg");
+      const dest = path.join(IMG_OUT, id + ".jpg");
+      if (fs.existsSync(dest)) { skipped++; continue; }
+      try {
+        if (!fs.existsSync(cache)) {
+          const buf = await fetchBinary(CCDL + id + "/default.jpg");
+          if (buf.length < 3000) throw new Error("tiny " + buf.length);
+          fs.writeFileSync(cache, buf);
+        }
+        fs.copyFileSync(cache, dest);
+        ok++;
+      } catch (e) { failed.push(id + ":" + e.message); }
+    }
+  }
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return { ok, skipped, failed };
+}
+
+// rewrite any ccdl URL in generated text to the local mirror
+function localiseImages(html, relImages) {
+  return html.replace(/https:\/\/ccdl\.claremont\.edu\/digital\/(?:api\/singleitem\/image\/nha|collection\/nha\/id)\/(\d+)[^"']*/g,
+    m => m) // keep full match to capture id below
+    .replace(/(href=")https:\/\/ccdl\.claremont\.edu\/digital\/(?:api\/singleitem\/image\/nha|collection\/nha\/id)\/(\d+)[^"]*(")/g,
+      '$1' + relImages + '$2.jpg$3');
+}
+
+function collectFacsimiles(slug, texts) {
+  const list = [];
+  const seen = new Set();
+  const push = (page, id) => {
+    if (id && !seen.has(id)) { seen.add(id); list.push({ page: page || "", id }); }
+  };
+  for (const t of texts) {
+    for (const m of t.matchAll(/\[\[\*\*(\d+?)\*\*\]\((?:https:[^)]*?\/id\/|id\/)?(\d+)[^)]*\)\]/g)) push(m[1], m[2]);
+    for (const m of t.matchAll(/\u00ab(\d+)\|(\d+)\/default\.jpg\u00bb/g)) push(m[1], m[2]);
+    for (const m of t.matchAll(/ccdl\.claremont\.edu[^)"'\s]*\/id\/(\d+)/g)) push("", m[1]);
+    for (const m of t.matchAll(/ccdl\.claremont\.edu[^)"'\s]*\/image\/nha\/(\d+)/g)) push("", m[1]);
+  }
+  if (list.length) facsimiles[slug] = list;
+  return list;
+}
+
+function cleanEn(en) {
+  let t = esc(en);
+  // strip ALL footnote apparatus variants that leaked from the markdown export
+  t = t.replace(/\[?(\\?\[?\d+\\?\]?)\]?\(#_ftn[a-z]*\d*\)/g, "");
+  t = t.replace(/\(#_ftn[a-z]*\d*\)/g, "");
+  // markdown page links: [[13](claremont)] or [[A](claremont)] -> tiny red codex page link
+  t = t.replace(/\[([^\]\[]*(?:\[\d+\])?)\]\((https:\/\/ccdl\.claremont\.edu[^)]+)\)/g,
+    function (whole, label, url) {
+      const plain = label.replace(/[*\[\]]/g, "").trim();
+      return ' <a href="' + url + '" target="_blank"><font size="1" color="#800000">[p.' + plain + ']</font></a> ';
+    });
+  t = t.replace(/\[\[\*\*(\d+)\*\*\]\((https:[^)]+)\)\]/g, ' <a href="$2" target="_blank"><font size="1" color="#800000">[p.$1]</font></a> ');
+  t = t.replace(/\[\[\*\*(\d+)\*\*\]\([^)]*\)\]/g, ' <font size="1" color="#800000">[p.$1]</font> ');
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/(^|[\s(])\*([^*\n]{2,200}?)\*($|[\s).,;:?])/g, "$1<i>$2</i>$3");
+  t = t.replace(/\\?\[(\d+)\\?\]/g, "<font size=\"1\" color=\"#800000\">[$1]</font>");
+  return t.replace(/[ \t]+\n/g, "\n");
+}
+
+function renderZinnerChapters(json) {
+  // othergospels zinner.json: chapters[] {title, body[]}
+  let out = "";
+  json.chapters.forEach((c, ci) => {
+    if (c.title) out += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + esc(cleanInline(c.title)) + "</b></font></p>\n";
+    (c.body || []).forEach(line => {
+      let t = line;
+      t = t.replace(/\u00ab(\d+)\|(\d+)\/default\.jpg\u00bb/g, ' <a href="' + CCDL + '$2/default.jpg" target="_blank"><font size="1" color="#800000">[p.$1]</font></a> ');
+      for (let pass = 0; pass < 3; pass++) t = t.replace(/\{([^{}|]*?):(\d+)\}/g, "$1");  // {word:note} -> word (handles nesting)
+      t = t.replace(/\{([^{}|]+)\s*\|\s*[^{}]+\}/g, "$1");   // {Thomas 2 | /thomas/#2} -> Thomas 2
+      t = t.replace(/\{\s*\d*\s*\}/g, "");                    // any leftover bare braces
+      t = t.replace(/\(\(([^()]+)\)\)/g, "<i>$1</i>");        // ((coptic translit))
+      t = t.replace(/<\/?r>/g, "");
+      t = esc(t);
+      t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      t = t.replace(/\[(\d+)\](?!\()/g, "");                  // orphan note refs
+      out += "<p><font size=\"4\">" + t + "</font></p>\n";
+    });
+    // footers (scholarly notes) intentionally NOT rendered
+  });
+  return out;
+}
+function cleanInline(t) {
+  for (let i = 0; i < 3; i++) t = t.replace(/\{([^{}|]*?):(\d+)\}/g, "$1");
+  return t.replace(/\{([^{}|]+)\s*\|\s*[^{}]+\}/g, "$1").replace(/\(\(([^()]+)\)\)/g, "$1");
+}
+
+async function buildNH() {
+  const lkDir = path.join(SRC, "nhlk");
+  mkdirp(lkDir);
+  const nhDir = path.join(OUT, "nag-hammadi");
+  const txtDir = path.join(nhDir, "texts");
+  const copDir = path.join(nhDir, "coptic");
+  mkdirp(txtDir); mkdirp(copDir);
+
+  const cache = {};
+  let indexRows = "";
+  let done = 0, failed = [];
+  for (const [num, cname, list] of CODEX) {
+    indexRows += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + cname + "</b></font><br>\n<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\">\n";
+    for (const [sigla, title, lkFile, richFile] of list) {
+      const slug = sigla.replace(",", "").toLowerCase();
+      if (!cache[lkFile]) {
+        const local = path.join(lkDir, lkFile);
+        let md = "";
+        if (fs.existsSync(local)) md = fs.readFileSync(local, "utf8");
+        else {
+          try {
+            md = await fetchUrl("https://raw.githubusercontent.com/" + LK_REPO + lkFile);
+            fs.writeFileSync(local, md);
+            await new Promise(r => setTimeout(r, 120));
+          } catch (e) { failed.push(lkFile + ": " + e.message); }
+        }
+        if (md) {
+          const segs = lkSegments(md);
+          cache[lkFile] = {
+            html: segs.map(s => {
+              if (s.kind === "section_heading" || s.kind === "work_title" || s.kind === "witness_heading")
+                return "<p><font size=\"5\" face=\"Times New Roman\"><b>" + cleanEn(s.en) + "</b></font></p>";
+              return "<p><font size=\"4\">" + cleanEn(s.en) + "</font></p>";
+            }).join("\n"),
+            segs
+          };
+          done++;
+        } else cache[lkFile] = { html: "", segs: [] };
+      }
+      const lkHtml = cache[lkFile].html ||
+        "<p><font size=\"4\">[The English text failed to download. Run build.js again with internet.]</font></p>";
+
+      let richBody = "";
+      if (richFile) {
+        const rp = path.join(SRC, "nh", richFile);
+        if (fs.existsSync(rp)) {
+          try { richBody = renderZinnerChapters(JSON.parse(fs.readFileSync(rp, "utf8"))); } catch (e) {}
+        }
+      }
+
+      // facsimile gallery from page markers found in either source
+      const allTexts = [richBody, cache[lkFile].html];
+      if (richFile) {
+        const rp = path.join(SRC, "nh", richFile);
+        if (fs.existsSync(rp)) allTexts.push(fs.readFileSync(rp, "utf8"));
+      }
+      allTexts.push(fs.existsSync(path.join(lkDir, lkFile)) ? fs.readFileSync(path.join(lkDir, lkFile), "utf8") : "");
+      collectFacsimiles(slug, allTexts);
+
+      const main = richBody || cache[lkFile].html;
+      let extra = "";
+      if (richBody && cache[lkFile].html) {
+        extra = "\n<hr noshade size=\"1\">\n<p><font size=\"2\" face=\"Times New Roman\"><b>Appendix.</b> " +
+          "The same work from the aligned corpus reading, with full codex page numbers:</font></p>\n" + cache[lkFile].html;
+      }
+      const fac = facsimiles[slug] ?
+        "<p><font size=\"4\">The Coptic original, page by page: <a href=\"../coptic/" + slug + ".html\">manuscript facsimiles</a></font></p>\n" : "";
+      const html = page(title + " - Nag Hammadi Library (" + sigla + ")",
+        "<center><font size=\"6\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font><br>" +
+        "<font size=\"2\" face=\"Times New Roman\">Nag Hammadi Codex " + num + ", tractate " + sigla + "</font></center>\n" +
+        "<hr noshade size=\"1\">\n" +
+        "<p><font size=\"2\" face=\"Times New Roman\"><i>English translation from the Coptic by Samuel Zinner, " +
+        "edited by Mark M. Mattison, committed to the public domain. " +
+        "Red [p.N] marks are the codex page numbers of the manuscript.</i></font></p>\n" + fac +
+        "<hr noshade size=\"1\">\n" + main + extra,
+        navBar("../../"));
+      fs.writeFileSync(path.join(txtDir, slug + ".html"), localiseImages(html, "../coptic/images/"));
+      indexRows += "<tr><td valign=\"top\"><font size=\"3\">" + sigla + "</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"texts/" + slug + ".html\">" + esc(title) + "</a></font></td></tr>\n";
+    }
+    indexRows += "</table></p>\n";
+  }
+
+  // Gospel of Thomas: full Coptic transcription
+  const ct = path.join(SRC, "nh", "probe-thomas-coptic.json");
+  let copticRows = "";
+  if (fs.existsSync(ct)) {
+    const j = JSON.parse(fs.readFileSync(ct, "utf8"));
+    let body = "";
+    j.chapters.forEach(c => {
+      if (c.title) body += "<p><font size=\"4\"><b>" + esc(c.title) + "</b></font></p>\n";
+      (c.body || []).forEach(line => {
+        let t = esc(line);
+        t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+        body += "<p><font size=\"4\" face=\"Times New Roman\">" + t + "</font></p>\n";
+      });
+    });
+    const html = page("The Gospel of Thomas in Coptic (Sahidic)",
+      "<center><font size=\"6\" face=\"Times New Roman\"><b>ⲡⲉⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ ⲕⲁⲧⲁ ⲧⲱⲙⲁⲥ</b></font><br>" +
+      "<font size=\"2\">The Gospel of Thomas, the Coptic text (Sahidic), Codex II, pages 32 to 41</font></center>\n" +
+      "<hr noshade size=\"1\">\n" +
+      "<p><font size=\"2\" face=\"Times New Roman\">The codices were written in Coptic about AD 340. " +
+      "Brackets follow the editor: [ gap in the manuscript ] ( supplied reading ) &lt; scribal error &gt;. " +
+      "If boxes appear instead of letters, install a Coptic font (Antinoou, free from Coptic SCRIPTORIUM); the English pages need no special font.</font></p>\n" +
+      "<hr noshade size=\"1\">\n" + body + "\n<hr noshade size=\"1\">\n" +
+      "<p><font size=\"2\">Transcription from the open Coptic SCRIPTORIUM corpus (CC-BY). Photographs of every leaf sit in the " +
+      "<a href=\"ii2.html\">manuscript gallery of this site</a>. " +
+      "English side: <a href=\"../texts/ii2.html\">The Gospel of Thomas in English</a>.</font></p>",
+      navBar("../../"));
+    fs.writeFileSync(path.join(copDir, "gospel-of-thomas.html"), html);
+    copticRows += "<tr><td><font size=\"4\"><a href=\"coptic/gospel-of-thomas.html\">The Gospel of Thomas (II,2)</a></font> <font size=\"2\">(full Coptic transcription)</font></td></tr>\n";
+  }
+
+  // facsimile gallery pages — download every manuscript image first, then build local pages
+  const allIds = [...new Set(Object.values(facsimiles).flat().map(p => p.id))];
+  let mirror = { ok: 0, skipped: 0, failed: [] };
+  if (allIds.length) {
+    console.log("Mirroring " + allIds.length + " codex images (cached in _src/facimg)...");
+    mirror = await mirrorImages(allIds);
+    console.log("images new:", mirror.ok, "cached:", mirror.skipped, "failed:", mirror.failed.length);
+  }
+  let facRows = "";
+  for (const [slug, pages] of Object.entries(facsimiles)) {
+    let body = "";
+    for (const p of pages) {
+      body += "<hr noshade size=\"1\">\n<p><b><a href=\"images/" + p.id + ".jpg\">" + (p.page ? "Codex page " + esc(p.page) : "Manuscript leaf") + "</a></b> " +
+        "<font size=\"2\" color=\"#800000\">(opens the photograph)</font><br>" +
+        "<img src=\"images/" + p.id + ".jpg\" alt=\"Nag Hammadi codex page\" width=\"520\" border=\"1\"></p>\n";
+    }
+    const [sigla, title] = findTractate(slug);
+    const html = page(title + " - Coptic manuscript pages (" + sigla + ")",
+      "<center><font size=\"5\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font><br>" +
+      "<font size=\"3\">the original Coptic: photographs of the codex, Nag Hammadi Codex " + sigla + "</font></center>\n" +
+      "<p><font size=\"2\" face=\"Times New Roman\">The manuscript itself, leaf by leaf. The photographs are stored on this computer with the site, " +
+      "so they open without internet. Original archive: Claremont Colleges, Nag Hammadi Archive. " +
+      "Reading: English translation at <a href=\"../texts/" + slug + ".html\">texts/" + slug + ".html</a>.</font></p>" +
+      body, navBar("../../"));
+    fs.writeFileSync(path.join(copDir, slug + ".html"), html);
+    facRows += "<tr><td valign=\"top\"><font size=\"3\">" + sigla + "</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"coptic/" + slug + ".html\">" + esc(title) + "</a></font> <font size=\"2\">(" + pages.length + " pages)</font></td></tr>\n";
+  }
+  function findTractate(slug) {
+    for (const [, , list] of CODEX) for (const [sigla, title] of list)
+      if (sigla.replace(",", "").toLowerCase() === slug) return [sigla, title];
+    return [slug, slug];
+  }
+
+  const html = page("The Nag Hammadi Library (the Gnostic Gospels)",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>THE NAG HAMMADI LIBRARY</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">the Coptic gnostic codices found near Nag Hammadi in Egypt in 1945</font></center>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">Fifty-two tractates in thirteen leather-bound codices, buried in a sealed jar " +
+    "about AD 390, found again in 1945. Read here in the public-domain English translations by Samuel Zinner, " +
+    "with the original Coptic: the Gospel of Thomas in transcription, and photographs of the actual manuscript pages for the other works.</font></p>\n" +
+    indexRows +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"5\" face=\"Times New Roman\"><b>THE ORIGINAL COPTIC</b></font></p>\n" +
+    "<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\">" + copticRows + facRows + "</table>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">Full scholarly Coptic transcriptions of every tractate are printed in the " +
+    "Nag Hammadi Studies series (Brill). Facsimiles: <a href=\"https://ccdl.claremont.edu/digital/collection/nha\">Claremont Nag Hammadi Archive</a>. " +
+    "French critical edition: <a href=\"https://www.naghammadi.org\">naghammadi.org</a>.</font></p>",
+    navBar("../"));
+  fs.writeFileSync(path.join(nhDir, "index.html"), html);
+  return { done, failed };
+}
+
+// =========================================================
+// PART 3 — HOME
+// =========================================================
+function buildHome() {
+  mkdirp(OUT);
+  const html = page("King James Bible and the Nag Hammadi Library",
+    "<center><br>\n" +
+    "<font size=\"7\" face=\"Times New Roman\"><b>&#10013; SOLA SCRIPTURA &#10013;</b></font><br>\n" +
+    "<font size=\"3\" face=\"Times New Roman\">an offline reading room, opened 12 December 2026</font>\n" +
+    "</center>\n<hr noshade size=\"1\"><br>\n" +
+    "<table border=\"1\" cellpadding=\"10\" cellspacing=\"0\" width=\"100%\">\n" +
+    "<tr>" +
+    "<td width=\"25%\" bgcolor=\"#F5F5F0\"><center>\n" +
+    "<font size=\"5\" face=\"Times New Roman\"><b>THE HOLY BIBLE</b></font><br>\n" +
+    "<font size=\"3\">King James Version</font><br>\n" +
+    "<font size=\"2\">Pure Cambridge Edition, 66 books</font><br><br>\n" +
+    "<font size=\"4\">[ <a href=\"bible/index.html\">READ IT</a> ]</font>\n" +
+    "</center></td>\n" +
+    "<td width=\"25%\" bgcolor=\"#F5F5F0\"><center>\n" +
+    "<font size=\"5\" face=\"Times New Roman\"><b>THE APOCRYPHA</b></font><br>\n" +
+    "<font size=\"3\">1 Esdras to 2 Maccabees</font><br>\n" +
+    "<font size=\"2\">in the old KJB order, outside the 66</font><br><br>\n" +
+    "<font size=\"4\">[ <a href=\"apocrypha/index.html\">READ THEM</a> ]</font>\n" +
+    "</center></td>\n" +
+    "<td width=\"25%\" bgcolor=\"#F5F5F0\"><center>\n" +
+    "<font size=\"5\" face=\"Times New Roman\"><b>NAG HAMMADI</b></font><br>\n" +
+    "<font size=\"3\">The Gnostic Codices (AD ~340)</font><br>\n" +
+    "<font size=\"2\">English &amp; the Coptic originals</font><br><br>\n" +
+    "<font size=\"4\">[ <a href=\"nag-hammadi/index.html\">READ THEM</a> ]</font>\n" +
+    "</center></td>\n" +
+    "<td width=\"25%\" bgcolor=\"#F5F5F0\"><center>\n" +
+    "<font size=\"5\" face=\"Times New Roman\"><b>PISTIS SOPHIA</b></font><br>\n" +
+    "<font size=\"3\">The Askew Codex</font><br>\n" +
+    "<font size=\"2\">Mead 1921 &amp; the Coptic</font><br><br>\n" +
+    "<font size=\"4\">[ <a href=\"pistis-sophia/index.html\">READ IT</a> ]</font>\n" +
+    "</center></td></tr></table><br>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">" +
+    "Reader's note. The Bible text is the Pure Cambridge Edition of the King James Version. " +
+    "The Apocrypha is kept apart from it, exactly as the King James translators themselves placed it. " +
+    "The Nag Hammadi codices and the Pistis Sophia book are placed beside them as scripture too: the Gospel of Thomas and these other books " +
+    "are living historical words. They give knowledge (gnosis) to whoever reads them with an open mind. " +
+    "It is knowledge that loosens the grip of this evil physical world and lets the spark of the light within you " +
+    "separate itself from the flesh and the ruler of this place. Read slowly, read often, and the kingdom is inside you. " +
+    "All texts here are public domain or freely given for copying. Nothing on these pages is for sale. " +
+    "The pages use no JavaScript at all. Start reading <a href=\"bible/genesis/1.html\">here</a>." +
+    "</font></p>",
+    navBar("./"));
+  fs.writeFileSync(path.join(OUT, "index.html"), html);
+}
+
+// =========================================================
+// PART 2c — PISTIS SOPHIA (Askew Codex; Mead 1921 English + Coptic)
+// =========================================================
+function buildPistisSophia() {
+  const psSrc = path.join(SRC, "ps");
+  if (!fs.existsSync(psSrc)) return { pages: 0, missing: true };
+  const outDir = path.join(OUT, "pistis-sophia");
+  mkdirp(outDir);
+
+  const files = fs.readdirSync(psSrc).filter(f => /^ps\d{3}\.htm$/.test(f)).sort();
+  const BOOKMAP = {
+    "The First Book of Pistis Sophia": "The First Book of Pistis Sophia",
+    "The Second Book of Pistis Sophia": "The Second Book of Pistis Sophia",
+    "The Third Book of Pistis Sophia": "The Third Book of Pistis Sophia",
+    "A Fourth Book": "A Fourth Book (Books of the Saviour, part I)",
+    "A Fifth Book": "A Fifth Book (Books of the Saviour, part II)",
+    "A Sixth Book": "A Sixth Book (Books of the Saviour, part III)"
+  };
+
+  // ---- convert a gnosis page to retro HTML ----
+  const meta = [];
+  for (const f of files) {
+    let s = fs.readFileSync(path.join(psSrc, f), "utf8");
+    const titleFull = ((s.match(/<TITLE>([^<]*)<\/TITLE>/i) || [])[1] || f).trim();
+    const title = titleFull.replace(/^Pistis Sophia:\s*/, "");
+    // body slice
+    let b0 = s.search(/<body[^>]*>/i); b0 = b0 < 0 ? 0 : s.indexOf(">", b0) + 1;
+    let body = s.slice(b0, s.search(/<\/BODY>/i) < 0 ? s.length : s.search(/<\/BODY>/i));
+    body = body.replace(/<link[^>]*>/gi, "");
+    // drop the Gnostic Society banner image + its CENTER
+    body = body.replace(/<img[^>]*GnosticSocietyLibrary[^>]*>/gi, "");
+    body = body.replace(/<p[^>]*>\s*(<br>)?\s*<\/p>/gi, "");
+    body = body.replace(/<CENTER>\s*(<p[^>]*>\s*(<br>)?\s*<\/p>)*\s*(<p><font size="\+2">[\s\S]*?)?<hr>/i, "<hr>");
+    // drop nav block: Index/Previous/Next anchors and following hr
+    body = body.replace(/<A HREF="index\.htm">Index<\/A>[^<]*&nbsp;\s*/gi, "");
+    body = body.replace(/<A HREF="ps\d{3}\.htm">Previous<\/A>[^<]*&nbsp;\s*/gi, "");
+    body = body.replace(/<A HREF="ps\d{3}\.htm">Next[^<]*<\/A>/gi, "");
+    body = body.replace(/<p><HR>\s*<CENTER>\s*<A HREF="ps\d{3}\.htm">Next[^<]*<\/A>\s*<\/CENTER>/gi, "");
+    body = body.replace(/<p[^>]*align="center"[^>]*>\s*<A HREF="http:\/\/gnosis\.org[^>]*>[\s\S]*?<\/A>\s*<\/p>/gi, "");
+    // margnotes
+    body = body.replace(/<span class="margnote">([\s\S]*?)<\/span>/gi,
+      (m, note) => '<font size="2" color="#006600"><i>' + note.replace(/<\/?FONT[^>]*>/gi, "") + "</i></font><br>");
+    body = body.replace(/<span class="rmargnote">([\s\S]*?)<\/span>/gi,
+      (m, note) => "<b>" + note.replace(/<\/?FONT[^>]*>/gi, "") + "</b>&nbsp;");
+    // page anchors
+    body = body.replace(/<A NAME="page_([^"]+)"><FONT[^>]*>p\.\s*([^<]+)<\/FONT><\/A>/gi,
+      '<font size="1" color="#006600">[p.&nbsp;$2]</font>');
+    // headings
+    body = body.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '<center><font size="6"><b>$1</b></font></center>');
+    body = body.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '<center><font size="5"><b>$1</b></font></center>');
+    body = body.replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, '<center><font size="4"><b>$1</b></font></center>');
+    // strip leftover classes/aligns
+    body = body.replace(/<p[^>]*>/gi, "<p>");
+    // remaining internal links -> local pages
+    body = body.replace(/href="(ps\d{3})\.htm"/gi, 'href="$1.html"');
+    const slug = f.replace(".htm", ".html");
+    // find book for this page
+    const bm = titleFull.match(/(The First Book of Pistis Sophia|The Second Book of Pistis Sophia|The Third Book of Pistis Sophia|A Fourth Book|A Fifth Book|A Sixth Book)/);
+    const cm = titleFull.match(/Chapter\s+(\d+)/);
+    meta.push({ slug, title, book: bm ? BOOKMAP[bm[1]] : null, chap: cm ? +cm[1] : null });
+    const idx = files.indexOf(f);
+    const prev = idx > 0 ? files[idx - 1].replace(".htm", ".html") : null;
+    const next = idx < files.length - 1 ? files[idx + 1].replace(".htm", ".html") : null;
+    const pn = (pp, nx) => "<p><font size=\"2\" face=\"Times New Roman\">[" +
+      (pp ? "<a href=\"" + pp + "\">&lt;&lt; Previous</a>" : "<font color=\"#808080\">&lt;&lt; Previous</font>") +
+      "] &nbsp; [<a href=\"index.html\">Contents of this book</a>] &nbsp; [" +
+      (nx ? "<a href=\"" + nx + "\">Next &gt;&gt;</a>" : "<font color=\"#808080\">Next &gt;&gt;</font>") + "]</font></p>\n";
+    const html = page(title + " - Pistis Sophia (Mead translation)",
+      "<center><font size=\"5\" face=\"Times New Roman\"><b>PISTIS SOPHIA</b></font><br>" +
+      "<font size=\"3\" face=\"Times New Roman\">" + esc(title) + "</font></center>\n" +
+      "<hr noshade size=\"1\">\n" + pn(prev, next) + body +
+      "<hr noshade size=\"1\">\n" + pn(prev, next) +
+      "<p><font size=\"2\" face=\"Times New Roman\">Translation by G. R. S. Mead, from the revised edition of 1921 " +
+      "(public domain). Green notes are the translator's running comments from the margins of the printed book. " +
+      "[p. N] is the printed page of that edition.</font></p>",
+      navBar("../"));
+    fs.writeFileSync(path.join(outDir, slug), html);
+  }
+
+  // ---- Coptic pages (Coptic SCRIPTORIUM TEI) ----
+  const optDir = path.join(SRC, "pscopt");
+  let copticRows = "";
+  const copOut = path.join(outDir, "coptic");
+  if (fs.existsSync(optDir)) {
+    mkdirp(copOut);
+    const xmls = fs.readdirSync(optDir).filter(f => f.endsWith(".xml")).sort();
+    for (const xf of xmls) {
+      const x = fs.readFileSync(path.join(optDir, xf), "utf8");
+      const xtitle = (x.match(/<title[^>]*>([^<]+)<\/title>/) || [])[1] || xf;
+      // paragraphs: <p n="N"> ... words in <w ...>surface</w>
+      let body = "";
+      const pRe = /<p[^>]*>([\s\S]*?)<\/p>/g;
+      let pm;
+      while ((pm = pRe.exec(x))) {
+        const words = [];
+        const wRe = /<w[^>]*>([\s\S]*?)<\/w>/g; let wm;
+        while ((wm = wRe.exec(pm[1]))) {
+          const tok = wm[1].replace(/<[^>]+>/g, "").replace(/&apos;/g, "'").trim().replace(/\s+/g, "");
+          if (tok) words.push(tok);
+        }
+        if (words.length) body += "<p><font size=\"4\" face=\"Times New Roman\">" + esc(words.join(" ")) + "</font></p>\n";
+      }
+      const out = copOut + "/" + xf.replace(".xml", ".html");
+      const html = page(xtitle + " - Coptic (Pistis Sophia)",
+        "<center><font size=\"5\" face=\"Times New Roman\"><b>" + esc(xtitle) + "</b></font><br>" +
+        "<font size=\"3\">the Coptic text (Sahidic), British Museum MS Add. 5114 (Askew Codex)</font></center>\n" +
+        "<hr noshade size=\"1\">\n" +
+        "<p><font size=\"2\" face=\"Times New Roman\">Transcription from the open Coptic SCRIPTORIUM corpus (CC-BY). " +
+        "Every word is tagged; here only the Coptic text is shown, paragraph by paragraph. " +
+        "The manuscript is one book, bound in leather, 178 leaves; the English side is " +
+        "<a href=\"../index.html\">here</a>.</font></p>\n<hr noshade size=\"1\">\n" + body,
+        navBar("../../"));
+      fs.writeFileSync(out, html);
+      const nm = xf.match(/pistis\.sophia_(.+?)\.xml/)[1].replace(/_/g, " ");
+      copticRows += "<tr><td><font size=\"4\"><a href=\"coptic/" + xf.replace(".xml", ".html") + "\">" + esc(nm) + "</a></font> " +
+        "<font size=\"2\">(" + (body.match(/<p>/g) || []).length + " paragraphs)</font></td></tr>\n";
+    }
+  }
+
+  // ---- index ----
+  const front = meta.filter(m => !m.book);
+  let idxBody = "";
+  const orderBooks = [
+    "The First Book of Pistis Sophia", "The Second Book of Pistis Sophia", "The Third Book of Pistis Sophia",
+    "A Fourth Book (Books of the Saviour, part I)", "A Fifth Book (Books of the Saviour, part II)",
+    "A Sixth Book (Books of the Saviour, part III)"
+  ];
+  if (front.length) {
+    idxBody += "<p><font size=\"4\">" + front.map(m => "<a href=\"" + m.slug + "\">" + esc(m.title) + "</a>").join(" &nbsp;&#183;&nbsp; ") + "</font></p>\n";
+  }
+  for (const b of orderBooks) {
+    const list = meta.filter(m => m.book === b);
+    if (!list.length) continue;
+    idxBody += "<p><font size=\"5\" face=\"Times New Roman\"><b>" + esc(b) + "</b></font><br><font size=\"4\">" +
+      list.map(m => "<a href=\"" + m.slug + "\">" + (m.chap || esc(m.title.replace(/.*Chapter\s+\d+\s*:?/i, ""))) + "</a>").join(" &nbsp;") + "</font></p>\n";
+  }
+  const html = page("Pistis Sophia - contents",
+    "<center><font size=\"7\" face=\"Times New Roman\"><b>PISTIS SOPHIA</b></font><br>" +
+    "<font size=\"4\" face=\"Times New Roman\">the Pistis Sophia book of the Askew Codex, in the English of G. R. S. Mead (1921) and in the Coptic original</font></center>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">This book is not one of the thirteen Nag Hammadi codices &mdash; it came from the same soil of Egypt a thousand years earlier in history and much later in fortune: " +
+    "bought in the eighteenth century, it has lain in the British Museum ever since as MS Add. 5114. In it the risen Jesus opens to his disciples the regions of light, the fall and the repentance of Pistis Sophia, and the " +
+    "way of the soul upward. Read it with the same mind as the codices beside it: it is knowledge, and knowledge sets free.</font></p>\n" +
+    idxBody +
+    (copticRows ? "<hr noshade size=\"1\">\n<p><font size=\"5\" face=\"Times New Roman\"><b>THE COPTIC ORIGINAL</b></font><br>\n<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\">" + copticRows + "</table></p>\n" : "") +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">English: Mead, <i>Pistis Sophia</i>, revised edition 1921 (public domain; text via the Gnostic Society Library, gnosis.org). " +
+    "Coptic: Coptic SCRIPTORIUM corpus (CC-BY). The British Museum published a facsimile in 1938.</font></p>",
+    navBar("../"));
+  fs.writeFileSync(path.join(outDir, "index.html"), html);
+  return { pages: meta.length, coptic: copticRows ? (copticRows.match(/<tr>/g) || []).length : 0 };
+}
+
+// =========================================================
+async function main() {
+  const books = buildBible();
+  await buildApocrypha();
+  const nh = await buildNH();
+  const ps = buildPistisSophia();
+  buildHome();
+  console.log("KJV books:", books);
+  console.log("NH english sources:", nh.done, nh.failed.length ? "FAILED: " + nh.failed.join("; ") : "");
+  console.log("Facsimile galleries:", Object.keys(facsimiles).length);
+  console.log("Pistis Sophia pages:", ps.pages, "coptic:", ps.coptic);
+  console.log("Site written to", OUT);
+}
+main().catch(e => { console.error(e); process.exit(1); });
