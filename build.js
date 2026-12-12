@@ -757,7 +757,7 @@ function buildPistisSophia() {
   const BOOKMAP = {
     "The First Book of Pistis Sophia": "The First Book of Pistis Sophia",
     "The Second Book of Pistis Sophia": "The Second Book of Pistis Sophia",
-    "The Third Book of Pistis Sophia": "The Third Book of Pistis Sophia",
+    "A Third Book": "The Third Book of Pistis Sophia",
     "A Fourth Book": "A Fourth Book (Books of the Saviour, part I)",
     "A Fifth Book": "A Fifth Book (Books of the Saviour, part II)",
     "A Sixth Book": "A Sixth Book (Books of the Saviour, part III)"
@@ -801,9 +801,14 @@ function buildPistisSophia() {
     body = body.replace(/href="(ps\d{3})\.htm"/gi, 'href="$1.html"');
     const slug = f.replace(".htm", ".html");
     // find book for this page
-    const bm = titleFull.match(/(The First Book of Pistis Sophia|The Second Book of Pistis Sophia|The Third Book of Pistis Sophia|A Fourth Book|A Fifth Book|A Sixth Book)/);
+    const bm = titleFull.match(/(The First Book of Pistis Sophia|The Second Book of Pistis Sophia|A Third Book|A Fourth Book|A Fifth Book|A Sixth Book)/);
     const cm = titleFull.match(/Chapter\s+(\d+)/);
-    meta.push({ slug, title, book: bm ? BOOKMAP[bm[1]] : null, chap: cm ? +cm[1] : null });
+    let t2 = title;
+    if (!t2 || /^ps\d{3}\.htm$/.test(t2)) {
+      const hd = s.match(/\[([A-Z][^\]<]{4,60})\]/);
+      t2 = hd ? hd[1].trim() : f.replace(".htm", "");
+    }
+    meta.push({ slug, title: t2, book: bm ? BOOKMAP[bm[1]] : null, chap: cm ? +cm[1] : null });
     const idx = files.indexOf(f);
     const prev = idx > 0 ? files[idx - 1].replace(".htm", ".html") : null;
     const next = idx < files.length - 1 ? files[idx + 1].replace(".htm", ".html") : null;
