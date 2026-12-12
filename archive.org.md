@@ -1,0 +1,9 @@
+identifier = freeandopenbible
+title = Free And Open Bible - offline KJV Pure Cambridge, Apocrypha, Nag Hammadi and Pistis Sophia library
+creator = moon440 (github)
+description = Static offline HTML reading library: King James Bible Pure Cambridge Edition (66 books, 31102 verses), Apocrypha, complete Nag Hammadi Library in the public-domain Zinner translation with 978 Claremont codex photographs, Pistis Sophia (Mead 1921) with Coptic Askew Codex text. No JavaScript. Source: https://github.com/moon440/freeandopenbible
+uploader = freeandopenbible
+date = 2026-12-12
+collection = software; web
+license = GPL-3.0-only (code); texts public domain / CC-BY as noted in README
+subject = king james bible, nag hammadi, pistis sophia, gnostic gospels, coptic, gospel of thomas, pure cambridge edition, offline library
