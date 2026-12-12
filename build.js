@@ -995,11 +995,11 @@ function buildDownload() {
     "[ <a href=\"https://web.archive.org/web/20261212034456/https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/release-text.zip\">same file, archived copy at the Internet Archive</a> ]</font></td></tr>\n" +
     "</table>\n" +
     "<hr noshade size=\"1\">\n" +
-    "<p><font size=\"2\" face=\"Times New Roman\">Why a download page: a website is a promise someone else keeps for you. " +
-    "A zip file is a promise you keep yourself. This site is also kept at the Internet Archive page by page " +
+    "<p><font size=\"2\" face=\"Times New Roman\">Why a download page: so the library survives. If this site ever goes down, the zip still opens. " +
+    "The pages are also kept at the Internet Archive one by one " +
     "(<a href=\"https://web.archive.org/web/2026/https://moon440.github.io/freeandopenbible/\">archive of the home page</a>) " +
-    "and its full source lives at <a href=\"https://github.com/moon440/freeandopenbible\">github.com/moon440/freeandopenbible</a>. " +
-    "Every text here is public domain or freely given; nothing in these files is under any restriction that stops you copying it onward.</font></p>",
+    "and the full source is at <a href=\"https://github.com/moon440/freeandopenbible\">github.com/moon440/freeandopenbible</a>. " +
+    "Every text here is public domain or freely given. Copy these files, burn them to disc, hand them to someone. That is the point.</font></p>",
     navBar("./"), "./");
   fs.writeFileSync(path.join(OUT, "download.html"), html);
 }
