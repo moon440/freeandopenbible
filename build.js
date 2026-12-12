@@ -767,25 +767,25 @@ function buildHome() {
     "<font size=\"5\" face=\"Times New Roman\"><b>THE HOLY BIBLE</b></font><br>\n" +
     "<font size=\"3\">King James Version</font><br>\n" +
     "<font size=\"2\">Pure Cambridge Edition, 66 books</font><br><br>\n" +
-    "<font size=\"4\">[ <a href=\"bible/index.html\">READ IT</a> ]</font>\n" +
+    "<font size=\"4\">[ <a href=\"bible/index.html\">READ</a> ]</font>\n" +
     "</center></td>\n" +
     "<td width=\"25%\" bgcolor=\"#F5F5F0\"><center>\n" +
     "<font size=\"5\" face=\"Times New Roman\"><b>THE APOCRYPHA</b></font><br>\n" +
     "<font size=\"3\">1 Esdras to 2 Maccabees</font><br>\n" +
     "<font size=\"2\">in the old KJB order, outside the 66</font><br><br>\n" +
-    "<font size=\"4\">[ <a href=\"apocrypha/index.html\">READ THEM</a> ]</font>\n" +
+    "<font size=\"4\">[ <a href=\"apocrypha/index.html\">READ</a> ]</font>\n" +
     "</center></td>\n" +
     "<td width=\"25%\" bgcolor=\"#F5F5F0\"><center>\n" +
     "<font size=\"5\" face=\"Times New Roman\"><b>NAG HAMMADI</b></font><br>\n" +
     "<font size=\"3\">The Gnostic Codices (AD ~340)</font><br>\n" +
     "<font size=\"2\">English &amp; the Coptic originals</font><br><br>\n" +
-    "<font size=\"4\">[ <a href=\"nag-hammadi/index.html\">READ THEM</a> ]</font>\n" +
+    "<font size=\"4\">[ <a href=\"nag-hammadi/index.html\">READ</a> ]</font>\n" +
     "</center></td>\n" +
     "<td width=\"25%\" bgcolor=\"#F5F5F0\"><center>\n" +
     "<font size=\"5\" face=\"Times New Roman\"><b>PISTIS SOPHIA</b></font><br>\n" +
     "<font size=\"3\">The Askew Codex</font><br>\n" +
     "<font size=\"2\">Mead 1921 &amp; the Coptic</font><br><br>\n" +
-    "<font size=\"4\">[ <a href=\"pistis-sophia/index.html\">READ IT</a> ]</font>\n" +
+    "<font size=\"4\">[ <a href=\"pistis-sophia/index.html\">READ</a> ]</font>\n" +
     "</center></td></tr></table><br>\n" +
     "<hr noshade size=\"1\">\n" +
     "<p><font size=\"2\" face=\"Times New Roman\">" +
