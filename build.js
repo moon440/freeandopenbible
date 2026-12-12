@@ -13,14 +13,61 @@ const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 function mkdirp(p) { fs.mkdirSync(p, { recursive: true }); }
 
 // ---------- retro page template ----------
-function page(title, body, nav) {
+// texture: warm sand tile, generated at build time, used via the HTML background attribute (no CSS, no JS)
+function crc32(buf) {
+  let c, table = crc32.t || (crc32.t = (() => { const t = []; for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })());
+  let crc = 0xffffffff;
+  for (const b of buf) crc = table[(crc ^ b) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function pngChunk(type, data) {
+  const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+  const td = Buffer.concat([Buffer.from(type, "ascii"), data]);
+  const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
+  return Buffer.concat([len, td, crc]);
+}
+function makeTexture(file) {
+  const W = 96, H = 96;
+  let seed = 19450401; // found at Nag Hammadi, 11 April 1945
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const raw = Buffer.alloc(H * (W * 4 + 1));
+  let o = 0;
+  for (let y = 0; y < H; y++) {
+    raw[o++] = 0;
+    for (let x = 0; x < W; x++) {
+      let r = 250, g = 241, b = 212;                       // warm sand base
+      const n = (rnd() - 0.5) * 10;                        // fine grain
+      r += n; g += n * 0.95; b += n * 0.8;
+      if (y % 24 < 1) { r -= 4; g -= 4; b -= 3; }          // faint weave lines
+      if (rnd() < 0.006) { r -= 22; g -= 18; b -= 12; }    // sparse darker specks
+      if (rnd() < 0.004) { r += 5; g += 4; b -= 2; }       // sparse warm flecks
+      raw[o++] = Math.max(0, Math.min(255, r));
+      raw[o++] = Math.max(0, Math.min(255, g));
+      raw[o++] = Math.max(0, Math.min(255, b));
+      raw[o++] = 255;
+    }
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4);
+  ihdr[8] = 8; ihdr[9] = 6; // 8-bit RGBA
+  const png = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", require("zlib").deflateSync(raw, { level: 9 })),
+    pngChunk("IEND", Buffer.alloc(0))
+  ]);
+  fs.writeFileSync(file, png);
+}
+
+function page(title, body, nav, relHome) {
+  const bg = (relHome || "./") + "texture.png";
   return (
     "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\">" + NL +
     "<html>" + NL + "<head>" + NL +
     "<title>" + esc(title) + "</title>" + NL +
     "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">" + NL +
     "</head>" + NL +
-    "<body bgcolor=\"#FFFFFF\" text=\"#000000\" link=\"#0000EE\" vlink=\"#551A8B\" alink=\"#FF0000\">" + NL +
+    "<body background=\"" + bg + "\" bgcolor=\"#FAF1D4\" text=\"#000000\" link=\"#0000EE\" vlink=\"#551A8B\" alink=\"#FF0000\">" + NL +
     (nav || "") + NL + body + NL +
     "<hr noshade size=\"1\">" + NL +
     "<p><font size=\"2\" face=\"Times New Roman\">King James Bible &amp; Nag Hammadi Library. A private offline reading room.<br>" +
@@ -156,7 +203,7 @@ function buildBible() {
         body + "\n<hr noshade size=\"1\">\n" + chapRow(prev, next) +
         "<p><font size=\"2\" face=\"Times New Roman\">Words in <i>italics</i> are supplied by the translators. " +
         "Sentences marked &#9670; are the ancient chapter headings.</font></p>",
-        nav);
+        nav, "../../");
       fs.writeFileSync(path.join(OUT, "bible", slug, ch + ".html"), html);
     }
     // book front page (same folder level)
@@ -166,7 +213,7 @@ function buildBible() {
       "<font size=\"2\" face=\"Times New Roman\">" + chs.length + " chapters</font></center>\n" +
       "<hr noshade size=\"1\">\n" +
       "<p>Go to a chapter:<br><font size=\"4\">" + links + "</font></p>",
-      navBar("../../"));
+      navBar("../../"), "../../");
     fs.writeFileSync(path.join(OUT, "bible", slug, "index.html"), html);
   }
 
@@ -199,7 +246,7 @@ function buildBible() {
     "<a href=\"../apocrypha/index.html\">The Apocrypha</a>. " +
     "Electronic text of the Pure Cambridge Edition published freely at " +
     "<a href=\"http://www.bibleprotector.com\">bibleprotector.com</a>.</font></p>",
-    navBar("../"));
+    navBar("../"), "../");
   fs.writeFileSync(path.join(OUT, "bible", "index.html"), html);
   return order.length;
 }
@@ -266,14 +313,14 @@ async function buildApocrypha() {
         navBar("../../") + "<p><font size=\"2\" face=\"Times New Roman\">[" +
         (prevC ? "<a href=\"" + prevC.num + ".html\">&lt;&lt; Previous Chapter</a>" : "<font color=\"#808080\">&lt;&lt; Previous Chapter</font>") +
         "] &nbsp; [<a href=\"index.html\">" + esc(title) + "</a>] &nbsp; [" +
-        (nextC ? "<a href=\"" + nextC.num + ".html\">Next Chapter &gt;&gt;</a>" : "<font color=\"#808080\">Next Chapter &gt;&gt;</font>") + "]</font></p>");
+        (nextC ? "<a href=\"" + nextC.num + ".html\">Next Chapter &gt;&gt;</a>" : "<font color=\"#808080\">Next Chapter &gt;&gt;</font>") + "]</font></p>", "../../");
       fs.writeFileSync(path.join(dir, slug, c.num + ".html"), html);
     }
     const links = chapters.map(cc => "<a href=\"" + cc.num + ".html\">" + cc.num + "</a>").join(" &nbsp;");
     const bi = page(title + " - Apocrypha contents",
       "<center><font size=\"5\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font></center>\n" +
       "<p>Go to a chapter:<br><font size=\"4\">" + links + "</font></p>",
-      navBar("../../"));
+      navBar("../../"), "../../");
     fs.writeFileSync(path.join(dir, slug, "index.html"), bi);
     rows += "<tr><td><font size=\"4\"><a href=\"" + slug + "/index.html\">" + esc(title) + "</a></font>" +
       "<font size=\"2\"> (" + chapters.length + " ch.)</font></td></tr>\n";
@@ -286,7 +333,7 @@ async function buildApocrypha() {
     "They are kept here separately, in the plain King James tradition of the text, for reference. " +
     "The Jews did not receive them into the canon; the 1611 translators set them by themselves between the testaments.</font></p>\n" +
     "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\">\n" + rows + "</table>",
-    navBar("../"));
+    navBar("../"), "../");
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
 
@@ -615,7 +662,7 @@ async function buildNH() {
         "edited by Mark M. Mattison, committed to the public domain. " +
         "Red [p.N] marks are the codex page numbers of the manuscript.</i></font></p>\n" + fac +
         "<hr noshade size=\"1\">\n" + main + extra,
-        navBar("../../"));
+        navBar("../../"), "../../");
       fs.writeFileSync(path.join(txtDir, slug + ".html"), localiseImages(html, "../coptic/images/"));
       indexRows += "<tr><td valign=\"top\"><font size=\"3\">" + sigla + "</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"texts/" + slug + ".html\">" + esc(title) + "</a></font></td></tr>\n";
     }
@@ -647,7 +694,7 @@ async function buildNH() {
       "<p><font size=\"2\">Transcription from the open Coptic SCRIPTORIUM corpus (CC-BY). Photographs of every leaf sit in the " +
       "<a href=\"ii2.html\">manuscript gallery of this site</a>. " +
       "English side: <a href=\"../texts/ii2.html\">The Gospel of Thomas in English</a>.</font></p>",
-      navBar("../../"));
+      navBar("../../"), "../../");
     fs.writeFileSync(path.join(copDir, "gospel-of-thomas.html"), html);
     copticRows += "<tr><td><font size=\"4\"><a href=\"coptic/gospel-of-thomas.html\">The Gospel of Thomas (II,2)</a></font> <font size=\"2\">(full Coptic transcription)</font></td></tr>\n";
   }
@@ -675,7 +722,7 @@ async function buildNH() {
       "<p><font size=\"2\" face=\"Times New Roman\">The manuscript itself, leaf by leaf. The photographs are stored on this computer with the site, " +
       "so they open without internet. Original archive: Claremont Colleges, Nag Hammadi Archive. " +
       "Reading: English translation at <a href=\"../texts/" + slug + ".html\">texts/" + slug + ".html</a>.</font></p>" +
-      body, navBar("../../"));
+      body, navBar("../../"), "../../");
     fs.writeFileSync(path.join(copDir, slug + ".html"), html);
     facRows += "<tr><td valign=\"top\"><font size=\"3\">" + sigla + "</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"coptic/" + slug + ".html\">" + esc(title) + "</a></font> <font size=\"2\">(" + pages.length + " pages)</font></td></tr>\n";
   }
@@ -699,7 +746,7 @@ async function buildNH() {
     "<p><font size=\"2\" face=\"Times New Roman\">Full scholarly Coptic transcriptions of every tractate are printed in the " +
     "Nag Hammadi Studies series (Brill). Facsimiles: <a href=\"https://ccdl.claremont.edu/digital/collection/nha\">Claremont Nag Hammadi Archive</a>. " +
     "French critical edition: <a href=\"https://www.naghammadi.org\">naghammadi.org</a>.</font></p>",
-    navBar("../"));
+    navBar("../"), "../");
   fs.writeFileSync(path.join(nhDir, "index.html"), html);
   return { done, failed };
 }
@@ -750,8 +797,9 @@ function buildHome() {
     "separate itself from the flesh and the ruler of this place. Read slowly, read often, and the kingdom is inside you. " +
     "All texts here are public domain or freely given for copying. Nothing on these pages is for sale. " +
     "The pages use no JavaScript at all. Start reading <a href=\"bible/genesis/1.html\">here</a>." +
-    "</font></p>",
-    navBar("./"));
+    "</font></p>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">Want a copy of everything? <a href=\"download.html\">Download the whole site as one zip file</a> (backup of all pages, images and source).</font></p>",
+    navBar("./"), "./");
   fs.writeFileSync(path.join(OUT, "index.html"), html);
 }
 
@@ -847,7 +895,7 @@ function buildPistisSophia() {
       "<p><font size=\"2\" face=\"Times New Roman\">Translation by G. R. S. Mead, from the revised edition of 1921 " +
       "(public domain). Green notes are the translator's running comments from the margins of the printed book. " +
       "[p. N] is the printed page of that edition.</font></p>",
-      navBar("../"));
+      navBar("../"), "../");
     fs.writeFileSync(path.join(outDir, slug), html);
   }
 
@@ -883,7 +931,7 @@ function buildPistisSophia() {
         "Every word is tagged; here only the Coptic text is shown, paragraph by paragraph. " +
         "The manuscript is one book, bound in leather, 178 leaves; the English side is " +
         "<a href=\"../index.html\">here</a>.</font></p>\n<hr noshade size=\"1\">\n" + body,
-        navBar("../../"));
+        navBar("../../"), "../../");
       fs.writeFileSync(out, html);
       const nm = xf.match(/pistis\.sophia_(.+?)\.xml/)[1].replace(/_/g, " ");
       copticRows += "<tr><td><font size=\"4\"><a href=\"coptic/" + xf.replace(".xml", ".html") + "\">" + esc(nm) + "</a></font> " +
@@ -920,18 +968,51 @@ function buildPistisSophia() {
     "<hr noshade size=\"1\">\n" +
     "<p><font size=\"2\" face=\"Times New Roman\">English: Mead, <i>Pistis Sophia</i>, revised edition 1921 (public domain; text via the Gnostic Society Library, gnosis.org). " +
     "Coptic: Coptic SCRIPTORIUM corpus (CC-BY). The British Museum published a facsimile in 1938.</font></p>",
-    navBar("../"));
+    navBar("../"), "../");
   fs.writeFileSync(path.join(outDir, "index.html"), html);
   return { pages: meta.length, coptic: copticRows ? (copticRows.match(/<tr>/g) || []).length : 0 };
 }
 
 // =========================================================
+// PART 3b — DOWNLOAD PAGE (backup of everything)
+// =========================================================
+function buildDownload() {
+  const html = page("Download - the whole site as one file",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>DOWNLOAD</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">this entire library as a single file, for keeping</font></center>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">Everything you are reading here: all 1,741 pages, the Bible, the Apocrypha, " +
+    "the Nag Hammadi codices, Pistis Sophia, the Coptic, the manuscript photographs, and the source code that builds it, " +
+    "fits in one zip file. Download it once, keep it forever, give it to someone else. It opens with any browser, needs no internet, " +
+    "no installation, no permission.</font></p>\n" +
+    "<table border=\"1\" cellpadding=\"8\" cellspacing=\"0\">\n" +
+    "<tr><td><font size=\"4\"><b>freeandopenbible-full.zip</b> (189 MB)</font><br>" +
+    "<font size=\"2\">The complete site: every page plus all 978 codex photographs plus build.js, README and LICENSE.</font><br>" +
+    "<font size=\"4\">[ <a href=\"https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/freeandopenbible-full.zip\">download from GitHub</a> ]</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><b>release-text.zip</b> (4.9 MB)</font><br>" +
+    "<font size=\"2\">The whole readable library without the manuscript photographs. All text, all links, everything still works offline.</font><br>" +
+    "<font size=\"4\">[ <a href=\"https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/release-text.zip\">download from GitHub</a> ] " +
+    "[ <a href=\"https://web.archive.org/web/20261212034456/https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/release-text.zip\">same file, archived copy at the Internet Archive</a> ]</font></td></tr>\n" +
+    "</table>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">Why a download page: a website is a promise someone else keeps for you. " +
+    "A zip file is a promise you keep yourself. This site is also kept at the Internet Archive page by page " +
+    "(<a href=\"https://web.archive.org/web/2026/https://moon440.github.io/freeandopenbible/\">archive of the home page</a>) " +
+    "and its full source lives at <a href=\"https://github.com/moon440/freeandopenbible\">github.com/moon440/freeandopenbible</a>. " +
+    "Every text here is public domain or freely given; nothing in these files is under any restriction that stops you copying it onward.</font></p>",
+    navBar("./"), "./");
+  fs.writeFileSync(path.join(OUT, "download.html"), html);
+}
+
+// =========================================================
 async function main() {
+  makeTexture(path.join(OUT, "texture.png"));
   const books = buildBible();
   await buildApocrypha();
   const nh = await buildNH();
   const ps = buildPistisSophia();
   buildHome();
+  buildDownload();
   console.log("KJV books:", books);
   console.log("NH english sources:", nh.done, nh.failed.length ? "FAILED: " + nh.failed.join("; ") : "");
   console.log("Facsimile galleries:", Object.keys(facsimiles).length);
