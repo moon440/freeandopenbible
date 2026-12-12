@@ -1078,6 +1078,7 @@ function buildEvidence() {
     "which codex witness it translates, the translator's name, and the SHA-256 fingerprint of the source file at translation time. The table below is generated from that metadata, not typed by hand.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>4. The codex colophons.</b> Ancient books end by naming themselves. The closing lines of each tractate (shown below, where preserved) " +
     "match the titles handed down in the standard scholarly editions (the Nag Hammadi Studies series, Brill, and the French critical edition at naghammadi.org).</font></p>\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\"><b>Is the translation itself reputable?</b> Samuel Zinner holds a Ph.D. from the University of Nebraska-Lincoln (2002) with eighteen credit hours of graduate Greek plus Coptic text work, has served as a peer-review referee for academic journals, and published his monograph <i>The Gospel of Thomas: In the Light of Early Jewish, Christian and Islamic Esoteric Trajectories</i> (Matheson Trust, 2011) with articles in journals such as <i>Holocaust and Genocide Studies</i> (Oxford University Press). His Nag Hammadi work was edited by Mark M. Mattison, editor of the Other Gospels research site, with the explicit purpose above: a translation free enough for anyone to copy. Where his rendering differs from the standard scholarly ones (for example, \"he wrote them, even Judah the Twin\" for the Coptic of Thomas 1, where Lambdin wrote \"Didymos Judas Thomas wrote them down\"), it is not error: the Coptic is genuinely ambiguous, and Zinner prints such choices openly with notes. Compare any passage against the manuscript photographs on this site: the translation follows the ink.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>5. Torn pages.</b> The brackets [ . . . ] you see throughout are honest scholarship, not gaps in this copy: the manuscripts are damaged. " +
     "Where one codex is torn, another copy of the same book fills the hole (the Apocryphon of John survives in four copies, the First Apocalypse of James in three, Eugnostos in two). " +
     "The facsimile galleries show the actual damaged leaves.</font></p>\n" +
@@ -1095,6 +1096,28 @@ function buildEvidence() {
   fs.writeFileSync(path.join(OUT, "nag-hammadi", "evidence.html"), html);
 }
 
+// turn every external hyperlink into plain text (offline purity); download.html keeps its links
+function defangLinks(dirPath, skip) {
+  let n = 0;
+  (function walk(d) {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (f.name.endsWith(".html") && p !== skip) {
+        let s = fs.readFileSync(p, "utf8");
+        const before = s;
+        s = s.replace(/<a href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (m, url, text) => {
+          n++;
+          const t = text.replace(/<[^>]+>/g, "").trim();
+          return t + " (" + url + ")";
+        });
+        if (s !== before) fs.writeFileSync(p, s);
+      }
+    }
+  })(dirPath);
+  return n;
+}
+
 // =========================================================
 async function main() {
   makeTexture(path.join(OUT, "texture.png"));
@@ -1104,6 +1127,8 @@ async function main() {
   const ps = buildPistisSophia();
   buildHome();
   buildEvidence();
+  const def = defangLinks(OUT, path.join(OUT, "download.html"));
+  console.log("external links defanged to plain text:", def);
   buildDownload();
   console.log("KJV books:", books);
   console.log("NH english sources:", nh.done, nh.failed.length ? "FAILED: " + nh.failed.join("; ") : "");
