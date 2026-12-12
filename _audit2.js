@@ -261,4 +261,39 @@ let fails = 0, units = 0, pages = 0;
   console.log("Coptic transcription pages failing", cf);
 }
 
+// ---------- Greek section ----------
+{
+  let gf = 0;
+  const gchecks = [
+    ["logia.html", [SRC + "/greek/62840.xml", SRC + "/greek/62838.xml", SRC + "/greek/62839.xml", SRC + "/nh/mead-fff72.htm"], true],
+    ["naassenes.html", [SRC + "/nh/mead-fff27.htm"], false],
+    ["peratae.html", [SRC + "/nh/mead-fff28.htm"], false],
+    ["ophites.html", [SRC + "/nh/mead-fff24.htm", SRC + "/nh/mead-fff26.htm"], false],
+    ["valentinus.html", ["fff42", "fff43", "fff44", "fff45", "fff46", "fff47", "fff48", "fff50", "fff51"].map(p => SRC + "/nh/mead-" + p + ".htm"), false],
+    ["peter.html", [SRC + "/nh/mead-fff71.htm"], false],
+    ["egerton.html", [SRC + "/greek/63527.xml"], true],
+    ["soter.html", [SRC + "/greek/64601.xml"], true]
+  ];
+  for (const [file, sources, isXml] of gchecks) {
+    const units = [];
+    for (const sp of sources) {
+      const raw = fs.readFileSync(sp, "utf8");
+      units.push(sp.endsWith(".xml") ? B.dclpGreek(raw) : B.fffBody(raw));
+    }
+    const html = fs.readFileSync(SITE + "/greek/" + file, "utf8");
+    pages++;
+    const hs = stream(html);
+    for (let u of units) {
+      u = stream(u);
+      if (!u) continue;
+      if (!hs.includes(u)) {
+        let lo = 0, hi = u.length;
+        while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (hs.includes(u.slice(0, mid))) lo = mid; else hi = mid - 1; }
+        if (lo < u.length * 0.98) { gf++; console.log("GREEK BREAK", file, "at", lo, "of", u.length, "next:", JSON.stringify(u.slice(lo, lo + 70))); }
+      }
+    }
+  }
+  console.log("Greek pages failing", gf);
+}
+
 console.log("\nTOTAL: pages", pages, "units", units, "FAILURES", fails);

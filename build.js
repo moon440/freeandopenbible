@@ -86,7 +86,8 @@ function navBar(relHome) {
     "<a href=\"" + relHome + "bible/index.html\">King James Bible</a>] &nbsp; [" +
     "<a href=\"" + relHome + "apocrypha/index.html\">Apocrypha</a>] &nbsp; [" +
     "<a href=\"" + relHome + "nag-hammadi/index.html\">Nag Hammadi Library</a>] &nbsp; [" +
-    "<a href=\"" + relHome + "pistis-sophia/index.html\">Pistis Sophia</a>]" +
+    "<a href=\"" + relHome + "pistis-sophia/index.html\">Pistis Sophia</a>] &nbsp; [" +
+    "<a href=\"" + relHome + "greek/index.html\">Original Greek</a>]" +
     "</font></td></tr></table>" + NL
   );
 }
@@ -464,6 +465,7 @@ function lkSegments(md) {
     if (kind === "footnote") continue;               // apparatus, not text
     if (/^Notes$/i.test(en)) continue;
     if (/^\[?\[?\d+\]?\]?\(#_ftn/.test(en)) continue; // stray backlinks
+    if (/op\. cit\./i.test(en) && en.length < 400) continue; // misclassified apparatus blocks
     segs.push({ id: m[1], kind, en });
   }
   if (!segs.length) {
@@ -589,6 +591,8 @@ function zinnerLine(line) {
   let t = line;
   t = esc(t);
   t = t.replace(/\u00ab(\d+)\|(\d+)\/default\.jpg\u00bb/g, ' <a href="../coptic/images/$2.jpg" target="_blank"><font size="1" color="#800000">[p.$1]</font></a> ');
+  t = t.replace(/\u00ab(\d+)\|(\d+)\u00bb/g, ' <font size="1" color="#800000">[p.$1]</font> ');
+  t = t.replace(/\u00ab(\d+)\u00bb/g, ' <font size="1" color="#800000">[p.$1]</font> ');
   for (let pass = 0; pass < 3; pass++) t = t.replace(/\{([^{}|]*?):(\d+)\}/g, "$1");  // {word:note} -> word (handles nesting)
   t = t.replace(/\{([^{}|]+)\s*\|\s*[^{}]+\}/g, "$1");   // {Thomas 2 | /thomas/#2} -> Thomas 2
   t = t.replace(/\{\s*\d*\s*\}/g, "");                    // any leftover bare braces
@@ -814,6 +818,56 @@ async function buildNH() {
     return [slug, slug];
   }
 
+  // ---- Berlin Codex companion block ----
+  let berlinRows = "";
+  {
+    const mary = path.join(SRC, "nh", "zj-mary.json");
+    if (fs.existsSync(mary)) {
+      const j = JSON.parse(fs.readFileSync(mary, "utf8"));
+      const html = page("The Gospel of Mary (Berlin Codex)",
+        "<center><font size=\"6\" face=\"Times New Roman\"><b>The Gospel of Mary</b></font><br>" +
+        "<font size=\"2\" face=\"Times New Roman\">Berlin Codex BG 8502,1 &mdash; not part of the 1945 Nag Hammadi find</font></center>\n" +
+        "<hr noshade size=\"1\">\n" +
+        "<p><font size=\"2\" face=\"Times New Roman\"><i>English translation from the Coptic by Samuel Zinner, edited by Mark M. Mattison, committed to the public domain. " +
+        "This codex was found at Akhmim in the 1890s and bought in Cairo by Carl Reinhardt; it has been in the Berlin Museum since. Five pages of it are missing.</i></font></p>\n" +
+        "<hr noshade size=\"1\">\n" + renderZinnerChapters(j),
+        navBar("../../"), "../../");
+      fs.writeFileSync(path.join(txtDir, "bg1.html"), html);
+      berlinRows += "<tr><td valign=\"top\"><font size=\"3\">BG 8502,1</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"texts/bg1.html\">The Gospel of Mary</a></font> <font size=\"2\" color=\"#800000\"><i>(unique to the Berlin Codex)</i></font></td></tr>\n";
+    }
+    berlinRows += "<tr><td valign=\"top\"><font size=\"3\">BG 8502,2</font></td><td>&nbsp;</td><td><font size=\"4\">The Apocryphon of John (short version) &mdash; <a href=\"texts/ii1.html\">read it inside the synoptic Apocryphon pages</a></font> <font size=\"2\" color=\"#800000\"><i>(the Berlin witness is printed there beside the Nag Hammadi copies)</i></font></td></tr>\n";
+    berlinRows += "<tr><td valign=\"top\"><font size=\"3\">BG 8502,3</font></td><td>&nbsp;</td><td><font size=\"4\">The Sophia of Jesus Christ &mdash; <a href=\"texts/iii4.html\">read it at NHC III,4</a></font> <font size=\"2\" color=\"#800000\"><i>(that page carries both the Nag Hammadi and Berlin copies together)</i></font></td></tr>\n";
+    const act = path.join(SRC, "nh", "bg-act-peter.txt");
+    if (fs.existsSync(act)) {
+      const txt = fs.readFileSync(act, "utf8");
+      const bodyStart = txt.indexOf("Introduction:");
+      let body = "";
+      txt.slice(bodyStart).split(/\n\s*\n/).forEach(par => {
+        const p = par.trim();
+        if (!p) return;
+        if (/^\[1\] /.test(p)) { body += "<p><font size=\"2\" color=\"#555555\"><b>Note.</b> " + italics(p.slice(4)) + "</font></p>\n"; return; }
+        if (/^Note$/i.test(p)) return;
+        if (/^(Introduction|Peter Heals|Peter Shares|What Happened|Conclusion)/.test(p) && p.length < 60) { body += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + italics(p) + "</b></font></p>\n"; return; }
+        if (/^The Act of Peter$/.test(p)) { body += "<p><font size=\"3\"><b>" + p + "</b></font></p>\n"; return; }
+        body += "<p><font size=\"4\">" + italics(p) + "</font></p>\n";
+      });
+      const html = page("The Act of Peter (Berlin Codex)",
+        "<center><font size=\"6\" face=\"Times New Roman\"><b>The Act of Peter</b></font><br>" +
+        "<font size=\"2\" face=\"Times New Roman\">Berlin Codex BG 8502,4 &mdash; not part of the 1945 Nag Hammadi find</font></center>\n" +
+        "<hr noshade size=\"1\">\n" +
+        "<p><font size=\"2\" face=\"Times New Roman\"><i>English translation from the Coptic by Samuel Zinner, edited by Mark M. Mattison, committed to the public domain. " +
+        "The codex was found at Akhmim in the 1890s, acquired in Cairo by Carl Reinhardt in 1896, and is in the Berlin Museum. " +
+        "Two pages of this tractate (133-134) are lost; the brackets are the translator's, marking gaps and clarifications.</i></font></p>\n" +
+        "<hr noshade size=\"1\">\n" + body,
+        navBar("../../"), "../../");
+      fs.writeFileSync(path.join(txtDir, "bg4.html"), html);
+      berlinRows += "<tr><td valign=\"top\"><font size=\"3\">BG 8502,4</font></td><td>&nbsp;</td><td><font size=\"4\"><a href=\"texts/bg4.html\">The Act of Peter</a></font> <font size=\"2\" color=\"#800000\"><i>(unique to the Berlin Codex)</i></font></td></tr>\n";
+    }
+  }
+  const berlinBlock = "<hr noshade size=\"1\">\n<p><font size=\"4\" face=\"Times New Roman\"><b>The Berlin Codex (BG 8502) &mdash; companion codex, not part of the 1945 find.</b> " +
+    "Found at Akhmim in the 1890s, bought in Cairo by Carl Reinhardt in 1896. Two of its four books are unique; two are other copies of books already above, printed with them rather than twice.</font></p>\n" +
+    "<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\">\n" + berlinRows + "</table>\n";
+
   const html = page("The Nag Hammadi Library (the Gnostic Gospels)",
     "<center><font size=\"6\" face=\"Times New Roman\"><b>THE NAG HAMMADI LIBRARY</b></font><br>" +
     "<font size=\"3\" face=\"Times New Roman\">the Coptic gnostic codices found near Nag Hammadi in Egypt in 1945</font></center>\n" +
@@ -822,7 +876,7 @@ async function buildNH() {
     "about AD 390, found again in 1945. Read here in the public-domain English translations by Samuel Zinner, " +
     "with the original Coptic: the Gospel of Thomas in transcription, and photographs of the actual manuscript pages for the other works.</font></p>\n" +
     "<p><font size=\"4\">How do we know these are the real texts? <a href=\"evidence.html\">Authenticity evidence</a></font></p>\n" +
-    indexRows +
+    indexRows + berlinBlock +
     "<hr noshade size=\"1\">\n" +
     "<p><font size=\"5\" face=\"Times New Roman\"><b>THE ORIGINAL COPTIC</b></font></p>\n" +
     "<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\">" + copticRows + facRows + "</table>\n" +
@@ -881,7 +935,7 @@ function buildHome() {
     "All texts here are public domain or freely given for copying. Nothing on these pages is for sale. " +
     "The pages use no JavaScript at all. Start reading <a href=\"bible/genesis/1.html\">here</a>." +
     "</font></p>\n" +
-    "<p><font size=\"2\" face=\"Times New Roman\">Want a copy of everything? <a href=\"download.html\">Download the whole site as one zip file</a> (backup of all pages, images and source).</font></p>",
+    "<p><font size=\"2\" face=\"Times New Roman\">Want a copy of everything? <a href=\"download.html\">Download the whole site as one zip file</a> (backup of all pages, images and source). Also on these shelves: <a href=\"greek/index.html\">the gnostic gospels in their original Greek</a>.</font></p>",
     navBar("./"), "./");
   fs.writeFileSync(path.join(OUT, "index.html"), html);
 }
@@ -1054,7 +1108,13 @@ function buildPistisSophia() {
 // =========================================================
 // PART 3b — DOWNLOAD PAGE (backup of everything)
 // =========================================================
+function countHtml(dirPath) {
+  let n = 0;
+  (function w(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) w(p); else if (f.name.endsWith(".html")) n++; } })(dirPath);
+  return n;
+}
 function buildDownload() {
+  const total = countHtml(OUT) + 1; // + this page
   const html = page("Download - the whole site as one file",
     "<center><font size=\"6\" face=\"Times New Roman\"><b>DOWNLOAD</b></font><br>" +
     "<font size=\"3\" face=\"Times New Roman\">this entire library as a single file, for keeping</font></center>\n" +
@@ -1087,7 +1147,7 @@ function buildEvidence() {
   const rows = [];
   for (const [num, cname, list] of CODEX) {
     for (const [sigla, title, lkFile, richFile] of list) {
-      if (lkFile.startsWith("PLACEHOLDER")) { rows.push({ sigla, title, witnesses: "four copies: II,1 / III,1 / IV,1 / Berlin", note: "PD translation linked, not mirrored" }); continue; }
+      if (lkFile === "PLACEHOLDER_APOCRYPHON_OF_JOHN") { rows.push({ sigla, title, witnesses: "NHC II,1 + NHC III,1 + NHC IV,1 + BG 8502,2 (four copies, synoptic)", note: "Samuel Zinner | synoptic JSON | embedded in full on this site" }); continue; }
       const local = path.join(SRC, "nhlk", lkFile);
       if (!fs.existsSync(local)) continue;
       const md = fs.readFileSync(local, "utf8");
@@ -1123,10 +1183,10 @@ function buildEvidence() {
     "which codex witness it translates, the translator's name, and the SHA-256 fingerprint of the source file at translation time. The table below is generated from that metadata, not typed by hand.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>4. The codex colophons.</b> Ancient books end by naming themselves. The closing lines of each tractate (shown below, where preserved) " +
     "match the titles handed down in the standard scholarly editions (the Nag Hammadi Studies series, Brill, and the French critical edition at naghammadi.org).</font></p>\n" +
-    "<p><font size=\"4\" face=\"Times New Roman\"><b>Is the translation itself reputable?</b> Samuel Zinner holds a Ph.D. from the University of Nebraska-Lincoln (2002) with eighteen credit hours of graduate Greek plus Coptic text work, has served as a peer-review referee for academic journals, and published his monograph <i>The Gospel of Thomas: In the Light of Early Jewish, Christian and Islamic Esoteric Trajectories</i> (Matheson Trust, 2011). His Nag Hammadi work was edited by Mark M. Mattison, editor of the Other Gospels research site, with the explicit purpose above: a translation free enough for anyone to copy. Where his rendering differs from the standard scholarly ones (for example, \"he wrote them, even Judah the Twin\" for the Coptic of Thomas 1, where Lambdin wrote \"Didymos Judas Thomas wrote them down\"), it is not error: the Coptic is genuinely ambiguous, and Zinner prints such choices openly with notes. Compare any passage against the manuscript photographs on this site: the translation follows the ink.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>5. Torn pages.</b> The brackets [ . . . ] you see throughout are honest scholarship, not gaps in this copy: the manuscripts are damaged. " +
     "Where one codex is torn, another copy of the same book fills the hole (the Apocryphon of John survives in four copies, the First Apocalypse of James in three, Eugnostos in two). " +
     "The facsimile galleries show the actual damaged leaves.</font></p>\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\"><b>Is the translation itself reputable?</b> Samuel Zinner holds a Ph.D. from the University of Nebraska-Lincoln (2002) with eighteen credit hours of graduate Greek plus Coptic text work, has served as a peer-review referee for academic journals, and published his monograph <i>The Gospel of Thomas: In the Light of Early Jewish, Christian and Islamic Esoteric Trajectories</i> (Matheson Trust, 2011). His Nag Hammadi work was edited by Mark M. Mattison, editor of the Other Gospels research site, with the explicit purpose above: a translation free enough for anyone to copy. Where his rendering differs from the standard scholarly ones (for example, \"he wrote them, even Judah the Twin\" for the Coptic of Thomas 1, where Lambdin wrote \"Didymos Judas Thomas wrote them down\"), it is not error: the Coptic is genuinely ambiguous, and Zinner prints such choices openly with notes. Compare any passage against the manuscript photographs on this site: the translation follows the ink.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>Pistis Sophia</b> is a different manuscript with its own paper trail: one codex, British Library Add MS 10164 (the Askew Codex), " +
     "bought by the British Museum in 1785, photographed and published in full by Mead in 1921 and in a French critical edition today. Mead's own account of that history is on the Introduction page of this site.</font></p>\n" +
     "<p><font size=\"4\" face=\"Times New Roman\"><b>The King James text</b> is the Pure Cambridge Edition as published by bibleprotector.com, whose editor Matthew Verschuur documents the " +
@@ -1153,7 +1213,10 @@ function defangLinks(dirPath, skip) {
         const before = s;
         s = s.replace(/<a href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (m, url, text) => {
           n++;
-          const t = text.replace(/<[^>]+>/g, "").trim();
+          const t = text.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+          // if the link text already IS the url (or the bare domain of it), print once
+          if (!t || t.replace(/^www\./, "") === url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) return url;
+          if (url.replace(/^https?:\/\/(www\.)?/, "").startsWith(t.replace(/^www\./, "")) && t.length > 8) return url;
           return t + " (" + url + ")";
         });
         if (s !== before) fs.writeFileSync(p, s);
@@ -1164,12 +1227,126 @@ function defangLinks(dirPath, skip) {
 }
 
 // =========================================================
+// PART 2d — IN THE ORIGINAL GREEK
+// =========================================================
+function fffBody(html) {
+  let b = html.slice(html.indexOf("<BODY>") >= 0 ? html.indexOf("<BODY>") + 6 : 0);
+  const endi = b.search(/<\/BODY>/i);
+  if (endi > 0) b = b.slice(0, endi);
+  // drop header CENTER (nav + title + amazon) up to second HR
+  b = b.replace(/^[\s\S]*?<HR>[\s\S]*?<HR>/i, "");
+  // drop footer: last HR onwards
+  const lastHr = b.lastIndexOf("<HR");
+  if (lastHr > 0) b = b.slice(0, lastHr);
+  // strip intra-book navigation anchors, keep their text
+  b = b.replace(/<A HREF="fff\d+\.htm"[^>]*>([\s\S]*?)<\/A>/gi, "$1");
+  b = b.replace(/<A HREF="index\.htm"[^>]*>([\s\S]*?)<\/A>/gi, "$1");
+  return psTransform("<body>" + b + "</body>");
+}
+function dclpGreek(xml) {
+  const m = xml.match(/<div[^>]*type="edition"[^>]*>([\s\S]*)<\/div>/);
+  let t = m ? m[1] : xml;
+  t = t.replace(/<choice>\s*<reg>([\s\S]*?)<\/reg>\s*<orig>[\s\S]*?<\/orig>\s*<\/choice>/g, "$1");
+  t = t.replace(/<supplied[^>]*>([\s\S]*?)<\/supplied>/g, "[$1]");
+  t = t.replace(/<gap[^>]*extent="(\d+)"[^>]*\/>/g, (mm, n) => "[. ".repeat(Math.min(+n, 20)) + "]");
+  t = t.replace(/<unclear[^>]*>([\s\S]*?)<\/unclear>/g, "$1?");
+  t = t.replace(/<lb[^>]*\/>/g, " ").replace(/<ab>/g, "\n").replace(/<\/ab>/g, "\n");
+  t = t.replace(/<head>([\s\S]*?)<\/head>/g, "\n$1\n");
+  t = t.replace(/<[^>]+>/g, "");
+  return t.replace(/&alpha;/g, "\u03b1").replace(/&#\d+;/g, "")
+    .replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+}
+function buildGreek() {
+  const outDir = path.join(OUT, "greek");
+  mkdirp(outDir);
+  const greek = (s) => (s.match(/[\u0386-\u03ff\u2c80-\u2cff]/g) || []).length;
+  const noteAnti = "<p><font size=\"2\" face=\"Times New Roman\" color=\"#800000\"><i>These words survive because anti-Gnostic writers quoted them in books written to refute them. The gnostic text has been extracted from its enemy's book and stands here by itself, without the attack.</i></font></p>\n";
+  const pages = [];
+  function emit(file, title, subtitle, bodyHtml, extraNote) {
+    const html = page(title + " - In the Original Greek",
+      "<center><font size=\"6\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font><br>" +
+      "<font size=\"3\" face=\"Times New Roman\">" + (subtitle || "") + "</font></center>\n<hr noshade size=\"1\">\n" +
+      (extraNote || "") + bodyHtml,
+      navBar("../"), "../");
+    fs.writeFileSync(path.join(outDir, file), html);
+    pages.push(file);
+  }
+  // 1. Thomas Greek fragments: DCLP xml + Mead english (fff72)
+  const oxy = [["62840", "P.Oxy 654 &mdash; sayings 1&ndash;7 (3rd century)"], ["62838", "P.Oxy 1 &mdash; sayings 26&ndash;33 and 77 (3rd century)"], ["62839", "P.Oxy 655 &mdash; sayings 24(?), 36&ndash;39 (3rd century)"]];
+  let gbody = "";
+  for (const [id, label] of oxy) {
+    const xml = fs.readFileSync(path.join(SRC, "greek", id + ".xml"), "utf8");
+    const gr = dclpGreek(xml);
+    gbody += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + label + "</b></font></p>\n" +
+      "<p><font size=\"4\" face=\"Times New Roman\">" + esc(gr) + "</font></p>\n<hr noshade size=\"1\">\n";
+  }
+  const fff72 = fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff72.htm"), "utf8"));
+  emit("logia.html", "The Gospel of Thomas in Greek", "three papyrus fragments, c. AD 200&ndash;300, found at Oxyrhynchus &mdash; older than the Coptic book",
+    "<p><font size=\"4\" face=\"Times New Roman\">Before the Gospel of Thomas was ever copied into Coptic, it circulated in Greek. Three papyrus scraps survive from the rubbish town of Oxyrhynchus &mdash; found in 1897, a lifetime before the Nag Hammadi jar. They hold parts of sayings 1&ndash;7, 24, 26&ndash;39 and 77. The Coptic version of the whole book is <a href=\"../nag-hammadi/texts/ii2.html\">here</a>; where the two agree, you are reading the same words 1,500 years apart.</font></p>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">Greek text: the Oxyrhynchus papyri editions (Grenfell &amp; Hunt), transcribed in the open DCLP corpus (CC-BY). The brackets [ ] mark holes in the papyrus.</font></p>\n<hr noshade size=\"1\">\n" + gbody +
+    "<p><font size=\"5\" face=\"Times New Roman\"><b>English, from Mead</b></font></p>\n" + fff72, null);
+  // 2. Naassenes
+  emit("naassenes.html", "The Sermon of the Naassenes", "a gnostic sermon quoted in Greek by the anti-Gnostic Hippolytus, c. AD 220 &mdash; the oldest gnostic sermon we have",
+    fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff27.htm"), "utf8")), noteAnti);
+  // 3. Peratae
+  emit("peratae.html", "The Peratic Prologue and Book of Greatness", "gnostic writings preserved in Greek inside Hippolytus' attack, c. AD 220",
+    fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff28.htm"), "utf8")), noteAnti);
+  // 4. Ophites
+  emit("ophites.html", "The Ophite Gospels", "the serpent-worshippers' gospels, quoted by their enemies (Irenaeus c. 180, Epiphanius c. 375)",
+    fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff24.htm"), "utf8")) +
+    "<hr noshade size=\"1\">\n" + fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff26.htm"), "utf8")), noteAnti);
+  // 5. Valentinus himself
+  let vbody = "";
+  for (const p of ["fff42", "fff43", "fff44", "fff45", "fff46", "fff47", "fff48", "fff50", "fff51"]) {
+    vbody += fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-" + p + ".htm"), "utf8")) + "\n";
+  }
+  emit("valentinus.html", "Valentinus: Letters and a Psalm", "the words of the great teacher himself (c. AD 140&ndash;160), quoted mostly by Clement of Alexandria, who admired him",
+    vbody, null);
+  // 6. Gospel of Peter
+  emit("peter.html", "The Gospel of Peter", "the Akhmim fragment, in Greek, c. AD 800 copy of a 2nd-century book &mdash; the walking cross gospel",
+    fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff71.htm"), "utf8")), null);
+  // 7. Egerton gospel (Greek only)
+  const eg = dclpGreek(fs.readFileSync(path.join(SRC, "greek", "63527.xml"), "utf8"));
+  emit("egerton.html", "The Egerton Gospel in Greek", "papyrus fragments, c. AD 150, in the British Library &mdash; a gospel independent of the four",
+    "<p><font size=\"4\" face=\"Times New Roman\">Three small leaves from the earliest century of this gospel's life. No free English version may be set here, so the pages stand in the language they were written in; the Coptic-free text speaks to anyone who reads Greek, and the photographs of the papyrus are in the British Library.</font></p>\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">" + esc(eg) + "</font></p>\n", null);
+  // 8. Gospel of the Savior (Greek only)
+  const sv = dclpGreek(fs.readFileSync(path.join(SRC, "greek", "64601.xml"), "utf8"));
+  emit("soter.html", "The Gospel of the Savior in Greek", "P.Oxy 840 &mdash; the Last Supper discourses of the Lord, 3rd-century papyrus",
+    "<p><font size=\"4\" face=\"Times Supple\" face=\"Times New Roman\">Fragments of a book the Oxyrhynchus editors called &ldquo;the most important addition to early Christian literature&rdquo; of their decade: Jesus at table with the twelve, teaching on the coming kingdom and his own passion. No free English version may be set here; the Greek stands as found.</font></p>\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">" + esc(sv) + "</font></p>\n", null);
+  // index
+  const idx = page("In the Original Greek - gnostic and apocryphal gospels",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>IN THE ORIGINAL GREEK</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">the gnostic and gospel texts that come down to us in Greek, not Coptic</font></center>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">Nag Hammadi and the Berlin and Askew codices are Coptic. But older still: papyrus scraps of Thomas in Greek from Oxyrhynchus, the Naassene sermon preserved inside an attack upon it, Valentinus' own letters, the Gospel of Peter, the Egerton gospel. Here they are, in the language they were written, with the public-domain English of G.R.S. Mead (1900&ndash;1921) where one exists.</font></p>\n" +
+    noteAnti +
+    "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\">\n" +
+    "<tr><td><font size=\"4\"><a href=\"logia.html\">The Gospel of Thomas in Greek</a></font></td><td><font size=\"2\">&nbsp;Oxyrhynchus papyri, c. AD 200&ndash;300, + Mead's English</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"naassenes.html\">The Sermon of the Naassenes</a></font></td><td><font size=\"2\">&nbsp;Greek gnostic sermon via Hippolytus, c. AD 220</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"peratae.html\">The Peratic Prologue</a></font></td><td><font size=\"2\">&nbsp;via Hippolytus, c. AD 220</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"ophites.html\">The Ophite Gospels</a></font></td><td><font size=\"2\">&nbsp;quoted by Irenaeus and Epiphanius</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"valentinus.html\">Valentinus: Letters and a Psalm</a></font></td><td><font size=\"2\">&nbsp;the teacher himself, c. AD 150</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"peter.html\">The Gospel of Peter</a></font></td><td><font size=\"2\">&nbsp;the Akhmim Greek fragment</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"egerton.html\">The Egerton Gospel in Greek</a></font></td><td><font size=\"2\">&nbsp;c. AD 150 papyri, British Library</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"soter.html\">The Gospel of the Savior in Greek</a></font></td><td><font size=\"2\">&nbsp;P.Oxy 840, Last Supper discourses</font></td></tr>\n" +
+    "</table>\n" +
+    "<hr noshade size=\"1\">\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">Greek transcriptions: the open DCLP papyri.info corpus (CC-BY) for the papyri; Mead's <i>Fragments of a Faith Forgotten</i> (1900) and <i>The Gospel According to Peter</i> chapter for the English &mdash; all public domain. The papyri themselves died of old age; nobody's permission is needed to read them.</font></p>",
+    navBar("../"), "../");
+  fs.writeFileSync(path.join(outDir, "index.html"), idx);
+  return pages.length + 1;
+}
+
+// =========================================================
 async function main() {
   makeTexture(path.join(OUT, "texture.png"));
   const books = buildBible();
   await buildApocrypha();
   const nh = await buildNH();
   const ps = buildPistisSophia();
+  const grk = buildGreek();
   buildHome();
   buildEvidence();
   const def = defangLinks(OUT, path.join(OUT, "download.html"));
@@ -1179,8 +1356,9 @@ async function main() {
   console.log("NH english sources:", nh.done, nh.failed.length ? "FAILED: " + nh.failed.join("; ") : "");
   console.log("Facsimile galleries:", Object.keys(facsimiles).length);
   console.log("Pistis Sophia pages:", ps.pages, "coptic:", ps.coptic);
+  console.log("Greek pages:", grk);
   console.log("Site written to", OUT);
 }
 // =========================================================
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { cleanEn, lkSegments, renderZinnerChapters, zinnerLine, esc, CODEX, LK_REPO, APO, parseApocryphaTxt, italics, psBody, psTransform, navBar, splitTitle, cleanInline, renderZinnerJohn };
+module.exports = { cleanEn, lkSegments, renderZinnerChapters, zinnerLine, esc, CODEX, LK_REPO, APO, parseApocryphaTxt, italics, psBody, psTransform, navBar, splitTitle, cleanInline, renderZinnerJohn, fffBody, dclpGreek };
