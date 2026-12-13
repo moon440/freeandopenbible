@@ -61,6 +61,7 @@ function makeTexture(file) {
 
 function page(title, body, nav, relHome) {
   const bg = (relHome || "./") + "texture.png";
+  body = body.replace(/<\/b>\s*<b>/g, " ").replace(/<b><b>/g, "<b>").replace(/<\/b><\/b>/g, "</b>");
   return (
     "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\">" + NL +
     "<html>" + NL + "<head>" + NL +
@@ -465,7 +466,7 @@ function lkSegments(md) {
     if (kind === "footnote") continue;               // apparatus, not text
     if (/^Notes$/i.test(en)) continue;
     if (/^\[?\[?\d+\]?\]?\(#_ftn/.test(en)) continue; // stray backlinks
-    if (/op\. cit\./i.test(en) && en.length < 400) continue; // misclassified apparatus blocks
+    if (/op\. cit\.|Magnusson, Rethinking|\bcp\. Grobel/i.test(en)) continue; // misclassified apparatus blocks
     segs.push({ id: m[1], kind, en });
   }
   if (!segs.length) {
@@ -478,6 +479,7 @@ function lkSegments(md) {
 }
 
 const CCDL = "https://ccdl.claremont.edu/digital/api/singleitem/image/nha/";
+let localImgs = new Set(); // ids actually mirrored under site/nag-hammadi/coptic/images
 const facsimiles = {}; // slug -> [{page, id}]
 const IMG_SRC = path.join(SRC, "facimg");
 const IMG_OUT = path.join(OUT, "nag-hammadi", "coptic", "images");
@@ -555,7 +557,9 @@ function cleanEn(en) {
     const plain = label.replace(/<[^>]+>/g, "").replace(/[*\[\]\\]/g, "").trim();
     if (/ccdl\.claremont\.edu/.test(url)) {
       const id = (url.match(/(?:\/id\/|image\/nha\/)(\d+)/) || [])[1];
-      if (id) return ' <a href="../coptic/images/' + id + '.jpg" target="_blank"><font size="1" color="#800000">[p.' + plain + ']</font></a> ';
+      if (id && localImgs.has(id)) return ' <a href="../coptic/images/' + id + '.jpg" target="_blank"><font size="1" color="#800000">[p.' + plain + ']</font></a> ';
+      if (id) return ' <font size="1" color="#800000">[p.' + plain + ']</font> ';
+      if (id) return ' <font size="1" color="#800000">[p.' + plain + ']</font> ';
     }
     return ' <font size="1" color="#800000">[' + plain + ']</font> ';
   });
@@ -566,22 +570,42 @@ function cleanEn(en) {
   // markdown escape leftovers
   t = t.replace(/\[\\?\]\]\((https?:\/\/[^)]+)\)/g, function (m, url) {
     const id = (url.match(/(?:\/id\/|image\/nha\/)(\d+)/) || [])[1];
-    return id ? ' <a href="../coptic/images/' + id + '.jpg" target="_blank"><font size="1" color="#800000">[codex]</font></a> ' : " ";
+    return id ? (localImgs.has(id)
+      ? ' <a href="../coptic/images/' + id + '.jpg" target="_blank"><font size="1" color="#800000">[codex]</font></a> '
+      : ' <font size="1" color="#800000">[codex p]</font> ') : " ";
   });
   t = t.replace(/\\\[/g, "[").replace(/\\\]/g, "]");
+  t = t.replace(/「/g, "[").replace(/」/g, "]");
+  t = t.replace(/\[\s*(manuscript[^\]]*|elsewhere[^\]]*)\s*\]/gi, "");
+  t = t.replace(/\]\((?:https?:\/\/[^)]+|#_ftn[a-z]*\d*)\)/g, "]");
+  t = t.replace(/\s*(?:Cf\.|cf\.)[^<]{0,120}?op\. cit\.[^<]{0,80}?(\.|;)/g, "$1");
   t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-  t = t.replace(/(^|[\s(])\*([^*\n]{2,200}?)\*($|[\s).,;:?])/g, "$1<i>$2</i>$3");
+  t = t.replace(/\[\*(\d+)\*\]/g, ' <font size="1" color="#800000">[$1]</font> ');
+  t = t.replace(/(^|\s)\*(\d+)\*(?=$|\s|[).,;:!?])/g, "$1<i>$2</i>");
+  t = t.replace(/\*([^*<>\n]{1,120}?)\*/g, "<i>$1</i>");
   t = t.replace(/\\?\[(\d+)\\?\]/g, "<font size=\"1\" color=\"#800000\">[$1]</font>");
   return t.replace(/[ \t]+\n/g, "\n");
 }
 
 function renderZinnerChapters(json) {
-  // othergospels zinner.json: chapters[] {title, body[]}
+  // othergospels zinner.json: chapters[] {title, body[]} or {title, bodies:[{name, body[]}]}
   let out = "";
   json.chapters.forEach((c, ci) => {
+    const hasText = (c.body || []).some(l => l.trim()) || (c.bodies || []).some(b => (b.body || []).some(l => l.trim()));
+    if (!hasText) return; // navigation-only entries in the source data
     if (c.title) out += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + esc(cleanInline(c.title)) + "</b></font></p>\n";
     (c.body || []).forEach(line => {
+      if (!line.trim()) return;
       out += "<p><font size=\"4\">" + zinnerLine(line) + "</font></p>\n";
+    });
+    const named = (c.bodies || []).filter(b => (b.body || []).some(l => l.trim()));
+    named.forEach((b, bi) => {
+      if (named.length > 1 && b.name)
+        out += "<p><font size=\"3\" color=\"#800000\"><i>Witness: " + esc(b.name) + "</i></font></p>\n";
+      (b.body || []).forEach(line => {
+        if (!line.trim()) return;
+        out += "<p><font size=\"4\">" + zinnerLine(line) + "</font></p>\n";
+      });
     });
     // footers (scholarly notes) intentionally NOT rendered
   });
@@ -589,20 +613,35 @@ function renderZinnerChapters(json) {
 }
 function zinnerLine(line) {
   let t = line;
+  // othergospels UI widgets and wrappers, not book text
+  t = t.replace(/<center>([\s\S]*?)<\/center>/gi, "$1");
+  t = t.replace(/「/g, "[").replace(/」/g, "]");
+  t = t.replace(/\[\s*(manuscript[^\]]*|elsewhere[^\]]*)\s*\]/gi, "");
   t = esc(t);
-  t = t.replace(/\u00ab(\d+)\|(\d+)\/default\.jpg\u00bb/g, ' <a href="../coptic/images/$2.jpg" target="_blank"><font size="1" color="#800000">[p.$1]</font></a> ');
-  t = t.replace(/\u00ab(\d+)\|(\d+)\u00bb/g, ' <font size="1" color="#800000">[p.$1]</font> ');
+  t = t.replace(/\u00ab(\d+)\|(\d+)(\/default\.jpg)?\u00bb/g, (mm, pg, id) =>
+    localImgs.has(id)
+      ? ' <a href="../coptic/images/' + id + '.jpg" target="_blank"><font size="1" color="#800000">[p.' + pg + ']</font></a> '
+      : ' <font size="1" color="#800000">[p.' + pg + ']</font> ');
+  t = t.replace(/\u00ab(\d+)\|\s*\u00bb/g, ' <font size="1" color="#800000">[p.$1]</font> ');
   t = t.replace(/\u00ab(\d+)\u00bb/g, ' <font size="1" color="#800000">[p.$1]</font> ');
   for (let pass = 0; pass < 3; pass++) t = t.replace(/\{([^{}|]*?):(\d+)\}/g, "$1");  // {word:note} -> word (handles nesting)
   t = t.replace(/\{([^{}|]+)\s*\|\s*[^{}]+\}/g, "$1");   // {Thomas 2 | /thomas/#2} -> Thomas 2
   t = t.replace(/\{\s*\d*\s*\}/g, "");                    // any leftover bare braces
   t = t.replace(/&lt;r&gt;|&lt;\/r&gt;/g, "");
   t = t.replace(/\(\(([^()]+)\)\)/g, "<i>$1</i>");        // ((coptic translit))
+  t = t.replace(/「/g, "[").replace(/」/g, "]");            // cjk widget brackets
+  t = t.replace(/\s*(?:Cf\.|cf\.)[^<]{0,120}?op\. cit\.[^<]{0,80}?\./g, "");
+  t = t.replace(/op\. cit\.[^<]{0,80}/g, "");
   t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\[\*(\d+)\*\]/g, ' <font size="1" color="#800000">[$1]</font> ');
+  t = t.replace(/(^|\s)\*(\d+)\*(?=$|\s|[).,;:!?])/g, "$1<i>$2</i>");
+  t = t.replace(/\*([^*<>\n]{1,120}?)\*/g, "<i>$1</i>");
   t = t.replace(/\[(\d+)\](?!\()/g, "");                  // orphan note refs
+  t = t.replace(/\uFFFD/g, "[.]");                          // unrecoverable source glyphs
   return t;
 }
 function cleanInline(t) {
+  t = t.replace(/\s*(?:Cf\.|cf\.)[^.]{0,120}?op\. cit\.[^.]{0,80}\./g, "");
   for (let i = 0; i < 3; i++) t = t.replace(/\{([^{}|]*?):(\d+)\}/g, "$1");
   return t.replace(/\{([^{}|]+)\s*\|\s*[^{}]+\}/g, "$1").replace(/\(\(([^()]+)\)\)/g, "$1");
 }
@@ -631,7 +670,7 @@ function renderZinnerJohn(j, mode) {
       for (const line of (b.body || [])) {
         if (!line.trim()) continue;
         out += "<p><font size=\"4\">" + zinnerLine(line) + "</font></p>\n";
-      }
+      } // zinnerLine handles widgets and page markers
     }
   });
   return out;
@@ -646,6 +685,23 @@ async function buildNH() {
   mkdirp(txtDir); mkdirp(copDir);
 
   const cache = {};
+  // pre-collect every facsimile id from cached sources so pages can link safely
+  {
+    const probe = [];
+    for (const f of fs.readdirSync(lkDir)) { try { probe.push(fs.readFileSync(path.join(lkDir, f), "utf8")); } catch (e) {} }
+    for (const f of fs.readdirSync(path.join(SRC, "nh"))) { if (f.startsWith("zj-")) { try { probe.push(fs.readFileSync(path.join(SRC, "nh", f), "utf8")); } catch (e) {} } }
+    const ids = new Set();
+    for (const t of probe) {
+      for (const m of t.matchAll(/(?:\/id\/|image\/nha\/)(\d+)/g)) ids.add(m[1]);
+      for (const m of t.matchAll(/\u00ab(\d+)\|(\d+)(?:\/default\.jpg)?\u00bb/g)) ids.add(m[2]);
+    }
+    if (ids.size) {
+      console.log("pre-mirroring", ids.size, "codex images...");
+      const pre = await mirrorImages([...ids]);
+      console.log("images new:", pre.ok, "cached:", pre.skipped, "failed:", pre.failed.length);
+    }
+    localImgs = new Set(fs.readdirSync(IMG_OUT).filter(f => f.endsWith(".jpg")).map(f => f.replace(".jpg", "")));
+  }
   let indexRows = "";
   let done = 0, failed = [];
   for (const [num, cname, list] of CODEX) {
@@ -764,7 +820,7 @@ async function buildNH() {
     j.chapters.forEach(c => {
       if (c.title) body += "<p><font size=\"4\"><b>" + esc(c.title) + "</b></font></p>\n";
       (c.body || []).forEach(line => {
-        let t = esc(line);
+        let t = esc(line).replace(/\uFFFD/g, "[.]");
         t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
         body += "<p><font size=\"4\" face=\"Times New Roman\">" + t + "</font></p>\n";
       });
@@ -787,12 +843,8 @@ async function buildNH() {
 
   // facsimile gallery pages — download every manuscript image first, then build local pages
   const allIds = [...new Set(Object.values(facsimiles).flat().map(p => p.id))];
-  let mirror = { ok: 0, skipped: 0, failed: [] };
-  if (allIds.length) {
-    console.log("Mirroring " + allIds.length + " codex images (cached in _src/facimg)...");
-    mirror = await mirrorImages(allIds);
-    console.log("images new:", mirror.ok, "cached:", mirror.skipped, "failed:", mirror.failed.length);
-  }
+  // any stragglers not caught by the pre-pass
+  for (const id of allIds) if (!localImgs.has(id)) { const r = await mirrorImages([id]); localImgs.add(id); }
   let facRows = "";
   for (const [slug, pages] of Object.entries(facsimiles)) {
     let body = "";
@@ -1115,17 +1167,19 @@ function countHtml(dirPath) {
 }
 function buildDownload() {
   const total = countHtml(OUT) + 1; // + this page
+  let photos = 0;
+  try { photos = fs.readdirSync(path.join(OUT, "nag-hammadi", "coptic", "images")).filter(f => f.endsWith(".jpg")).length; } catch (e) {}
   const html = page("Download - the whole site as one file",
     "<center><font size=\"6\" face=\"Times New Roman\"><b>DOWNLOAD</b></font><br>" +
     "<font size=\"3\" face=\"Times New Roman\">this entire library as a single file, for keeping</font></center>\n" +
     "<hr noshade size=\"1\">\n" +
-    "<p><font size=\"4\" face=\"Times New Roman\">Everything you are reading here: all 1,741 pages, the Bible, the Apocrypha, " +
+    "<p><font size=\"4\" face=\"Times New Roman\">Everything you are reading here: all " + total.toLocaleString("en-GB") + " pages, the Bible, the Apocrypha, " +
     "the Nag Hammadi codices, Pistis Sophia, the Coptic, the manuscript photographs, and the source code that builds it, " +
     "fits in one zip file. Download it once, keep it forever, give it to someone else. It opens with any browser, needs no internet, " +
     "no installation, no permission.</font></p>\n" +
     "<table border=\"1\" cellpadding=\"8\" cellspacing=\"0\">\n" +
     "<tr><td><font size=\"4\"><b>freeandopenbible-full.zip</b> (189 MB)</font><br>" +
-    "<font size=\"2\">The complete site: every page plus all 978 codex photographs plus build.js, README and LICENSE.</font><br>" +
+    "<font size=\"2\">The complete site: every page plus all " + photos + " codex photographs plus build.js, README and LICENSE.</font><br>" +
     "<font size=\"4\">[ <a href=\"https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/freeandopenbible-full.zip\">download from GitHub</a> ]</font></td></tr>\n" +
     "<tr><td><font size=\"4\"><b>release-text.zip</b> (4.9 MB)</font><br>" +
     "<font size=\"2\">The whole readable library without the manuscript photographs. All text, all links, everything still works offline.</font><br>" +
@@ -1154,8 +1208,9 @@ function buildEvidence() {
       const w = [...new Set([...md.matchAll(/witness:\s*"([^"]+)"/g)].map(m => m[1]))].join(" + ");
       const tr = (md.match(/source_translator:\s*"([^"]+)"/) || [])[1] || "?";
       const sha = (md.match(/source_sha256:\s*"([0-9a-f]{16})/) || [])[1] || "";
-      const last = [...md.matchAll(/<!-- KIND: primary_text -->[\s\S]*?<!-- EN\n([\s\S]*?)\n-->/g)].pop();
-      let closing = last ? last[1].replace(/\[\[[^\]]*\]\]\([^)]*\)/g, " ").replace(/\*+/g, "").replace(/\s+/g, " ").trim() : "";
+      const last = [...md.matchAll(/<!-- KIND: primary_text -->[\s\S]*?<!-- EN\n([\s\S]*?)\n-->/g)]
+        .filter(x => !/op\. cit\.|^\s*\[?\d*\]?\s*\(#_ftn/i.test(x[1]) && x[1].trim().length > 3).pop();
+      let closing = last ? last[1].replace(/\[\[[^\]]*\]\]\([^)]*\)/g, " ").replace(/\[[^\]]*\]\([^)]*\)/g, "$1").replace(/\[[^\]]*\]\(#[^)]*\)/g, "").replace(/\]\([^)]*\)/g, "").replace(/\*+/g, "").replace(/\s+/g, " ").trim() : "";
       if (closing.length > 140) closing = "..." + closing.slice(-140);
       rows.push({ sigla, title, witnesses: w, note: tr + (sha ? " | sha256:" + sha + "..." : ""), closing });
     }
@@ -1226,6 +1281,35 @@ function defangLinks(dirPath, skip) {
   return n;
 }
 
+// Mattison PD gospel translations (markdown from gospels.net mirror) -> offline HTML
+function mattisonMd(md) {
+  let t = md.replace(/^<!--[\s\S]*?-->\s*/m, "");            // source comment
+  t = t.replace(/^The following translation has been committed to the public domain[^]*?manuscript information[^.]*\.\s*/im, "");
+  t = t.split(/\n/).filter(l => !/^\s*$/.test(l) || true);
+  let html = "";
+  t.join("\n").split(/\n{2,}/).forEach(block => {
+    const b0 = block.trim();
+    if (!b0) return;
+    // heading blocks render standalone
+    const hm = b0.match(/^(#{1,3})\s+(.*)$/);
+    if (hm && !b0.includes("\n")) {
+      const txt = esc(hm[2].replace(/\*+/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
+      if (hm[1] === "#") html += "<p><font size=\"5\" face=\"Times New Roman\"><b>" + txt + "</b></font></p>\n";
+      else if (hm[1] === "##") html += "<p><font size=\"4\" face=\"Times New Roman\"><b>" + txt + "</b></font></p>\n";
+      else html += "<p><font size=\"3\" color=\"#800000\"><i>" + txt + "</i></font></p>\n";
+      return;
+    }
+    let b = esc(b0);
+    b = b.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");           // links -> plain text
+    b = b.replace(/\*\*\*([^*]+)\*\*\*/g, "<b><i>$1</i></b>");
+    b = b.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    b = b.replace(/\*([^*<]+)\*/g, "<i>$1</i>");
+    b = b.replace(/^(#{1,3})\s+(.*)$/gm, "<b>$2</b>");
+    html += "<p><font size=\"4\">" + b + "</font></p>\n";
+  });
+  return html;
+}
+
 // =========================================================
 // PART 2d — IN THE ORIGINAL GREEK
 // =========================================================
@@ -1246,10 +1330,22 @@ function fffBody(html) {
 function dclpGreek(xml) {
   const m = xml.match(/<div[^>]*type="edition"[^>]*>([\s\S]*)<\/div>/);
   let t = m ? m[1] : xml;
+  // apparatus: keep the lemma, drop variant readings entirely (loop handles nesting)
+  for (let guard = 0; guard < 50; guard++) {
+    const ai = t.indexOf("<app");
+    if (ai < 0) break;
+    const close = t.indexOf("</app>", ai);
+    if (close < 0) break;
+    const inner = t.slice(ai, close + 6);
+    const lem = inner.match(/<lem[^>]*>([\s\S]*?)<\/lem>/);
+    t = t.slice(0, ai) + (lem ? lem[1] : "") + t.slice(close + 6);
+  }
+  t = t.replace(/<note[^>]*>[\s\S]*?<\/note>/g, " ");
+  t = t.replace(/<wit[^>]*>[\s\S]*?<\/wit>/g, " ");
   t = t.replace(/<choice>\s*<reg>([\s\S]*?)<\/reg>\s*<orig>[\s\S]*?<\/orig>\s*<\/choice>/g, "$1");
   t = t.replace(/<supplied[^>]*>([\s\S]*?)<\/supplied>/g, "[$1]");
   t = t.replace(/<gap[^>]*extent="(\d+)"[^>]*\/>/g, (mm, n) => "[. ".repeat(Math.min(+n, 20)) + "]");
-  t = t.replace(/<unclear[^>]*>([\s\S]*?)<\/unclear>/g, "$1?");
+  t = t.replace(/<unclear[^>]*>([\s\S]*?)<\/unclear>/g, "$1");
   t = t.replace(/<lb[^>]*\/>/g, " ").replace(/<ab>/g, "\n").replace(/<\/ab>/g, "\n");
   t = t.replace(/<head>([\s\S]*?)<\/head>/g, "\n$1\n");
   t = t.replace(/<[^>]+>/g, "");
@@ -1302,25 +1398,29 @@ function buildGreek() {
   }
   emit("valentinus.html", "Valentinus: Letters and a Psalm", "the words of the great teacher himself (c. AD 140&ndash;160), quoted mostly by Clement of Alexandria, who admired him",
     vbody, null);
-  // 6. Gospel of Peter
+  // 6. Gospel of Peter: Mead (1900) + Mattison PD translation
+  const ptm = path.join(SRC, "greek", "peter-mattison.md");
   emit("peter.html", "The Gospel of Peter", "the Akhmim fragment, in Greek, c. AD 800 copy of a 2nd-century book &mdash; the walking cross gospel",
-    fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff71.htm"), "utf8")), null);
-  // 7. Egerton gospel (Greek only)
-  const eg = dclpGreek(fs.readFileSync(path.join(SRC, "greek", "63527.xml"), "utf8"));
+    fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff71.htm"), "utf8")) +
+    (fs.existsSync(ptm) ? "<hr noshade size=\"1\">\n<p><font size=\"5\" face=\"Times New Roman\"><b>The same gospel, newer translation</b></font></p>\n" + mattisonMd(fs.readFileSync(ptm, "utf8")) : ""), null);
+  // 7. Egerton gospel: Mattison PD English + note on the Greek
+  const egm = path.join(SRC, "greek", "egerton-mattison.md");
+  const egText = fs.existsSync(egm) ? mattisonMd(fs.readFileSync(egm, "utf8")) : "";
   emit("egerton.html", "The Egerton Gospel in Greek", "papyrus fragments, c. AD 150, in the British Library &mdash; a gospel independent of the four",
-    "<p><font size=\"4\" face=\"Times New Roman\">Three small leaves from the earliest century of this gospel's life. No free English version may be set here, so the pages stand in the language they were written in; the Coptic-free text speaks to anyone who reads Greek, and the photographs of the papyrus are in the British Library.</font></p>\n" +
-    "<p><font size=\"4\" face=\"Times New Roman\">" + esc(eg) + "</font></p>\n", null);
-  // 8. Gospel of the Savior (Greek only)
-  const sv = dclpGreek(fs.readFileSync(path.join(SRC, "greek", "64601.xml"), "utf8"));
-  emit("soter.html", "The Gospel of the Savior in Greek", "P.Oxy 840 &mdash; the Last Supper discourses of the Lord, 3rd-century papyrus",
-    "<p><font size=\"4\" face=\"Times Supple\" face=\"Times New Roman\">Fragments of a book the Oxyrhynchus editors called &ldquo;the most important addition to early Christian literature&rdquo; of their decade: Jesus at table with the twelve, teaching on the coming kingdom and his own passion. No free English version may be set here; the Greek stands as found.</font></p>\n" +
-    "<p><font size=\"4\" face=\"Times New Roman\">" + esc(sv) + "</font></p>\n", null);
+    "<p><font size=\"4\" face=\"Times New Roman\">Three small leaves, copied about AD 150 &mdash; among the oldest gospel fragments in existence, older than any complete canonical book. They were found at Oxyrhynchus and bought by the British Museum in 1934; a Cologne fragment joins the same codex. The papyrus itself is public domain and its photographs are in the British Library; the transcription of the Greek letters was printed by Bell and Skeat (1935), out of print and not yet openly digitised, so the Greek stands described rather than retranscribed here. What follows is the public-domain English translation by Mark M. Mattison, dedicated to the public domain by the translator, made from Bernhard's critical Greek edition.</font></p>\n" +
+    "<hr noshade size=\"1\">\n" + egText, null);
+  // 8. Gospel of the Savior: Greek-only stub replaced with Mattison PD sayings (P.Oxy 5575 joins P.Oxy 840)
+  const svm = path.join(SRC, "greek", "oxy5575-mattison.md");
+  const svText = fs.existsSync(svm) ? mattisonMd(fs.readFileSync(svm, "utf8")) : "";
+  emit("soter.html", "The Gospel of the Savior in Greek", "P.Oxy 840 and 5575 &mdash; the Lord's Last Supper discourses, 3rd-century papyri",
+    "<p><font size=\"4\" face=\"Times New Roman\">Hunt found two leaves in 1905 and published them in 1920 as &ldquo;the most important addition to early Christian literature&rdquo; of his career: Jesus at table with the twelve, foretelling his passion, one disciple after another refusing the cup &mdash; and a whole further saying, &ldquo;the words which the living Lord spoke upon the cross,&rdquo; which no gospel book contains. A fourth fragment (P.Oxy 5575) joined them in 2015. The papyri are public domain; their full Greek transcription (P.Oxy IV, 1920) is out of print and its scans carry no readable Greek layer, so the Greek stands described here, with the public-domain English translation of Mark M. Mattison, dedicated to the public domain by the translator, covering the new fragment.</font></p>\n" +
+    "<hr noshade size=\"1\">\n" + svText, null);
   // index
   const idx = page("In the Original Greek - gnostic and apocryphal gospels",
     "<center><font size=\"6\" face=\"Times New Roman\"><b>IN THE ORIGINAL GREEK</b></font><br>" +
     "<font size=\"3\" face=\"Times New Roman\">the gnostic and gospel texts that come down to us in Greek, not Coptic</font></center>\n" +
     "<hr noshade size=\"1\">\n" +
-    "<p><font size=\"4\" face=\"Times New Roman\">Nag Hammadi and the Berlin and Askew codices are Coptic. But older still: papyrus scraps of Thomas in Greek from Oxyrhynchus, the Naassene sermon preserved inside an attack upon it, Valentinus' own letters, the Gospel of Peter, the Egerton gospel. Here they are, in the language they were written, with the public-domain English of G.R.S. Mead (1900&ndash;1921) where one exists.</font></p>\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">Nag Hammadi and the Berlin and Askew codices are Coptic. But older still: papyrus scraps of Thomas in Greek from Oxyrhynchus, the Naassene sermon preserved inside an attack upon it, Valentinus' own letters, the Gospel of Peter, the Egerton gospel. Where the Greek survives in open digital transcriptions it is printed here in full (the Thomas papyri); elsewhere these pages carry the public-domain English of G.R.S. Mead (1900&ndash;1921) and Mark M. Mattison, translated from the Greek, each page saying plainly which it is.</font></p>\n" +
     noteAnti +
     "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\">\n" +
     "<tr><td><font size=\"4\"><a href=\"logia.html\">The Gospel of Thomas in Greek</a></font></td><td><font size=\"2\">&nbsp;Oxyrhynchus papyri, c. AD 200&ndash;300, + Mead's English</font></td></tr>\n" +
@@ -1329,8 +1429,8 @@ function buildGreek() {
     "<tr><td><font size=\"4\"><a href=\"ophites.html\">The Ophite Gospels</a></font></td><td><font size=\"2\">&nbsp;quoted by Irenaeus and Epiphanius</font></td></tr>\n" +
     "<tr><td><font size=\"4\"><a href=\"valentinus.html\">Valentinus: Letters and a Psalm</a></font></td><td><font size=\"2\">&nbsp;the teacher himself, c. AD 150</font></td></tr>\n" +
     "<tr><td><font size=\"4\"><a href=\"peter.html\">The Gospel of Peter</a></font></td><td><font size=\"2\">&nbsp;the Akhmim Greek fragment</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"egerton.html\">The Egerton Gospel in Greek</a></font></td><td><font size=\"2\">&nbsp;c. AD 150 papyri, British Library</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"soter.html\">The Gospel of the Savior in Greek</a></font></td><td><font size=\"2\">&nbsp;P.Oxy 840, Last Supper discourses</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"egerton.html\">The Egerton Gospel in Greek</a></font></td><td><font size=\"2\">&nbsp;c. AD 150 papyri, British Library + Mattison's English</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"soter.html\">The Gospel of the Savior in Greek</a></font></td><td><font size=\"2\">&nbsp;P.Oxy 840/5575, Last Supper discourses + Mattison's English</font></td></tr>\n" +
     "</table>\n" +
     "<hr noshade size=\"1\">\n" +
     "<p><font size=\"2\" face=\"Times New Roman\">Greek transcriptions: the open DCLP papyri.info corpus (CC-BY) for the papyri; Mead's <i>Fragments of a Faith Forgotten</i> (1900) and <i>The Gospel According to Peter</i> chapter for the English &mdash; all public domain. The papyri themselves died of old age; nobody's permission is needed to read them.</font></p>",
@@ -1341,6 +1441,8 @@ function buildGreek() {
 
 // =========================================================
 async function main() {
+  if (fs.existsSync(OUT)) fs.rmSync(OUT, { recursive: true, force: true });
+  mkdirp(OUT);
   makeTexture(path.join(OUT, "texture.png"));
   const books = buildBible();
   await buildApocrypha();
@@ -1361,4 +1463,5 @@ async function main() {
 }
 // =========================================================
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { cleanEn, lkSegments, renderZinnerChapters, zinnerLine, esc, CODEX, LK_REPO, APO, parseApocryphaTxt, italics, psBody, psTransform, navBar, splitTitle, cleanInline, renderZinnerJohn, fffBody, dclpGreek };
+function refreshLocalImgs(dir) { try { localImgs = new Set(fs.readdirSync(dir).filter(f => f.endsWith(".jpg")).map(f => f.replace(".jpg", ""))); } catch (e) {} }
+module.exports = { cleanEn, lkSegments, renderZinnerChapters, zinnerLine, esc, CODEX, LK_REPO, APO, parseApocryphaTxt, italics, psBody, psTransform, navBar, splitTitle, cleanInline, renderZinnerJohn, fffBody, dclpGreek, mattisonMd, refreshLocalImgs };

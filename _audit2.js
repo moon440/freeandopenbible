@@ -4,6 +4,7 @@
 // a declared allowlist of the builder's own chrome. Any unexplained word = FAIL.
 const fs = require("fs"), path = require("path");
 const B = require("./build.js");
+B.refreshLocalImgs("E:/AI JAN/genesis-site/site/nag-hammadi/coptic/images");
 const ROOT = "E:/AI JAN/genesis-site";
 const SITE = ROOT + "/site";
 const SRC = ROOT + "/_src";
@@ -196,7 +197,12 @@ let fails = 0, units = 0, pages = 0;
     } else {
       for (const c of j.chapters) {
         if (c.title) arr.push(B.cleanInline(c.title));
-        for (const line of (c.body || [])) arr.push(B.zinnerLine(line));
+        for (const line of (c.body || [])) if (line.trim()) arr.push(B.zinnerLine(line));
+        const named = (c.bodies || []).filter(b => (b.body || []).some(l => l.trim()));
+        for (const b of named) {
+          if (named.length > 1 && b.name) arr.push("Witness: " + b.name);
+          for (const line of (b.body || [])) if (line.trim()) arr.push(B.zinnerLine(line));
+        }
       }
     }
     const html = fs.readFileSync(SITE + "/nag-hammadi/texts/" + slug + ".html", "utf8");
@@ -235,7 +241,7 @@ let fails = 0, units = 0, pages = 0;
   const ct = JSON.parse(fs.readFileSync(SRC + "/nh/probe-thomas-coptic.json", "utf8"));
   {
     const arr = [];
-    for (const c of ct.chapters) { if (c.title) arr.push(c.title); for (const l of (c.body || [])) arr.push(l.replace(/\*\*(.+?)\*\*/g, "$1")); }
+    for (const c of ct.chapters) { if (c.title) arr.push(c.title); for (const l of (c.body || [])) arr.push(l.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\uFFFD/g, "[.]")); }
     const html = fs.readFileSync(SITE + "/nag-hammadi/coptic/gospel-of-thomas.html", "utf8");
     pages++;
     if (!monotonicFind(stream(html), arr, "COPT thomas")) { cf++; fails++; }
@@ -271,14 +277,14 @@ let fails = 0, units = 0, pages = 0;
     ["ophites.html", [SRC + "/nh/mead-fff24.htm", SRC + "/nh/mead-fff26.htm"], false],
     ["valentinus.html", ["fff42", "fff43", "fff44", "fff45", "fff46", "fff47", "fff48", "fff50", "fff51"].map(p => SRC + "/nh/mead-" + p + ".htm"), false],
     ["peter.html", [SRC + "/nh/mead-fff71.htm"], false],
-    ["egerton.html", [SRC + "/greek/63527.xml"], true],
-    ["soter.html", [SRC + "/greek/64601.xml"], true]
+    ["egerton.html", [SRC + "/greek/egerton-mattison.md"], "md"],
+    ["soter.html", [SRC + "/greek/oxy5575-mattison.md"], "md"]
   ];
   for (const [file, sources, isXml] of gchecks) {
     const units = [];
     for (const sp of sources) {
       const raw = fs.readFileSync(sp, "utf8");
-      units.push(sp.endsWith(".xml") ? B.dclpGreek(raw) : B.fffBody(raw));
+      units.push(sp.endsWith(".xml") ? B.dclpGreek(raw) : sp.endsWith(".md") ? B.mattisonMd(raw) : B.fffBody(raw));
     }
     const html = fs.readFileSync(SITE + "/greek/" + file, "utf8");
     pages++;
