@@ -88,7 +88,7 @@ function navBar(relHome) {
     "<a href=\"" + relHome + "apocrypha/index.html\">Apocrypha</a>] &nbsp; [" +
     "<a href=\"" + relHome + "nag-hammadi/index.html\">Nag Hammadi Library</a>] &nbsp; [" +
     "<a href=\"" + relHome + "pistis-sophia/index.html\">Pistis Sophia</a>] &nbsp; [" +
-    "<a href=\"" + relHome + "greek/index.html\">Original Greek</a>]" +
+    "<a href=\"" + relHome + "greek/index.html\">Greek Gospels</a>]" +
     "</font></td></tr></table>" + NL
   );
 }
@@ -987,7 +987,7 @@ function buildHome() {
     "All texts here are public domain or freely given for copying. Nothing on these pages is for sale. " +
     "The pages use no JavaScript at all. Start reading <a href=\"bible/genesis/1.html\">here</a>." +
     "</font></p>\n" +
-    "<p><font size=\"2\" face=\"Times New Roman\">Want a copy of everything? <a href=\"download.html\">Download the whole site as one zip file</a> (backup of all pages, images and source). Also on these shelves: <a href=\"greek/index.html\">the gnostic gospels in their original Greek</a>.</font></p>",
+    "<p><font size=\"2\" face=\"Times New Roman\">Want a copy of everything? <a href=\"download.html\">Download the whole site as one zip file</a> (backup of all pages, images and source). Also on these shelves: <a href=\"greek/index.html\">gospels and sermons that first circulated in Greek</a>.</font></p>",
     navBar("./"), "./");
   fs.writeFileSync(path.join(OUT, "index.html"), html);
 }
@@ -1359,7 +1359,7 @@ function buildGreek() {
   const noteAnti = "<p><font size=\"2\" face=\"Times New Roman\" color=\"#800000\"><i>These words survive because anti-Gnostic writers quoted them in books written to refute them. The gnostic text has been extracted from its enemy's book and stands here by itself, without the attack.</i></font></p>\n";
   const pages = [];
   function emit(file, title, subtitle, bodyHtml, extraNote) {
-    const html = page(title + " - In the Original Greek",
+    const html = page(title + " - The Greek Gospels",
       "<center><font size=\"6\" face=\"Times New Roman\"><b>" + esc(title) + "</b></font><br>" +
       "<font size=\"3\" face=\"Times New Roman\">" + (subtitle || "") + "</font></center>\n<hr noshade size=\"1\">\n" +
       (extraNote || "") + bodyHtml,
@@ -1382,13 +1382,13 @@ function buildGreek() {
     "<p><font size=\"2\" face=\"Times New Roman\">Greek text: the Oxyrhynchus papyri editions (Grenfell &amp; Hunt), transcribed in the open DCLP corpus (CC-BY). The brackets [ ] mark holes in the papyrus.</font></p>\n<hr noshade size=\"1\">\n" + gbody +
     "<p><font size=\"5\" face=\"Times New Roman\"><b>English, from Mead</b></font></p>\n" + fff72, null);
   // 2. Naassenes
-  emit("naassenes.html", "The Sermon of the Naassenes", "a gnostic sermon quoted in Greek by the anti-Gnostic Hippolytus, c. AD 220 &mdash; the oldest gnostic sermon we have",
+  emit("naassenes.html", "The Sermon of the Naassenes - English from the Greek", "a gnostic sermon quoted in Greek by the anti-Gnostic Hippolytus, c. AD 220 &mdash; the oldest gnostic sermon we have",
     fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff27.htm"), "utf8")), noteAnti);
   // 3. Peratae
-  emit("peratae.html", "The Peratic Prologue and Book of Greatness", "gnostic writings preserved in Greek inside Hippolytus' attack, c. AD 220",
+  emit("peratae.html", "The Peratic Prologue - English from the Greek", "gnostic writings preserved in Greek inside Hippolytus' attack, c. AD 220",
     fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff28.htm"), "utf8")), noteAnti);
   // 4. Ophites
-  emit("ophites.html", "The Ophite Gospels", "the serpent-worshippers' gospels, quoted by their enemies (Irenaeus c. 180, Epiphanius c. 375)",
+  emit("ophites.html", "The Ophite Gospels - English from the Greek", "the serpent-worshippers' gospels, quoted by their enemies (Irenaeus c. 180, Epiphanius c. 375)",
     fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff24.htm"), "utf8")) +
     "<hr noshade size=\"1\">\n" + fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff26.htm"), "utf8")), noteAnti);
   // 5. Valentinus himself
@@ -1396,41 +1396,41 @@ function buildGreek() {
   for (const p of ["fff42", "fff43", "fff44", "fff45", "fff46", "fff47", "fff48", "fff50", "fff51"]) {
     vbody += fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-" + p + ".htm"), "utf8")) + "\n";
   }
-  emit("valentinus.html", "Valentinus: Letters and a Psalm", "the words of the great teacher himself (c. AD 140&ndash;160), quoted mostly by Clement of Alexandria, who admired him",
+  emit("valentinus.html", "Valentinus: Letters and a Psalm - English from the Greek", "the words of the great teacher himself (c. AD 140&ndash;160), quoted mostly by Clement of Alexandria, who admired him",
     vbody, null);
   // 6. Gospel of Peter: Mead (1900) + Mattison PD translation
   const ptm = path.join(SRC, "greek", "peter-mattison.md");
-  emit("peter.html", "The Gospel of Peter", "the Akhmim fragment, in Greek, c. AD 800 copy of a 2nd-century book &mdash; the walking cross gospel",
+  emit("peter.html", "The Gospel of Peter - English from the Greek", "the Akhmim fragment, in Greek, c. AD 800 copy of a 2nd-century book &mdash; the walking cross gospel",
     fffBody(fs.readFileSync(path.join(SRC, "nh", "mead-fff71.htm"), "utf8")) +
     (fs.existsSync(ptm) ? "<hr noshade size=\"1\">\n<p><font size=\"5\" face=\"Times New Roman\"><b>The same gospel, newer translation</b></font></p>\n" + mattisonMd(fs.readFileSync(ptm, "utf8")) : ""), null);
   // 7. Egerton gospel: Mattison PD English + note on the Greek
   const egm = path.join(SRC, "greek", "egerton-mattison.md");
   const egText = fs.existsSync(egm) ? mattisonMd(fs.readFileSync(egm, "utf8")) : "";
-  emit("egerton.html", "The Egerton Gospel in Greek", "papyrus fragments, c. AD 150, in the British Library &mdash; a gospel independent of the four",
+  emit("egerton.html", "The Egerton Gospel - English from the Greek", "papyrus fragments, c. AD 150, in the British Library &mdash; a gospel independent of the four",
     "<p><font size=\"4\" face=\"Times New Roman\">Three small leaves, copied about AD 150 &mdash; among the oldest gospel fragments in existence, older than any complete canonical book. They were found at Oxyrhynchus and bought by the British Museum in 1934; a Cologne fragment joins the same codex. The papyrus itself is public domain and its photographs are in the British Library; the transcription of the Greek letters was printed by Bell and Skeat (1935), out of print and not yet openly digitised, so the Greek stands described rather than retranscribed here. What follows is the public-domain English translation by Mark M. Mattison, dedicated to the public domain by the translator, made from Bernhard's critical Greek edition.</font></p>\n" +
     "<hr noshade size=\"1\">\n" + egText, null);
   // 8. Gospel of the Savior: Greek-only stub replaced with Mattison PD sayings (P.Oxy 5575 joins P.Oxy 840)
   const svm = path.join(SRC, "greek", "oxy5575-mattison.md");
   const svText = fs.existsSync(svm) ? mattisonMd(fs.readFileSync(svm, "utf8")) : "";
-  emit("soter.html", "The Gospel of the Savior in Greek", "P.Oxy 840 and 5575 &mdash; the Lord's Last Supper discourses, 3rd-century papyri",
+  emit("soter.html", "The Gospel of the Savior - English from the Greek", "P.Oxy 840 and 5575 &mdash; the Lord's Last Supper discourses, 3rd-century papyri",
     "<p><font size=\"4\" face=\"Times New Roman\">Hunt found two leaves in 1905 and published them in 1920 as &ldquo;the most important addition to early Christian literature&rdquo; of his career: Jesus at table with the twelve, foretelling his passion, one disciple after another refusing the cup &mdash; and a whole further saying, &ldquo;the words which the living Lord spoke upon the cross,&rdquo; which no gospel book contains. A fourth fragment (P.Oxy 5575) joined them in 2015. The papyri are public domain; their full Greek transcription (P.Oxy IV, 1920) is out of print and its scans carry no readable Greek layer, so the Greek stands described here, with the public-domain English translation of Mark M. Mattison, dedicated to the public domain by the translator, covering the new fragment.</font></p>\n" +
     "<hr noshade size=\"1\">\n" + svText, null);
   // index
-  const idx = page("In the Original Greek - gnostic and apocryphal gospels",
-    "<center><font size=\"6\" face=\"Times New Roman\"><b>IN THE ORIGINAL GREEK</b></font><br>" +
-    "<font size=\"3\" face=\"Times New Roman\">the gnostic and gospel texts that come down to us in Greek, not Coptic</font></center>\n" +
+  const idx = page("The Greek Gospels - gnostic and apocryphal texts from Greek sources",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>THE GREEK GOSPELS</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">the gospels and sermons that first circulated in Greek &mdash; the Thomas papyri in their own language, the rest in public-domain English from the Greek</font></center>\n" +
     "<hr noshade size=\"1\">\n" +
     "<p><font size=\"4\" face=\"Times New Roman\">Nag Hammadi and the Berlin and Askew codices are Coptic. But older still: papyrus scraps of Thomas in Greek from Oxyrhynchus, the Naassene sermon preserved inside an attack upon it, Valentinus' own letters, the Gospel of Peter, the Egerton gospel. Where the Greek survives in open digital transcriptions it is printed here in full (the Thomas papyri); elsewhere these pages carry the public-domain English of G.R.S. Mead (1900&ndash;1921) and Mark M. Mattison, translated from the Greek, each page saying plainly which it is.</font></p>\n" +
     noteAnti +
     "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\">\n" +
-    "<tr><td><font size=\"4\"><a href=\"logia.html\">The Gospel of Thomas in Greek</a></font></td><td><font size=\"2\">&nbsp;Oxyrhynchus papyri, c. AD 200&ndash;300, + Mead's English</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"naassenes.html\">The Sermon of the Naassenes</a></font></td><td><font size=\"2\">&nbsp;Greek gnostic sermon via Hippolytus, c. AD 220</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"peratae.html\">The Peratic Prologue</a></font></td><td><font size=\"2\">&nbsp;via Hippolytus, c. AD 220</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"ophites.html\">The Ophite Gospels</a></font></td><td><font size=\"2\">&nbsp;quoted by Irenaeus and Epiphanius</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"valentinus.html\">Valentinus: Letters and a Psalm</a></font></td><td><font size=\"2\">&nbsp;the teacher himself, c. AD 150</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"peter.html\">The Gospel of Peter</a></font></td><td><font size=\"2\">&nbsp;the Akhmim Greek fragment</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"egerton.html\">The Egerton Gospel in Greek</a></font></td><td><font size=\"2\">&nbsp;c. AD 150 papyri, British Library + Mattison's English</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><a href=\"soter.html\">The Gospel of the Savior in Greek</a></font></td><td><font size=\"2\">&nbsp;P.Oxy 840/5575, Last Supper discourses + Mattison's English</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"logia.html\">The Gospel of Thomas in Greek</a></font></td><td><font size=\"2\">&nbsp;THE GREEK ITSELF: Oxyrhynchus papyri, c. AD 200&ndash;300, + Mead's English</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"naassenes.html\">The Sermon of the Naassenes</a></font></td><td><font size=\"2\">&nbsp;English from the Greek sermon via Hippolytus, c. AD 220</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"peratae.html\">The Peratic Prologue</a></font></td><td><font size=\"2\">&nbsp;English from the Greek via Hippolytus, c. AD 220</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"ophites.html\">The Ophite Gospels</a></font></td><td><font size=\"2\">&nbsp;English from Greek quoted by Irenaeus and Epiphanius</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"valentinus.html\">Valentinus: Letters and a Psalm</a></font></td><td><font size=\"2\">&nbsp;English from the teacher's own Greek, c. AD 150</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"peter.html\">The Gospel of Peter</a></font></td><td><font size=\"2\">&nbsp;English from the Akhmim Greek fragment</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"egerton.html\">The Egerton Gospel</a></font></td><td><font size=\"2\">&nbsp;English from the c. AD 150 Greek papyri, British Library</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"soter.html\">The Gospel of the Savior</a></font></td><td><font size=\"2\">&nbsp;English from P.Oxy 840/5575 Greek, Last Supper discourses</font></td></tr>\n" +
     "</table>\n" +
     "<hr noshade size=\"1\">\n" +
     "<p><font size=\"2\" face=\"Times New Roman\">Greek transcriptions: the open DCLP papyri.info corpus (CC-BY) for the papyri; Mead's <i>Fragments of a Faith Forgotten</i> (1900) and <i>The Gospel According to Peter</i> chapter for the English &mdash; all public domain. The papyri themselves died of old age; nobody's permission is needed to read them.</font></p>",
