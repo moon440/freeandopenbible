@@ -1453,6 +1453,24 @@ async function main() {
   buildEvidence();
   const def = defangLinks(OUT, path.join(OUT, "download.html"));
   console.log("external links defanged to plain text:", def);
+  // sitemap + robots (always regenerated with the site)
+  {
+    const BASE = "https://moon440.github.io/freeandopenbible/";
+    const urls = [];
+    (function w(d) {
+      for (const f of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+        const p = path.join(d, f.name);
+        if (f.isDirectory()) w(p);
+        else if (f.name.endsWith(".html")) urls.push(BASE + path.relative(OUT, p).replace(/\\/g, "/"));
+      }
+    })(OUT);
+    fs.writeFileSync(path.join(OUT, "sitemap.xml"),
+      '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map(u => "  <url><loc>" + u + "</loc></url>").join("\n") + "\n</urlset>\n");
+    fs.writeFileSync(path.join(OUT, "robots.txt"),
+      "User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n");
+    console.log("sitemap urls:", urls.length);
+  }
   buildDownload();
   console.log("KJV books:", books);
   console.log("NH english sources:", nh.done, nh.failed.length ? "FAILED: " + nh.failed.join("; ") : "");
