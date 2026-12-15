@@ -25,7 +25,7 @@ The text file `TEXT-PCE.txt` is unchanged and every letter is printed exactly as
 Checked: 66 books, 1,189 chapters, 31,102 of 31,102 verses identical to the source, letter for letter.
 No page on the site contains a control character or a U+FFFD replacement character.
 
-## 2. Apocrypha: new source (eBible.org KJV 1769, public domain)
+## 2. Apocrypha: new source, corrected to the 1769 Oxford text
 
 The old source (school-of-prophets text files) was compared verse by verse with eBible.org's KJV
 Apocrypha USFM (CrossWire/eBible, 1769 Oxford text) and with Project Gutenberg #124. Problems found:
@@ -51,24 +51,47 @@ Apocrypha USFM (CrossWire/eBible, 1769 Oxford text) and with Project Gutenberg #
     (a whole line lost: *able to stand before our face; for thy fathers have been twice put*).
   * 2 Macc 5:19 *far*, 6:17 *at*, 7:7 *number*, 7:27 *such*, 7:39 *than*, 11:1 *the*.
 
-The whole Apocrypha now comes from the eBible USFM files verbatim (`_src/apocrypha-kjv/`).
-Readings of eBible's own that differ from other KJV printings are kept exactly as eBible has them, not
-altered, and are listed here for transparency. The first two are probably errors in eBible's file:
+The Apocrypha is now built from the eBible USFM files (`_src/apocrypha-kjv/`), **corrected to the 1769 Oxford
+text** wherever eBible departs from it.
 
-| Place | eBible reading | Other printings |
-|---|---|---|
-| Ecclus 5:1 | *Set thy heart upon thy goods* | the KJV (Wikisource) and the old source have *Set **not** thy heart*: eBible and Gutenberg lose the word *not* |
-| Ecclus 11:17 | *with the ungodly* | Gutenberg, the old source and the KJV (Wikisource) have *godly* |
-| Sirach prologue | *called home a again* | the doubled word stands in the eBible file |
-| Ecclus 44:22–23 | *and made it rest* begins verse 23 | other printings end verse 22 with it |
-| 1 Macc 9:50 | *Beth el* | others have *Bethel* |
+**Why corrections were needed.** The Pure Cambridge Edition has no Apocrypha, so the authority for these
+books is the 1769 Oxford text of Benjamin Blayney. eBible's file (like Gutenberg's and the old source, which
+share its ancestry) was compared word by word and mark by mark with Wikisource's transcription of the 1769
+Oxford edition. They differ in 369 verses. Wikisource's transcription has slips of its own, so **each
+disputed word was settled by a printed witness**: the scanned Oxford University Press *Apocrypha according
+to the Authorised Version* (1900), archive.org `apocryphaaccord00oxfo`, searched with the surrounding words.
 
-The full three-way list is in the audit folder (`apocrypha_three_way_comparison.txt`).
+What eBible had wrong, for example:
+
+| Kind | Examples |
+|---|---|
+| Dropped words | Ecclus 5:1 *Set thy heart* for *Set **not** thy heart*; 2 Esdras 14:4 *Sinai*; Tobit 14:3 *six*; Judith 11:13 *the corn, and*; 2 Macc 8:23 *he joined battle with Nicanor* |
+| Changed words | Ecclus 11:17 *ungodly* for *godly*; Ecclus 49:15 *a young man born like Joseph* for *a man born like unto Joseph*; 2 Macc 6:6 *fasts* for *feasts*; 2 Esdras 5:36 *dross* for *drops*; Judith 7:14 *fire* for *famine*; 1 Macc 14:35 *sang* for *seeing* |
+| Misprints | *husbundry*, *inhibitants*, *fugatives*, *gal*, *aforersaid*, *Ludas*, *iniquites*, *cites*, Sirach prologue *called home a again* |
+| Modernised names and forms | *Joppa* for *Joppe*, *Gazera* for *Gazara*, *Artexerxes* for *Artaxerxes*, *betrayer* for *bewrayer*, *fruit* for *bruit*, *Antiochus* for *Antiochis* (the concubine), *Israel* for *Isdael* and *Ismael* |
+| Punctuation | 272 marks, mostly commas the 1769 text has and eBible lost |
+
+**Result.** 541 places corrected: 313 verses in their wording, the rest in punctuation only, and the
+Sirach prologue. Every correction is in the file `apocrypha-1769-corrections.json`, with:
+* the verse;
+* eBible's exact text and the corrected text;
+* the evidence.
+
+The build applies a correction only if the eBible verse still reads exactly as recorded, and stops
+otherwise. No other letter is touched.
+
+Kept as eBible has them, because the Oxford print agrees with eBible against Wikisource:
+* *feastdays*, *expences*, *dwellingplace*, *chariotman*, *counsellor*, *fulfil*, *fulness*, *skilful*.
+* The verse division of Ecclus 44:22–23.
+
+Where the Oxford print could not confirm a punctuation mark (43 places, e.g. where OCR turns commas
+into full stops), eBible's mark is kept; the list is in the audit folder
+(`apocrypha_punctuation_not_changed.txt`).
 
 Also: *The Letter of Jeremiah* is printed as Baruch chapter 6, as in the KJV. *The Song of the Three
 Holy Children* replaces the former "Prayer of Azariah" label. Ecclesiasticus keeps both prologues.
 
-Checked: 15 books, 5,720 of 5,720 verses identical to the eBible USFM.
+Checked: 15 books, 5,720 of 5,720 verses identical to the eBible USFM with the recorded corrections applied.
 
 ## 3. Nag Hammadi Library: the translator's own files
 
@@ -168,11 +191,23 @@ Checked:
   * Checked: 0 letters lost.
 * Both sections are in the navigation bar and on the home page.
 
+## 8. Downloads page and release files
+
+* The downloads page linked to the zip files of release v1.0.2 (12 December), which predate all of
+  the above. It now names the current release and gives its file sizes; both are read from `release.json`.
+  The page and its shelf counts are generated by the build. A `SHA256SUMS.txt` file lets anyone check
+  their copy.
+* `make-release.py` builds the two zip files with `index.html` at the top level: unzip it and open it.
+  * `freeandopenbible-full.zip` has every page and photograph, plus a `_source/` folder with build.js,
+    CHANGES, README, LICENSE and the Apocrypha correction table.
+  * `release-text.zip` is the same without the photographs.
+
 ## How it was verified
 
 Independent scripts (not sharing code with `build.js`) compare each page with its source:
 * KJV: verse by verse, exact.
-* Apocrypha: verse by verse against the USFM.
+* Apocrypha: verse by verse against the USFM plus the correction table; every word and mark against the
+  1769 transcription and the printed Oxford text.
 * Nag Hammadi and the Odes: line by line and note by note, letters only, in order.
 * Aligned corpus: word by word.
 * Hermetica and Pearl: letter by letter.

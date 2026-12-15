@@ -330,9 +330,29 @@ function parseUsfm(text) {
   for (const s of text.matchAll(/\\(?!add\b|add\*|c\b|v\b|p\b|s\d|ms\d|is\d|id\b|ide\b|h\b|toc\d|mt\d)\w+\*?/g)) throw new Error("unhandled USFM marker " + s[0]);
   return chapters;
 }
+// The eBible file is corrected to the 1769 Oxford (Blayney) text at the verses listed in
+// apocrypha-1769-corrections.json (word and punctuation readings, each with its evidence; see CHANGES.md).
+// A correction is applied only if the verse still reads exactly as recorded; otherwise the build stops.
+const APO_1769 = JSON.parse(fs.readFileSync(path.join(__dirname, "apocrypha-1769-corrections.json"), "utf8"));
 function apoUsfm(code) {
   const f = fs.readdirSync(path.join(SRC, "apocrypha-kjv")).find(n => n.endsWith("-" + code + "eng-kjv.usfm"));
-  return fs.readFileSync(path.join(SRC, "apocrypha-kjv", f), "utf8");
+  const lines = fs.readFileSync(path.join(SRC, "apocrypha-kjv", f), "utf8").split("\n");
+  const todo = APO_1769.filter(c => c.book === code);
+  let ch = 0, applied = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const cr = lines[i].endsWith("\r") ? "\r" : "";
+    const line = lines[i].slice(0, lines[i].length - cr.length);
+    const lc = todo.find(t => t.line && t.from === line);                 // a whole line that is not a verse (prologue)
+    if (lc) { lines[i] = lc.to + cr; applied++; continue; }
+    const cm = line.match(/^\\c (\d+)/); if (cm) { ch = +cm[1]; continue; }
+    const vm = line.match(/^\\v (\d+)\s?(.*)$/); if (!vm) continue;
+    const c = todo.find(t => !t.line && t.ch === ch && t.v === +vm[1]);
+    if (!c) continue;
+    if (vm[2] !== c.from) throw new Error("1769 correction " + code + " " + ch + ":" + vm[1] + ": verse text is not as recorded");
+    lines[i] = "\\v " + vm[1] + " " + c.to + cr; applied++;
+  }
+  if (applied !== todo.length) throw new Error("1769 corrections for " + code + ": applied " + applied + " of " + todo.length);
+  return lines.join("\n");
 }
 
 function buildApocrypha() {
@@ -386,7 +406,10 @@ function buildApocrypha() {
     "The Jews did not receive them into the canon; the 1611 translators set them by themselves between the testaments.</font></p>\n" +
     "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\">\n" + rows + "</table>\n" +
     "<hr noshade size=\"1\">\n<p><font size=\"2\" face=\"Times New Roman\">Text: the King James Version with Apocrypha, standard text of 1769, " +
-    "as published (public domain) by eBible.org and the CrossWire Bible Society, reproduced letter for letter, with the translators' italic words.</font></p>",
+    "with the translators' italic words, from the edition published (public domain) by eBible.org and the CrossWire Bible Society. " +
+    "That file departs from the 1769 Oxford text of Benjamin Blayney in a number of places (misprints, dropped words, modernised names and spellings, punctuation); " +
+    "at " + APO_1769.length + " verses it has been brought back to the 1769 reading, each one checked against the printed Oxford text. " +
+    "Every correction is listed, with its evidence, in the file apocrypha-1769-corrections.json and in CHANGES.md; no other letter has been touched.</font></p>",
     navBar("../"), "../");
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
@@ -1282,31 +1305,54 @@ function countHtml(dirPath) {
   return n;
 }
 function buildDownload() {
-  const total = countHtml(OUT) + 1; // + this page
+  // release.json is written by make-release.js (tag, file names, sizes); without it the page says the files are being prepared
+  let rel = null;
+  try { rel = JSON.parse(fs.readFileSync(path.join(__dirname, "release.json"), "utf8")); } catch (e) {}
+  const count = d => { try { return countHtml(path.join(OUT, d)); } catch (e) { return 0; } };
   let photos = 0;
   try { photos = fs.readdirSync(path.join(OUT, "nag-hammadi", "coptic", "images")).filter(f => f.endsWith(".jpg")).length; } catch (e) {}
+  const total = countHtml(OUT) + (fs.existsSync(path.join(OUT, "download.html")) ? 0 : 1);
+  const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
+  const GH = "https://github.com/moon440/freeandopenbible";
+  const file = (f, what) => !rel ? "" :
+    "<tr><td><font size=\"4\"><b>" + f.name + "</b> (" + mb(f.bytes) + ")</font><br><font size=\"2\">" + what + "</font><br>" +
+    "<font size=\"4\">[ <a href=\"" + GH + "/releases/download/" + rel.tag + "/" + f.name + "\">download from GitHub</a> ]</font></td></tr>\n";
+  const shelf = (label, dir, note) => "<tr><td><font size=\"3\">" + label + "</font></td><td align=\"right\"><font size=\"3\">" + count(dir).toLocaleString("en-GB") + "</font></td><td><font size=\"2\">" + note + "</font></td></tr>\n";
   const html = page("Download - the whole site as one file",
     "<center><font size=\"6\" face=\"Times New Roman\"><b>DOWNLOAD</b></font><br>" +
     "<font size=\"3\" face=\"Times New Roman\">this entire library as a single file, for keeping</font></center>\n" +
     "<hr noshade size=\"1\">\n" +
-    "<p><font size=\"4\" face=\"Times New Roman\">Everything you are reading here: all " + total.toLocaleString("en-GB") + " pages, the Bible, the Apocrypha, " +
-    "the Nag Hammadi codices, Pistis Sophia, the Coptic, the manuscript photographs, and the source code that builds it, " +
+    "<p><font size=\"4\" face=\"Times New Roman\">Everything you are reading here, all " + total.toLocaleString("en-GB") + " pages and the source code that builds them, " +
     "fits in one zip file. Download it once, keep it forever, give it to someone else. It opens with any browser, needs no internet, " +
-    "no installation, no permission.</font></p>\n" +
-    "<table border=\"1\" cellpadding=\"8\" cellspacing=\"0\">\n" +
-    "<tr><td><font size=\"4\"><b>freeandopenbible-full.zip</b> (189 MB)</font><br>" +
-    "<font size=\"2\">The complete site: every page plus all " + photos + " codex photographs plus build.js, README and LICENSE.</font><br>" +
-    "<font size=\"4\">[ <a href=\"https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/freeandopenbible-full.zip\">download from GitHub</a> ]</font></td></tr>\n" +
-    "<tr><td><font size=\"4\"><b>release-text.zip</b> (4.9 MB)</font><br>" +
-    "<font size=\"2\">The whole readable library without the manuscript photographs. All text, all links, everything still works offline.</font><br>" +
-    "<font size=\"4\">[ <a href=\"https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/release-text.zip\">download from GitHub</a> ] " +
-    "[ <a href=\"https://web.archive.org/web/20261212034456/https://github.com/moon440/freeandopenbible/releases/download/v1.0.2/release-text.zip\">same file, archived copy at the Internet Archive</a> ]</font></td></tr>\n" +
+    "no installation, no permission. Unzip it and open <b>index.html</b>.</font></p>\n" +
+    (rel ? "<p><font size=\"4\" face=\"Times New Roman\"><b>Current release: " + rel.tag + "</b> (" + rel.date + ")</font></p>\n" +
+      "<table border=\"1\" cellpadding=\"8\" cellspacing=\"0\">\n" +
+      file(rel.full, "The complete site: every page, all " + photos.toLocaleString("en-GB") + " photographs of the codices, plus build.js, README, CHANGES and LICENSE.") +
+      file(rel.text, "The whole readable library without the manuscript photographs. All text, all links between texts, everything still works offline.") +
+      "</table>\n" +
+      "<p><font size=\"2\" face=\"Times New Roman\">To check that your copy is complete and unaltered, compare its SHA-256 fingerprint with " +
+      "<a href=\"" + GH + "/releases/download/" + rel.tag + "/SHA256SUMS.txt\">SHA256SUMS.txt</a> " +
+      "(on Windows: <tt>certutil -hashfile file.zip SHA256</tt>; on Mac or Linux: <tt>shasum -a 256 file.zip</tt>). " +
+      "Older releases: <a href=\"" + GH + "/releases\">all releases</a>.</font></p>\n"
+    : "<p><font size=\"4\">The files of the current release are being prepared; meanwhile every release is at <a href=\"" + GH + "/releases\">" + GH.replace("https://", "") + "/releases</a>.</font></p>\n") +
+    "<hr noshade size=\"1\">\n<p><font size=\"4\" face=\"Times New Roman\"><b>What is inside</b></font></p>\n" +
+    "<table border=\"0\" cellpadding=\"3\" cellspacing=\"0\">\n" +
+    "<tr><td><font size=\"2\"><b>Shelf</b></font></td><td align=\"right\"><font size=\"2\"><b>Pages</b></font></td><td></td></tr>\n" +
+    shelf("King James Bible", "bible", "Pure Cambridge Edition, 66 books, 31,102 verses, letter for letter") +
+    shelf("Apocrypha", "apocrypha", "KJV, 15 books, 1769 Oxford text") +
+    shelf("Nag Hammadi Library", "nag-hammadi", "all 13 codices, the Berlin Codex and the Codex Tchacos; English, Coptic Thomas, and " + photos.toLocaleString("en-GB") + " manuscript photographs") +
+    shelf("Pistis Sophia", "pistis-sophia", "Mead\u2019s English and the Coptic of the Askew Codex") +
+    shelf("Greek Gospels", "greek", "Greek papyri of Thomas, the Naassene sermon, Valentinus, Peter, and more") +
+    shelf("Hermetica", "hermetica", "Corpus Hermeticum and the Asclepius, Mead 1906") +
+    shelf("More Gnostic Scriptures", "gnostic", "the Hymn of the Pearl and the Odes of Solomon") +
     "</table>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\">What changed in each release, and how every text was checked letter for letter against its source: " +
+    "<a href=\"" + GH + "/blob/main/CHANGES.md\">CHANGES.md</a>.</font></p>\n" +
     "<hr noshade size=\"1\">\n" +
     "<p><font size=\"2\" face=\"Times New Roman\">Why a download page: so the library survives. If this site ever goes down, the zip still opens. " +
     "The pages are also kept at the Internet Archive one by one " +
     "(<a href=\"https://web.archive.org/web/2026/https://moon440.github.io/freeandopenbible/\">archive of the home page</a>) " +
-    "and the full source is at <a href=\"https://github.com/moon440/freeandopenbible\">github.com/moon440/freeandopenbible</a>. " +
+    "and the full source is at <a href=\"" + GH + "\">github.com/moon440/freeandopenbible</a>. " +
     "Every text here is public domain or freely given. Copy these files, burn them to disc, hand them to someone. That is the point.</font></p>",
     navBar("./"), "./");
   fs.writeFileSync(path.join(OUT, "download.html"), html);
@@ -1613,4 +1659,4 @@ async function main() {
 }
 // =========================================================
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { cleanEn, lkSegments, renderOG, ogLine, ogLoad, renderLK, esc, CODEX, BERLIN, TCHACOS, LK_REPO, APO, parseUsfm, apoUsfm, italics, decodeCp1252, psBody, psTransform, navBar, splitTitle, fffBody, dclpGreek, mattisonMd, CATALOG };
+module.exports = { buildDownload, cleanEn, lkSegments, renderOG, ogLine, ogLoad, renderLK, esc, CODEX, BERLIN, TCHACOS, LK_REPO, APO, parseUsfm, apoUsfm, italics, decodeCp1252, psBody, psTransform, navBar, splitTitle, fffBody, dclpGreek, mattisonMd, CATALOG };
