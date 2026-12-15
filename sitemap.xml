@@ -120,16 +120,13 @@
   <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/ecclesiasticus/8.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/ecclesiasticus/9.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/ecclesiasticus/index.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/10.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/2.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/3.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/4.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/5.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/6.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/7.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/8.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/9.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/11.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/12.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/13.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/14.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/15.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/16.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/esther/index.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/index.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/apocrypha/judith/1.html</loc></url>
@@ -1448,6 +1445,9 @@
   <url><loc>https://moon440.github.io/freeandopenbible/bible/zephaniah/2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/bible/zephaniah/3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/bible/zephaniah/index.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/gnostic/hymn-of-the-pearl.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/gnostic/index.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/gnostic/odes-of-solomon.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/greek/egerton.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/greek/index.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/greek/logia.html</loc></url>
@@ -1457,6 +1457,24 @@
   <url><loc>https://moon440.github.io/freeandopenbible/greek/peter.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/greek/soter.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/greek/valentinus.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/asclepius.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch1.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch10.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch11.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch12.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch13.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch14.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch16.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch17.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch2.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch3.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch4.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch5.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch6.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch7.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch8.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/ch9.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/hermetica/index.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/index.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/gospel-of-thomas.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/i1.html</loc></url>
@@ -1464,18 +1482,20 @@
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/i3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/i4.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/i5.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ii1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ii2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ii3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ii4.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ii5.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ii6.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ii7.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iii1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iii2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iii3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iii4.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iii5.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iv1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iv2.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/iv3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ix1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ix2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/ix3.html</loc></url>
@@ -1505,6 +1525,8 @@
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/xi3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/xi4.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/xii1.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/xii2.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/xii3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/xiii1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/coptic/xiii2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/evidence.html</loc></url>
@@ -1530,10 +1552,11 @@
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/iii5.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/iv1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/iv2.html</loc></url>
-  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/iv3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/ix1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/ix2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/ix3.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/tc3.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/tc4.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/v1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/v2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/v3.html</loc></url>
@@ -1561,6 +1584,7 @@
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/xi4.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/xii1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/xii2.html</loc></url>
+  <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/xii3.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/xiii1.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/nag-hammadi/texts/xiii2.html</loc></url>
   <url><loc>https://moon440.github.io/freeandopenbible/pistis-sophia/coptic/pistis.sophia_book_1_part1.html</loc></url>
