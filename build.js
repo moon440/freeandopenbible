@@ -1071,11 +1071,270 @@ function buildMoreGnostic() {
     "<table border=\"0\" cellpadding=\"2\" cellspacing=\"0\">\n" +
     "<tr><td><font size=\"4\"><a href=\"hymn-of-the-pearl.html\">The Hymn of the Pearl</a></font></td><td><font size=\"2\">&nbsp;from the Acts of Thomas (Syriac); Mead 1908 and Wright 1871</font></td></tr>\n" +
     "<tr><td><font size=\"4\"><a href=\"odes-of-solomon.html\">The Odes of Solomon</a></font></td><td><font size=\"2\">&nbsp;42 hymns (Syriac, Coptic, Greek); Zinner and Mattison, public domain</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"bruce-codex.html\">The Bruce Codex</a></font></td><td><font size=\"2\">&nbsp;the Untitled Apocalypse (Coptic); Lamplugh 1918, with his introduction and notes</font></td></tr>\n" +
+    "<tr><td><font size=\"4\"><a href=\"books-of-jeu.html\">The Books of Jeu</a></font></td><td><font size=\"2\">&nbsp;the first work of the Bruce Codex; Mead’s summary (1906) and Schmidt’s German translation (1905)</font></td></tr>\n" +
     "<tr><td><font size=\"4\"><a href=\"../hermetica/index.html\">The Hermetica</a></font></td><td><font size=\"2\">&nbsp;Corpus Hermeticum and the Asclepius; Mead 1906</font></td></tr>\n" +
     "<tr><td><font size=\"4\"><a href=\"../greek/index.html\">The Greek Gospels</a></font></td><td><font size=\"2\">&nbsp;Thomas in Greek, the Naassene sermon, Valentinus, Peter, and more</font></td></tr>\n" +
     "<tr><td><font size=\"4\"><a href=\"../pistis-sophia/index.html\">Pistis Sophia</a></font></td><td><font size=\"2\">&nbsp;the Askew Codex, Mead 1921 and the Coptic</font></td></tr>\n" +
     "</table>", navBar("../"), "../"));
   return 3;
+}
+
+// =========================================================
+// PART 2g: THE BRUCE CODEX, Lamplugh 1918, from sources/bruce-lamplugh-1918.txt
+// =========================================================
+// Turns the line-for-line proofread transcript into paragraphs. Only layout changes:
+// print line breaks are joined, end-of-line hyphens are joined unless the word is a
+// real compound, OCR straight quotes become the curly quotes of the print, and the
+// space that 1918 printers set before ; : ? ! and inside quotation marks is closed up.
+// line-end hyphens kept although the compound is not seen whole inside a line: checked against
+// the print's usage elsewhere (super-luminous, super-shines; pre-existence; triple-powered, triple-born)
+const LAMPLUGH_KEEP = new Set(["that-which-really-is", "alone-begotten", "super-essential", "super-lucent", "super-beautiful",
+  "pre-existent", "triple-named", "cross-beaming", "out-rayed"]);
+function lamplughParse(src, KEEP = LAMPLUGH_KEEP) {
+  const lines = src.split(/\r?\n/).filter(l => !l.startsWith("%% "));
+  // compounds and words seen inside lines decide end-of-line hyphens
+  const word = s => s.replace(/<[^>]+>/g, "").replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "").toLowerCase();
+  const comp = new Set(), words = new Set();
+  for (const l of lines) {
+    const toks = l.replace(/<[^>]+>/g, "").split(/\s+/);
+    toks.forEach((t, i) => { if (i === toks.length - 1 && /-$/.test(t)) return; const w = word(t); if (!w) return; (w.includes("-") ? comp : words).add(w); w.split("-").forEach(x => x && words.add(x)); });
+  }
+  const log = [], kept = [];
+  const blocks = []; const notes = {}; let buf = null, page = "-", front = [], fn = null;
+  const flush = () => { if (buf !== null && buf.replace(/\u0001[^\u0002]*\u0002/g, "").trim()) blocks.push({ t: "p", s: buf }); buf = null; };
+  // a page mark at the very end of a paragraph moves to the start of the next one
+  const takeMark = () => {
+    if (buf === null) return "";
+    const m = buf.match(/\s*((?:\u0001[^\u0002]*\u0002)+)$/);
+    if (!m) return "";
+    buf = buf.slice(0, -m[0].length); return m[1];
+  };
+  const add = s => {
+    if (buf === null || buf === "") { buf = (buf || "") + s; return; }
+    const pm = buf.match(/(\u0001[^\u0002]*\u0002)$/);
+    if (pm) {
+      const before = buf.slice(0, -pm[1].length);
+      if (!before.replace(/\u0001[^\u0002]*\u0002/g, "").trim()) { buf += s; return; }
+      if (/[^-]-$/.test(before)) { buf = before; const sp = s.indexOf(" "); s = sp < 0 ? s + " " + pm[1] : s.slice(0, sp) + " " + pm[1] + s.slice(sp); }
+      else { buf += s; return; }
+    }
+    if (/[^-]-$/.test(buf) && !/—$/.test(buf)) {
+      const L = buf.split(/\s+/).pop(), R = s.split(/[\s—]+/)[0];
+      const lw = word(L.slice(0, -1)), rw = word(R), whole = (lw + "-" + rw);
+      let keep;
+      if (comp.has(whole) || KEEP.has(whole)) { keep = true; if (!comp.has(whole)) kept.push(whole); }
+      else if (words.has(lw + rw)) keep = false;
+      else if (/^[\p{Lu}]/u.test(R.replace(/^[^\p{L}]+/u, ""))) { keep = true; kept.push(whole); }
+      else { keep = false; log.push(lw + "-|" + rw); }
+      buf = keep ? buf + s : buf.slice(0, -1) + s;
+    } else if (/—$/.test(buf) || /^—/.test(s)) buf += s;
+    else buf += " " + s;
+  };
+  for (let l of lines) {
+    if (l.startsWith("@page ")) { page = l.slice(6); fn = null; if (page !== "-") { if (buf === null) buf = ""; buf += (buf && !/-$/.test(buf) ? " " : "") + "\u0001" + page + "\u0002"; } continue; }
+    if (page === "-") { if (l.trim()) front.push(l.replace(/^¶/, "")); continue; }
+    if (!l.trim()) { fn = null; continue; }
+    const fm = l.match(/^¶?\[\^(\d+)\]: (.*)$/);
+    if (fm) { fn = page + "-" + fm[1]; notes[fn] = fm[2]; continue; }
+    if (fn) { notes[fn] = /-$/.test(notes[fn]) ? notes[fn].slice(0, -1) + l : notes[fn] + " " + l; continue; }
+    if (l.startsWith("@img ")) { flush(); blocks.push({ t: "img", s: l.slice(5) }); continue; }
+    const hm = l.match(/^¶?# (.*)$/);
+    if (hm) { const c = takeMark(); flush(); blocks.push({ t: "h", s: hm[1] }); buf = c || null; continue; }
+    if (l.startsWith("¶")) { const c = takeMark(); flush(); buf = c; add(l.slice(1)); continue; }
+    add(l);
+  }
+  flush();
+  return { blocks, notes, front, log, kept };
+}
+function lamplughNorm(s) {
+  return s
+    .replace(/(^|[\s(\[—\u0002])"/g, "$1“").replace(/"/g, "”")
+    .replace(/(^|[\s(\[—\u0002])'/g, "$1‘").replace(/'/g, "’")
+    .replace(/([“‘]) +/g, "$1").replace(/ +([”’;:?!])/g, "$1")
+    .replace(/ {2,}/g, " ").replace(/\u0002 +/g, "\u0002").trim();
+}
+function lamplughHtml(src, keep) {
+  const { blocks, notes, front, log, kept } = lamplughParse(src, keep);
+  const pageMark = s => s.replace(/\u0001([^\u0002]*)\u0002/g, (m, n) => "<a name=\"p" + n + "\"></a><font size=\"1\" color=\"#806040\">[p.&nbsp;" + n + "]</font> ");
+  let pageOf = "-";
+  const refs = (s, pg) => s.replace(/\[\^(\d+)\]/g, (m, n) => "\u0003" + pg + "-" + n + "\u0004");
+  const refHtml = s => s.replace(/\u0003([^\u0004]*)-(\d+)\u0004/g, (m, pg, n) => "<sup><a name=\"r" + pg + "-" + n + "\" href=\"#n" + pg + "-" + n + "\">" + n + "</a></sup>");
+  let html = "", used = [];
+  for (const b of blocks) {
+    if (b.t === "img") { html += "<center><img src=\"img/bruce-" + b.s + ".jpg\" width=\"450\" alt=\"The Gnôstic Cross (Codex Brucianus)\"></center>\n"; continue; }
+    if (b.t === "h") { html += "<center><font size=\"5\" face=\"Times New Roman\"><b>" + lamplughNorm(b.s) + "</b></font></center>\n"; continue; }
+    // footnote references belong to the page they sit on
+    let out = "", rest = b.s, m;
+    const parts = rest.split(/(\u0001[^\u0002]*\u0002)/);
+    const fnHere = [];
+    for (const p of parts) {
+      const pm = p.match(/^\u0001([^\u0002]*)\u0002$/);
+      if (pm) { pageOf = pm[1]; out += p; continue; }
+      out += refs(p, pageOf);
+      (p.match(/\[\^(\d+)\]/g) || []).forEach(r => fnHere.push(pageOf + "-" + r.slice(2, -1)));
+    }
+    html += "<p><font size=\"4\" face=\"Times New Roman\">" + refHtml(pageMark(lamplughNorm(out))) + "</font></p>\n";
+    for (const k of fnHere) {
+      if (!(k in notes)) throw new Error("bruce: footnote text missing for " + k);
+      used.push(k);
+      html += "<blockquote><font size=\"2\" face=\"Times New Roman\"><a name=\"n" + k + "\"></a><a href=\"#r" + k + "\">" + k.split("-")[1] + "</a>. " + lamplughNorm(notes[k]) + "</font></blockquote>\n";
+    }
+  }
+  const unused = Object.keys(notes).filter(k => !used.includes(k));
+  if (unused.length) throw new Error("bruce: footnote never referenced: " + unused.join(", "));
+  return { html, front, log, kept };
+}
+
+function lamplughFront(front) {
+  let h = "<center>";
+  for (const l of front) {
+    if (l.startsWith("# ")) h += "<font size=\"6\" face=\"Times New Roman\"><b>" + lamplughNorm(l.slice(2)) + "</b></font><br>\n";
+    else if (l.startsWith("@img ")) h += "<p><img src=\"img/bruce-" + l.slice(5) + ".jpg\" width=\"450\" alt=\"The Gnôstic Cross (Codex Brucianus)\"></p>\n";
+    else if (l.startsWith("¶")) h += "<br>\n<font size=\"4\" face=\"Times New Roman\">" + lamplughNorm(l.slice(1)) + "</font><br>\n";
+    else h += (/^(BY|London|I have loved)/.test(l) ? "<br>\n" : "") + "<font size=\"4\" face=\"Times New Roman\">" + lamplughNorm(l) + "</font><br>\n";
+  }
+  return h + "</center>\n";
+}
+function buildBruce() {
+  const dir = path.join(OUT, "gnostic"); mkdirp(path.join(dir, "img"));
+  fs.copyFileSync(path.join(ROOT, "sources", "bruce-frontispiece.jpg"), path.join(dir, "img", "bruce-frontispiece.jpg"));
+  const r = lamplughHtml(fs.readFileSync(path.join(ROOT, "sources", "bruce-lamplugh-1918.txt"), "utf8"));
+  fs.writeFileSync(path.join(dir, "bruce-codex.html"), page("The Bruce Codex: the Untitled Apocalypse (Lamplugh 1918)",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>THE BRUCE CODEX</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">the Untitled Apocalypse, translated as <i>The Gnôsis of the Light</i> by F. Lamplugh (1918)</font></center>\n<hr noshade size=\"1\">\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">The Codex Brucianus is a Coptic papyrus book bought at Thebes by James Bruce in 1769 and now in the Bodleian Library, Oxford. " +
+    "It holds two works: the two <a href=\"books-of-jeu.html\">Books of Jeu</a>, and the long untitled treatise on the Father, the Spaces and the Light-Spark that is given here " +
+    "in full, with Lamplugh's introduction and notes.</font></p>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\"><i>Every page has been read against the 1918 printing. Page numbers of the print are shown in brackets, " +
+    "numbers in round brackets in the text point to Lamplugh's notes at the end, and raised numbers to his footnotes.</i></font></p>\n" +
+    "<p><font size=\"4\"><a href=\"#p21\">Go to the text</a> &nbsp; <a href=\"#p63\">Go to the notes</a></font></p>\n<hr noshade size=\"1\">\n" +
+    lamplughFront(r.front) + "<hr noshade size=\"1\">\n" + r.html +
+    "\n<hr noshade size=\"1\">\n<p><font size=\"2\" face=\"Times New Roman\">F. Lamplugh, <i>The Gnôsis of the Light: A Translation of the Untitled Apocalypse " +
+    "contained in the Codex Brucianus</i> (London: John M. Watkins, 1918), public domain. Transcribed from the scan of the University of California copy " +
+    "(archive.org, 1918-lamplugh-the-gnosis-of-light-codex-brucianus). Line breaks are joined; the text of each page is unchanged. See CHANGES.md in the download for every reading checked.</font></p>",
+    navBar("../"), "../"));
+  return 1;
+}
+
+// =========================================================
+// PART 2h: THE BOOKS OF JEU, Mead 1906, from sources/jeu-mead-1906.txt
+// =========================================================
+// Same line-for-line format as the Lamplugh file, plus "@side" lines: a marginal note
+// of the print, placed before the line it stands beside. The note is set in the text
+// after the first word of that line, so line-end hyphen joining is not disturbed.
+function meadSides(src) {
+  const L = src.split(/\r?\n/), out = []; let pend = [];
+  for (const l of L) {
+    if (l.startsWith("@side ")) { pend.push(l.slice(6)); continue; }
+    if (pend.length && l.trim() && !l.startsWith("@") && !l.startsWith("%% ")) {
+      const tag = pend.map(s => "<side>" + s + "</side>").join("");
+      const m = l.match(/^(\S+)(\s.*)?$/);
+      out.push(m[2] ? m[1] + " " + tag + m[2] : l + " " + tag); pend = []; continue;
+    }
+    out.push(l);
+  }
+  if (pend.length) throw new Error("mead: marginal note with no line after it");
+  return out.join("\n");
+}
+// Schmidt 1905, sources/jeu-schmidt-1905.txt: shown line for line as printed, because the
+// apparatus at the foot of each page cites lines by the numbers in the margin.
+//   {ms 39} manuscript page in the margin   {5} line number in the margin   ¶ indented line
+//   # centred line   @rule short rule   @fig x0 y0 x1 y1 | what   @figtext words in the drawing
+//   @ref Bible references   @app variant readings   <sc> small capitals   <sp> letter-spaced
+function schmidtInline(s) {
+  const e = s.replace(/&/g, "&amp;").replace(/<(?!\/?(i|b|sub|sup|sc|sp)>)/g, "&lt;");
+  return e
+    .replace(/<sc>(.*?)<\/sc>/g, (m, t) => t.replace(/(\p{Lu})(\p{Ll}+)/gu, (m2, a, b) => a + "<font size=\"-1\">" + b.toUpperCase() + "</font>"))
+    .replace(/<sp>(.*?)<\/sp>/g, (m, t) => Array.from(t).join("&#8202;"));
+}
+function schmidtHtml(src) {
+  const pages = []; let cur = null;
+  for (const l of src.split(/\r?\n/)) {
+    if (l.startsWith("%% ") || !l.trim()) continue;
+    if (l.startsWith("@page ")) { cur = { n: l.slice(6).trim(), lines: [], ref: [], app: [], figs: [] }; pages.push(cur); continue; }
+    if (!cur) throw new Error("schmidt: text before the first page");
+    if (l.startsWith("@ref ")) { cur.ref.push(l.slice(5)); continue; }
+    if (l.startsWith("@app ")) { cur.app.push(l.slice(5)); continue; }
+    if (l.startsWith("@figtext ")) { if (!cur.lines.length || cur.lines[cur.lines.length - 1].fig === undefined) throw new Error("schmidt: @figtext without @fig on p. " + cur.n); cur.lines[cur.lines.length - 1].text.push(l.slice(9)); continue; }
+    const fm = l.match(/^(?:\{ms (\d+)\} )?(?:\{(\d+)\} )?@fig (\d+) (\d+) (\d+) (\d+) \| (.*)$/);
+    if (fm) { const k = cur.figs.length + 1; cur.figs.push(k); cur.lines.push({ fig: cur.n + "-" + k, ms: fm[1], ln: fm[2], what: fm[7], text: [] }); continue; }
+    if (l === "@rule") { cur.lines.push({ rule: true }); continue; }
+    if (l.startsWith("@")) throw new Error("schmidt: unknown line on p. " + cur.n + ": " + l);
+    const m = l.match(/^(?:\{ms (\d+)\} )?(?:\{(\d+)\} )?(¶)?(# )?(.*)$/);
+    cur.lines.push({ ms: m[1], ln: m[2], para: !!m[3], head: !!m[4], s: m[5] });
+  }
+  let html = "";
+  for (const p of pages) {
+    html += "<a name=\"p" + p.n + "\"></a><p><font size=\"2\" color=\"#806040\">[p.&nbsp;" + p.n + "]</font> <font size=\"1\"><a href=\"https://archive.org/details/koptischgnostisc01schmuoft/page/n" + (Number(p.n) + 33) + "/mode/1up\">scan of this page</a></font></p>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n";
+    for (const x of p.lines) {
+      if (x.rule) { html += "<tr><td></td><td><center><hr width=\"25%\" noshade size=\"1\"></center></td></tr>\n"; continue; }
+      if (x.fig) {
+        html += "<tr><td valign=\"top\" align=\"right\" width=\"48\"><font size=\"2\" color=\"#806040\">" + ((x.ms ? "<b>" + x.ms + "</b>" : "") + (x.ms && x.ln ? " " : "") + (x.ln || "") || "&nbsp;") + "&nbsp;&nbsp;</font></td><td><center><img src=\"img/jeu/schmidt-" + x.fig + ".jpg\" alt=\"" + schmidtInline(x.what).replace(/<[^>]*>/g, "").replace(/"/g, "&quot;").replace(/>/g, "&gt;") + "\"></center>" +
+          (x.text.length ? "<center><font size=\"2\" color=\"#806040\">In the drawing: " + x.text.map(schmidtInline).join(" &nbsp;/&nbsp; ") + "</font></center>" : "") + "</td></tr>\n";
+        continue;
+      }
+      const marg = (x.ms ? "<b>" + x.ms + "</b>" : "") + (x.ms && x.ln ? " " : "") + (x.ln || "");
+      const t = (x.para ? "&nbsp;&nbsp;&nbsp;&nbsp;" : "") + schmidtInline(x.s);
+      html += "<tr><td valign=\"top\" align=\"right\" width=\"48\"><font size=\"2\" color=\"#806040\">" + (marg || "&nbsp;") + "&nbsp;&nbsp;</font></td><td>" +
+        (x.head ? "<center><font size=\"4\" face=\"Times New Roman\"><b>" + t + "</b></font></center>" : "<font size=\"3\" face=\"Times New Roman\">" + t + "</font>") + "</td></tr>\n";
+    }
+    html += "</table>\n";
+    if (p.ref.length || p.app.length)
+      html += "<blockquote><font size=\"2\" face=\"Times New Roman\">" + [p.ref, p.app].filter(a => a.length).map(a => a.map(schmidtInline).join("<br>\n")).join("<br><br>\n") + "</font></blockquote>\n";
+    html += "<hr noshade size=\"1\" width=\"50%\" align=\"left\">\n";
+  }
+  return { html, pages };
+}
+
+// Mead hyphenates these compounds inside lines elsewhere in the book (store-house, praise-giving, Light-…)
+const MEAD_KEEP = new Set(["incense-offering", "store-houses", "praise-givings", "light-image"]);
+function buildJeu() {
+  const dir = path.join(OUT, "gnostic"); mkdirp(dir);
+  const r = lamplughHtml(meadSides(fs.readFileSync(path.join(ROOT, "sources", "jeu-mead-1906.txt"), "utf8")), MEAD_KEEP);
+  if (r.log.length) console.log("  jeu (Mead) joined line-end hyphens: " + r.log.join(" "));
+  if (r.kept.length) console.log("  jeu (Mead) kept line-end hyphens: " + r.kept.join(" "));
+  const body = r.html.replace(/ ?<side>(.*?)<\/side> ?/g, (m, s) => " <font size=\"2\" color=\"#806040\"><i>[" + s.replace(/\.$/, "") + "]</i></font> ");
+  fs.writeFileSync(path.join(dir, "books-of-jeu.html"), page("The Books of Jeu (Codex Brucianus): Mead's summary, 1906",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>THE BOOKS OF JEU</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">the two Books of Jeu of the <a href=\"bruce-codex.html\">Codex Brucianus</a>, as summarised by G. R. S. Mead (1906)</font></center>\n<hr noshade size=\"1\">\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">The Books of Jeu (or Ieou) are the first work in the Codex Brucianus, a Coptic papyrus book now in the Bodleian Library, Oxford. " +
+    "They give the mysteries that Jesus, the Living One, teaches his disciples: the sixty treasures of the Jeus with their seals, names and diagrams, and the baptisms and seals that carry the soul through the Æons. " +
+    "No full English translation is in the public domain; Mead's summary from <i>Fragments of a Faith Forgotten</i> is given here in full.</font></p>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\"><i>Every page has been read against the 1906 printing. Page numbers of the print are shown in brackets; " +
+    "Mead's marginal notes are shown in small brown italics in square brackets where they stand in the margin.</i></font></p>\n<hr noshade size=\"1\">\n" +
+    (fs.existsSync(path.join(ROOT, "sources", "jeu-schmidt-1905.txt")) ? "<p><font size=\"4\">Also here: <a href=\"books-of-jeu-schmidt.html\">the complete German translation by Carl Schmidt (1905)</a>, with the seal diagrams.</font></p>\n<hr noshade size=\"1\">\n" : "") +
+    body +
+    "\n<hr noshade size=\"1\">\n<p><font size=\"2\" face=\"Times New Roman\">G. R. S. Mead, <i>Fragments of a Faith Forgotten</i>, 2nd ed. " +
+    "(London: Theosophical Publishing Society, 1906), pp. 518&ndash;546, public domain. Transcribed from the scan of the University of Toronto copy " +
+    "(archive.org, fragmentsoffaith00meaduoft). Line breaks are joined; the text of each page is unchanged. See CHANGES.md in the download for every reading checked.</font></p>",
+    navBar("../"), "../"));
+  // Schmidt's German translation, on its own page
+  const sp = path.join(ROOT, "sources", "jeu-schmidt-1905.txt");
+  if (!fs.existsSync(sp)) return 1; // added once all 73 pages are proofread
+  const sr = schmidtHtml(fs.readFileSync(sp, "utf8"));
+  const figDir = path.join(ROOT, "sources", "jeu-schmidt-fig"), imgDir = path.join(dir, "img", "jeu"); mkdirp(imgDir);
+  for (const pg of sr.pages) for (const k of pg.figs) {
+    const f = "schmidt-" + pg.n + "-" + k + ".jpg";
+    if (!fs.existsSync(path.join(figDir, f))) throw new Error("schmidt: figure missing: " + f);
+    fs.copyFileSync(path.join(figDir, f), path.join(imgDir, f));
+  }
+  const first = sr.pages[0].n, last = sr.pages[sr.pages.length - 1].n;
+  fs.writeFileSync(path.join(dir, "books-of-jeu-schmidt.html"), page("Die beiden B\u00fccher des Je\u00fb (Schmidt 1905)",
+    "<center><font size=\"6\" face=\"Times New Roman\"><b>DIE BEIDEN B\u00dcCHER DES JE\u00db</b></font><br>" +
+    "<font size=\"3\" face=\"Times New Roman\">the two Books of Jeu in Carl Schmidt\u2019s German translation (1905), pp. " + first + "&ndash;" + last + "</font></center>\n<hr noshade size=\"1\">\n" +
+    "<p><font size=\"4\" face=\"Times New Roman\">This is the first complete translation of the <a href=\"books-of-jeu.html\">Books of Jeu</a>, " +
+    "made by Carl Schmidt from the Coptic of the Codex Brucianus. It is given here page for page and line for line as printed, " +
+    "because the notes at the foot of each page cite the lines by the numbers in the margin. Bold numbers in the margin are the pages of the Coptic manuscript; " +
+    "the bar | in the text marks where a manuscript page begins. The seal diagrams are shown as drawn in the book.</font></p>\n" +
+    "<p><font size=\"2\" face=\"Times New Roman\"><i>Every page has been read against the 1905 printing. Under each page, the first block of notes gives the Bible references " +
+    "and the second Schmidt\u2019s notes on the readings of the text.</i></font></p>\n<hr noshade size=\"1\">\n" +
+    sr.html +
+    "\n<p><font size=\"2\" face=\"Times New Roman\">Carl Schmidt, <i>Koptisch-gnostische Schriften</i>, Bd. 1: <i>Die Pistis Sophia. Die beiden B\u00fccher des Je\u00fb. " +
+    "Unbekanntes altgnostisches Werk</i> (Leipzig: J. C. Hinrichs, 1905), pp. " + first + "&ndash;" + last + ", public domain. Transcribed from the scan of the University of Toronto copy " +
+    "(archive.org, koptischgnostisc01schmuoft). See CHANGES.md in the download for every reading checked.</font></p>",
+    navBar("../"), "../"));
+  return 2;
 }
 
 // =========================================================
@@ -1125,7 +1384,7 @@ function buildHome() {
     "All texts here are public domain or freely given for copying. Nothing on these pages is for sale. " +
     "The pages use no JavaScript at all. Start reading <a href=\"bible/genesis/1.html\">here</a>." +
     "</font></p>\n" +
-    "<p><font size=\"2\" face=\"Times New Roman\">Want a copy of everything? <a href=\"download.html\">Download the whole site as one zip file</a> (backup of all pages, images and source). Also on these shelves: <a href=\"greek/index.html\">gospels and sermons that first circulated in Greek</a>, <a href=\"hermetica/index.html\">the Hermetica</a> (Corpus Hermeticum and Asclepius), and <a href=\"gnostic/index.html\">the Hymn of the Pearl and the Odes of Solomon</a>.</font></p>",
+    "<p><font size=\"2\" face=\"Times New Roman\">Want a copy of everything? <a href=\"download.html\">Download the whole site as one zip file</a> (backup of all pages, images and source). Also on these shelves: <a href=\"greek/index.html\">gospels and sermons that first circulated in Greek</a>, <a href=\"hermetica/index.html\">the Hermetica</a> (Corpus Hermeticum and Asclepius), and <a href=\"gnostic/index.html\">the Hymn of the Pearl, the Odes of Solomon, the Bruce Codex and the Books of Jeu</a>.</font></p>",
     navBar("./"), "./");
   fs.writeFileSync(path.join(OUT, "index.html"), html);
 }
@@ -1344,7 +1603,7 @@ function buildDownload() {
     shelf("Pistis Sophia", "pistis-sophia", "Mead\u2019s English and the Coptic of the Askew Codex") +
     shelf("Greek Gospels", "greek", "Greek papyri of Thomas, the Naassene sermon, Valentinus, Peter, and more") +
     shelf("Hermetica", "hermetica", "Corpus Hermeticum and the Asclepius, Mead 1906") +
-    shelf("More Gnostic Scriptures", "gnostic", "the Hymn of the Pearl and the Odes of Solomon") +
+    shelf("More Gnostic Scriptures", "gnostic", "the Hymn of the Pearl, the Odes of Solomon, the Bruce Codex (Lamplugh 1918) and the Books of Jeu (Mead 1906, Schmidt 1905)") +
     "</table>\n" +
     "<p><font size=\"2\" face=\"Times New Roman\">What changed in each release, and how every text was checked letter for letter against its source: " +
     "<a href=\"" + GH + "/blob/main/CHANGES.md\">CHANGES.md</a>.</font></p>\n" +
@@ -1628,6 +1887,8 @@ async function main() {
   const grk = buildGreek();
   const her = buildHermetica();
   const more = buildMoreGnostic();
+  buildBruce();
+  buildJeu();
   buildHome();
   buildEvidence(nh);
   const def = defangLinks(OUT, path.join(OUT, "download.html"));

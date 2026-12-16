@@ -1,0 +1,2728 @@
+%% Carl Schmidt, Koptisch-gnostische Schriften, Bd. 1 (Leipzig: J. C. Hinrichs, 1905), pp. 257-329:
+%% "Die beiden Buecher des Jeu" (the Books of Jeu, Codex Brucianus), in Schmidt's German translation.
+%% Transcribed line for line from the archive.org scan koptischgnostisc01schmuoft (University of Toronto copy). Public domain.
+%% Markup: @page N; {ms N} manuscript page and {N} line number in the margin; ¶ indented line; # centred line; @rule;
+%% @fig x0 y0 x1 y1 | description (box on the 1650-px scan) and @figtext words inside it; @ref and @app the two blocks of notes;
+%% <sc> small capitals, <sp> letter-spaced, <i>, <b>, <sub>, <sup>.
+
+@page 257
+# Das Buch vom grossen κατὰ μυστήριον λόγος.
+# (Das erste Buch des Jeû.)
+{ms 39} | Ich habe euch geliebt und euch das Leben zu geben gewünscht.
+Jesus, der Lebendige, ist die Erkenntnis der Wahrheit.
+@rule
+{5} ¶<sc>Cap.</sc> 1. Dies ist das Buch von den Erkenntnissen (γνώσεις) des
+unsichtbaren (ἀόρατος) Gottes vermittelst der verborgenen Mysterien
+(μυστήρια), die den Weg zum auserwählten Geschlecht (γένος) zeigen,
+in der Ruhe (Erquickung) zum Leben des Vaters (hinführend), — in
+der Ankunft des Erlösers (σωτήρ), des Erretters der Seelen (ψυχαί),
+{10} die das Wort (λόγος) des Lebens, das höher ist denn (παρά) alles
+Leben, bei sich aufnehmen werden, — in der Erkenntnis Jesu, des
+Lebendigen, der durch den Vater aus dem Lichtaeon (αἰών) in
+der Fülle (Vollendung) des Pleroma (πλήρωμα) herausgekommen ist, —
+in der Lehre, ausser der es keine andere giebt, die Jesus, der Lebendige,
+{15} seinen Aposteln (ἀπόστολοι) gelehrt hat, indem er sagte: »Dies ist die
+Lehre, in der die gesamte Erkenntnis wohnt.«
+¶Jesus, der Lebendige, hob an und sprach zu seinen Aposteln
+{ms 40} (ἀπόστολοι): | »Selig ist der, welcher die Welt (κόσμος) gekreuzigt hat
+und nicht die Welt (κόσμος) hat ihn kreuzigen lassen.«
+{20} ¶Die Apostel (ἀπόστολοι) antworteten einstimmig, indem sie sagten:
+»Herr, lehre uns die Art des Kreuzigens der Welt (κόσμος), damit sie
+uns nicht kreuzige, und wir zu Grunde gehen und unser Leben ver-
+lieren.«
+@ref <b>7</b> Vgl. 1 Petr. 2, 9. — <b>10</b> Vgl. 1 Joh. 1, 1. — <b>18</b> Vgl. Gal. 6, 14.
+@app <b>3</b> O<sub>1</sub> »zu geben« ausgel. | <b>4</b> O<sub>1</sub>: Jes., der Lebendige, der Kenner der Wahr-
+@app heit | <b>10</b> O<sub>1</sub>: der für sie das Wort des Lebens sein wird.
+
+@page 258
+¶Jesus, der Lebendige, antwortete und sprach: »Der die Welt (κόσ-
+μος) gekreuzigt hat, ist derjenige, welcher mein Wort gefunden und
+es nach dem Willen dessen, der mich gesandt hat, erfüllt hat.«
+¶<sc>Cap.</sc> 2. Es antworteten die Apostel (ἀπόστολοι), indem sie sagten:
+{5} »Sprich zu uns, Herr, auf dass wir Dich hören. Wir sind Dir gefolgt
+mit ganzem Herzen, haben Vater und Mutter verlassen, haben Wein-
+gärten und Äcker verlassen, haben Güter (κτῆσις) verlassen, haben die
+Herrlichkeit des Königs verlassen und sind Dir gefolgt, damit Du uns
+das Leben Deines Vaters, der Dich gesandt hat, lehrest.«
+{10} ¶Jesus, der Lebendige, antwortete und sprach: »Das Leben meines
+Vaters ist dies, dass ihr aus dem Geschlechte (γένος) des Verstandes
+(νοῦς) eure Seele (ψυχή) empfangt und sie aufhört, irdisch (χοϊκός) zu
+sein, und verständig (νοερός) wird durch das, was ich euch im Ver-
+laufe (?) meines Wortes sage, auf dass ihr es vollendet und vor dem
+{15} Archon (ἄρχων) dieses Aeons (αἰών) und seinen Nachstellungen, die
+kein Ende haben, gerettet werdet. Ihr aber (δέ), meine Jünger (μαθη-
+ταί), beeilt euch, mein Wort sorgfältig bei euch aufzunehmen, auf dass
+{ms 41} ihr es erkennt, | damit der Archon (ἄρχων) dieses Aeons (αἰών) mit
+euch nicht streite, dieser, der keinen seiner Befehle in mir gefunden
+{20} hat, (und) damit ihr selbst, o meine Apostel (ἀπόστολοι), mein Wort
+in Bezug auf mich erfüllet, und ich selbst euch frei mache, und ihr
+durch eine Freiheit (-ἐλεύθερος), an der kein Makel ist, heil werdet.
+Wie der Geist (πνεῦμα) des Trösters (παράκλητος) heil ist, so werdet
+auch ihr durch die Freiheit des Geistes (πνεῦμα) des heiligen Trösters
+{25} (παράκλητος) heil werden.«
+¶<sc>Cap.</sc> 3. Es antworteten alle Apostel (ἀπόστολοι) einstimmig,
+Matthäus und Johannes, Philippus und Bartholomäus und Jakobus,
+indem sie sagten: »Herr Jesus, Du Lebendiger, dessen Güte (-ἀγαθός)
+ausgebreitet ist über die, welche seine Weisheit (σοφία) und seine
+{30} Gestalt, in der er leuchtete, gefunden haben, — o Licht, das in dem
+Lichte, das unsere Herzen erleuchtet hat, bis wir das Licht des Lebens
+empfingen, — o wahres Wort (λόγος), das durch die Erkenntnis
+(γνῶσις) uns die verborgene Erkenntnis des Herrn Jesu, des Leben-
+digen, lehrt.«
+@ref <b>3</b> Vgl. Matth. 10, 40 etc. — <b>6</b> Vgl. Matth. 19, 27. 29; Mark. 10, 28. 29. —
+@ref <b>9</b> Vgl. Matth. 10, 40 etc. — <b>15</b> Vgl. Joh. 12, 31 etc. — <b>19</b> Vgl. Joh. 14, 31. —
+@ref <b>23</b> Vgl. Joh. 14, 16. 26; 15, 26; 16, 7.
+@app <b>7</b> O<sub>1</sub> l. ⲁⲛϭⲱ ⲛⲛⲕⲁⲁⲙ (= ⲛⲛⲕⲁ ⲛⲓⲙ?) ⲙⲛ̅ ⲛⲉⲛⲉⲓⲟϩⲉ »wir haben alle
+@app Dinge (?) und unsere Äcker verlassen« | <b>30</b> O<sub>1</sub>: o Licht, das giebt das Licht | <b>33</b> O<sub>2</sub>:
+@app o wahres Licht durch die Erkenntnis, das etc. | Viell. besser st. ⲙⲡϫⲟⲉⲓⲥ
+@app z. l. ⲡϫⲟⲉⲓⲥ »o Herr Jesus, Du Lebendiger«
+
+@page 259
+¶Jesus, der Lebendige, antwortete und sprach: »Selig ist der Mensch,
+der dieses erkannt und den Himmel nach unten geführt und die Erde
+getragen und zum Himmel geschickt hat, und er wurde die Mitte, denn
+ein nichts ist sie (sc. die Mitte).«
+{ms 42} ¶Es antworteten die Apostel (ἀπόστολοι), indem sie sagten: | »Jesus,
+Du Lebendiger, o Herr, erkläre uns, in welcher Weise man den Him-
+mel nach unten führt, denn (γάρ) wir sind Dir gefolgt, damit Du uns
+das wahre Licht lehrest.«
+¶Jesus, der Lebendige, antwortete und sprach: »Das Wort, das im
+{10} Himmel existierte, bevor die Erde entstand, welche ›Welt‹ (κόσμος) ge-
+nannt wird, — ihr aber (δέ), wenn ihr mein Wort erkennt, werdet den
+Himmel nach unten führen, und es (sc. das Wort) wird wohnen in euch.
+Der Himmel ist das unsichtbare (ἀόρατος) Wort des Vaters; wenn
+ihr aber (δέ) dieses erkennt, werdet ihr den Himmel nach unten führen.
+{15} Die Erde zum Himmel zu schicken, werde ich euch zeigen, wie es ist,
+damit ihr es erkennt: Die Erde zum Himmel zu schicken ist der Hörer
+des Wortes der Erkenntnisse (γνώσεις), der aufgehört hat, Verstand
+(νοῦς) eines Erdenmenschen zu sein, sondern (ἀλλά) Himmelsmensch
+geworden ist; sein Verstand (νοῦς) hat aufgehört, irdisch (χοϊκός) zu
+{20} sein, sondern (ἀλλά) ist himmlisch (ἐπουράνιος) geworden. Deswegen
+werdet ihr vor dem Archon (ἄρχων) dieses Aeons (αἰών) gerettet wer-
+den, und er wird die Mitte werden, denn ein nichts ist sie.«
+¶Und es sprach wiederum Jesus, der Lebendige: »Wenn ihr ⟨himm-
+lisch?⟩ geworden, werdet ihr die Mitte werden, denn ein nichts ist sie,
+{25} denn es werden die Herrschaften (ἀρχαί) und die bösen (πονηροί) Ge-
+walten (ἐξουσίαι) . . . ., indem sie mit euch ⟨streiten⟩ und euch beneiden
+(φθονεῖν), dass ihr mich erkannt habt, dass ich nicht von dieser Welt
+{ms 43} (κόσμος) stamme und | nicht den Herrschaften (ἀρχαί) und den Gewalten
+(ἐξουσίαι) gleiche und alles Böse (πονηρά) nicht von mir stammt, und
+{30} ferner dass der, welcher in dem Fleisch (σάρξ) der Ungerechtigkeit (ἀδικία)
+geboren, keinen Teil (μερίς) an dem Reiche meines Vaters hat, und
+ferner dass der, welcher mich nach dem Fleische (κατὰ σάρκα) erkannt,
+keine Hoffnung (ἐλπίς) ⟨auf das⟩ Reich Gottes des Vaters hat.«
+¶<sc>Cap.</sc> 4. Es antworteten ⟨die Apostel (ἀπόστολοι)⟩ einstimmig und
+{35} sprachen: »Jesus, ⟨Du Lebendiger⟩, o Herr, sind wir nach dem Fleische
+(κατὰ σάρκα) geboren und ⟨haben⟩ Dich nach dem Fleische (κατὰ
+σάρκα) erkannt? Sage es uns, o Herr, denn (γάρ) wir sind beunruhigt.«
+¶Jesus, der Lebendige, antwortete ⟨und sprach⟩ zu seinen Aposteln
+@ref <b>27</b> Vgl. Joh. 8, 23.
+@app <b>23</b> L. viell. ⲡ̅ⲉⲡⲟⲩⲣⲁⲛⲓⲟⲥ | <b>26</b> . . . ⲁⲣⲛⲉ ist das Ende eines griech. Wortes.
+
+@page 260
+(ἀπόστολοι): »Ich meine nicht das Fleisch (σάρξ), in welchem ⟨ihr⟩
+wohnt, sondern (ἀλλά) das Fleisch (σάρξ) der ⟨Unwissenheit⟩ und der
+Unkenntnis (ἄγνοια), die sich in der Unwissenheit befindet, die viele
+weg von dem ⟨Worte⟩ meines Vaters verführt.«
+{5} ¶Die Apostel (ἀπόστολοι) antworteten dem ⟨Worte?⟩ Jesu, des Le-
+bendigen, und sprachen: »Sage uns, wie ⟨die⟩ Unwissenheit (ἄγνοια)
+beschaffen ist, damit wir ⟨uns⟩ vor ihr hüten, wo nicht, so werden
+wir gehen.....«
+¶Jesus, der Lebendige, antwortete und sprach: »Ein ⟨jeder⟩, der
+{10} meine Jungfräulichkeit (-παρθένος) trägt (φορεῖν) und mein ....
+und mein Kleid, ohne dass er mich begriffen (νοεῖν) und mich ⟨er-
+kannt⟩ hat, indem er meinen Namen lästert, habe ich ..... das Ver-
+derben, und er ist wiederum irdisches (χοϊκός) Kind geworden, weil er
+mein Wort nicht sorgfältig erkannt hat, diese (sc. Worte), die der Vater
+{15} gesagt hat, damit ich selbst sie diejenigen lehre, die mich in der Vollen-
+dung der Fülle (πλήρωμα) dessen, der mich gesandt hat, erkennen werden.«
+{ms 44} ¶| Die Apostel (ἀπόστολοι) ⟨antworteten⟩ und sprachen: »O Herr
+Jesus, Du Lebendiger, ⟨lehre⟩ uns die Vollendung, so genügt es uns.«
+¶Und er sprach: »Das Wort, das ich euch selbst gebe ...
+{20} # * * * * * Lücke * * * * *
+{ms 47} ¶| <sc>Cap</sc> 5. Er hat ihn emaniert (προβάλλειν), seiend von diesem
+Typus (τύπος) . Dies ist der wahre (ἀλήθεια) Gott.
+@fig 504 1542 840 1627 | rectangular frame (top and side rules) enclosing a row of sign letters, set inline after »Typus (τύπος)«
+Er wird ihn in diesem Typus (τύπος) als Haupt aufstellen; er wird
+»Jeû« genannt werden. Darnach wird ihn mein Vater bewegen, dass er
+{25} andere Emanationen (προβολαί) hervorbringe, und dass sie diese Örter
+(τόποι) anfüllen. Dies ist sein Name entsprechend (κατά) den Schätzen
+(θησαυροί), welche ausserhalb von hier sind. Er wird mit diesem Namen:
+ιοειαωθωυιχωλμιω, d. h. »wahrer (ἀλήθεια) Gott« genannt werden.
+Er wird ihn in diesem Typus (τύπος) als Haupt über die Schätze (θησαυ-
+{30} ροί), welche ausserhalb von hier sind, aufstellen. Dies ist der Typus
+(τύπος) der Schätze (θησαυροί), über die er ihn als Haupt setzen wird,
+und dies ist die Weise, wie die Schätze (θησαυροί) emaniert sind,
+indem er ihnen Haupt ist. Dies ist der Typus (τύπος), in welchem er
+@app <b>4</b> Erg. viell. ⲙ̅ⲡϣⲁϫⲉ; von Lemm erg. ⲙ̅ⲡⲏⲓ̈ »Haus« od. ⲙ̅ⲡⲉⲟⲟⲩ »Herrlich-
+@app keit« | <b>11</b> Erg. ⲉ[ⲙⲡⲉϥⲥⲟⲟⲩⲛ].
+
+@page 261
+sich befindet, bevor er bewegt wurde, Emanationen (προβολαί) hervor-
+zubringen:
+@fig 245 350 1405 860 | table frame: left cell a circle seal with letters, right cell text
+{ms 48} ιοειαωθωυιχωλμιω. Dies ist sein
+Typus (τύπος).
+@rule
+{5} Dies nun ist die Art, wie ιοειαω-
+θωυιχωλμιω ⟨emaniert⟩ hat. Dies
+ist sein Name, er wird »wahrer
+(ἀλήθεια) Gott« genannt werden.
+@rule
+¶Ferner (πάλιν) wird er »Jeû« genannt, indem er Vater einer
+{10} Menge Emanationen (προβολαί) sein wird, und eine Menge Emana-
+tionen (προβολαί) wird durch den Befehl (κέλευσις) meines Vaters aus
+ihm herauskommen, und sie werden selbst Väter von den Schätzen
+(θησαυροί) werden. Eine Menge will ich als Häupter über sie setzen,
+und man wird sie »Jeû« nennen. Der wahre (ἀλήθεια) Gott dagegen
+{15} wird Vater aller Jeû's werden, weil er eine Emanation (προβολή) meines
+Vaters ist, welchen der wahre (ἀλήθεια) Gott durch den Befehl (κέλευσις)
+meines Vaters emanieren (προβάλλειν) wird. Er, der über sie Haupt
+sein wird, wird sie bewegen; es wird durch den Befehl (κέλευσις)
+meines Vaters eine Menge Emanationen (προβολαί) aus allen Jeû's
+{20} herauskommen, wenn er sie bewegen wird, und sie werden alle Schätze
+(θησαυροί) anfüllen und Ordnungen (τάξεις) der Lichtschätze (-θησαυροί)
+genannt werden. Myriaden von Myriaden werden aus ihnen entstehen.
+¶Dies nun ist der Typus (τύπος), in welchem der wahre (ἀλήθεια)
+Gott sich befindet, wenn er als Haupt über die Schätze (θησαυροί) ge-
+{25} stellt werden wird, bevor er über die Schätze (θησαυροί) Emanationen
+{ms 49} (προβολαί) hervorgebracht | und bevor er Emanationen (προβολαί) her-
+vorgebracht hat, weil ihn mein Vater noch nicht bewegt hatte, zu
+emanieren und hervorzubringen. Dies ist sein Typus (τύπος), den ich
+soeben auseinandergesetzt habe; dies ist dagegen sein Typus (τύπος),
+{30} wenn er Emanationen (προβολαί) hervorbringen wird. Dies ist der
+Typus (τύπος) des wahren (ἀλήθεια) Gottes, wie er sich befindet:
+@fig 660 1970 995 2165 | oval seal with letters
+¶Diese drei Striche, die also sind, sie sind die Stimmen (φωναί),
+@app <b>6</b> Im Manuskript ist das Verbum ausgefallen.
+
+@page 262
+welche er von sich geben wird, wenn man ihm befiehlt (κελεύειν), zu
+preisen (ὑμνεύειν) den Vater, damit er selbst Emanationen (προβολαί)
+hervorbringe und selbst emaniere (προβάλλειν). Dies ist der Typus
+(τύπος), wie er ist:
+@fig 305 475 1445 725 | rectangular frame: left box with letters, concentric circles with a sign in the centre
+Dies ist sein Typus (τύπος), wenn
+er hervorbringt.
+{5} ¶Also befindet sich der wahre (ἀλήθεια) Gott, wenn er Emanationen
+(προβολαί) emanieren (προβάλλειν) wird, wenn er durch meinen Vater,
+durch den Befehl (κέλευσις) meines Vaters bewegt wird, Emanationen
+(προβολαί) hervorzubringen und sie als Häupter über die Schätze
+(θησαυροί) aufzustellen. Es wird eine Menge aus ihnen herauskommen,
+{ms 50} und sie werden alle Schätze (θησαυροί) | durch den Befehl (κέλευσις)
+meines Vaters anfüllen, damit sie Götter werden. Man wird den
+wahren (ἀλήθεια) Gott »Jeû, den Vater aller Jeû's« nennen, dessen
+Name in der Sprache meines Vaters dieser ist: ιοειαωθωουιχωλμιω.
+Wenn (ὅταν) er aber (δέ) als Haupt über alle Schätze (θησαυροί) auf-
+{15} gestellt wird, um sie zu emanieren (προβάλλειν), so ist nun sein Typus
+(τύπος) dieser, den ich soeben auseinandergesetzt habe.
+¶<sc>Cap.</sc> 6. Vernehmet nun auch den Typus (τύπος) der Schätze
+(θησαυροί), wie sie emaniert werden (προβάλλειν), indem er Haupt über
+sie also sein wird, bevor er sie emaniert (προβάλλειν) hatte, d. h. seinen
+{20} Typus (τύπος), wie er sich befindet; es hatte nun der wahre (ἀλήθεια)
+Gott diesen Typus (τύπος):
+@fig 190 1595 915 2335 | frame: upper cell with letter box and concentric circles, lower cell with large concentric circles
+Dies nun ist sein Merkmal (χαρακ-
+τήρ), indem es auf seinem Gesichte
+also ist.
+Ich aber (δέ) habe den Namen
+meines Vaters, d. h. diesen an-
+gerufen (ἐπικαλεῖσθαι), damit
+{25} er den wahren (ἀλήθεια) Gott
+bewege, zu emanieren (προβάλ-
+λειν). Er aber (δέ) liess eine
+Idee (Gedanken) aus seinen
+Schätzen (θησαυροί) heraus-
+{30} kommen. Eine Kraft (δύναμις)
+meines Vaters bewegte den
+wahren (ἀλήθεια) Gott und
+strahlte in ihm durch diese
+kleine Idee (Gedanken) auf, die
+{35} aus den Schätzen (θησαυροί)
+
+@page 263
+meines Vaters gekommen ist; sie strahlte in dem wahren (ἀλήθεια)
+Gott auf.
+{ms 51} ¶Ein Mysterium (μυστήριον) bewegte | ihn durch meinen Vater; und
+es gab der wahre (ἀλήθεια) Gott eine Stimme von sich, indem er also
+{5} sagte: ιε ιε ιε. Und als er eine Stimme von sich gegeben hatte, kam
+diese Stimme (φωνή) heraus, d. h. die Emanation (προβολή). Sie ent-
+stand in diesem Typus (τύπος), indem sie nacheinander schatzweise
+(θησαυρός) herausging.
+¶Die erste Stimme ist diese, die Jeû, der wahre (ἀλήθεια) Gott, ge-
+{10} rufen hat, d. h. diese, welche aus ihm herausgekommen ist, jene obere.
+Jeû 1.
+@fig 505 780 1140 1590 | large rectangular frame with nested squares, letters, vertical word at right, and concentric circles at foot
+¶Dies ist sein Merkmal (χαρακτήρ). Er wird eine Ordnung (τάξις) ent-
+sprechend (κατά) den Schätzen (θησαυροί) aufrichten und als Wächter (φύ-
+λακες) an das Thor (πύλη) von den Schätzen
+(θησαυροί) stellen, d. h. die, welche als die
+{15} drei |III an dem Thore (πύλη) stehen. Dies
+ist der wahre (ἀλήθεια) Gott. Als der wahre
+(ἀλήθεια) Gott emaniert (προβάλλειν) hatte,
+war dies sein Typus (τύπος):
+@fig 1020 1770 1490 2230 | nested rectangular frames with letters and a central inscription
+¶Als diese Grösse in den Schätzen (θη-
+{20} σαυροί) stand, waren noch keine Ordnungen
+(τάξεις) entstanden. Ich stand und rief (ἐπικα-
+λεῖσθαι) den Namen meines Vaters an, damit er
+{ms 52} | andere Emanationen (προβολαί) in den Schätzen (θησαυροί) entstehen lasse.
+
+@page 264
+Er aber (δέ) liess wiederum eine Kraft von sich den wahren
+(ἀλήθεια) Gott bewegen. Zuerst liess er sie in ihm aufstrahlen, damit
+er seine Emanationen (προβολαί) in den Schätzen (θησαυροί) bewege,
+dass auch sie Emanationen (προβολαί) hervorbringen, d. h. diese, welche
+{5} er als Häupter über sie gesetzt hat. Er aber (δέ), der wahre (ἀλήθεια)
+Gott, hat diese zuerst aus seinem Orte (τόπος) emaniert (προβάλλειν).
+Deswegen gab er eine Stimme von sich, als die Kraft in ihm aufstrahlte.
+Dies ist die erste Stimme, die er von sich gegeben hat. Er bewegte
+seine Emanationen (προβολαί), bis sie emanierten (προβάλλειν).
+¶<sc>Cap.</sc> 7. Jeû 2.
+Sein Name: ζα
+ωζζηοζαζηι
+οα. ηαπασαζαζ
+ηζαηοζαζια
+θηζαιαωζα
+ειωζαοθωζα
+φωζαηζααυο
+χωζηοζιζω
+φαεωζαζωι
+χραεωιζαζιο
+ωχωζαζαζαι
+χαιωζωφωια
+ζαζινουωεζ<sup>?</sup>
+φυωνζαζαζα
+Dies sind die drei Wäch-
+ter (φύλακες).
+@fig 875 855 1340 1345 | nested rectangles with letters (right half of framed box; the box itself has a vertical dividing rule)
+@fig 720 1490 950 1690 | circle divided into six sectors, each with a small circle
+Sein Merkmal (χαρακτήρ). Er
+liess die Kraft in ωαηω sich
+bewegen, sie strahlte in ihm
+auf; er gab diese Stimme
+(φωνή) von sich, indem er
+emanierte (προβάλλειν), d. i.
+die erste Emanation (προ-
+βολή).
+{ms 53} ¶| Dies sind die Ordnungen (τάξεις), welche er hat emanieren
+(προβάλλειν) lassen, indem zwölf Ordnungen (τάξεις) in jedem (κατά)
+Schatze (θησαυρός) sind, deren Typus (τύπος): sechs Häupter auf dieser
+Seite und sechs auf jener, indem sie gegen sich gewendet sind. Es werden
+eine Menge Ordnungen (τάξεις) in ihnen ausser diesen stehen, welche
+{15} ich sämtlich sagen werde. Es sind zwölf Häupter in jeder Ordnung
+@app <b>1</b> Statt ⲟⲩⲕⲓⲙ »eine Bewegung« muss ⲟⲩϭⲟⲙ »eine Kraft« gelesen werden,
+@app da die nachfolgenden Pronomina sich auf ein Femininum beziehen.
+
+@page 265
+(τάξις), und es ist ihnen allen dieser Name entsprechend (κατά) jeder
+Ordnung (τάξις), und es ist den Zwölf dieser Name; und es befinden sich
+zwölf Häupter in jeder Ordnung (τάξις). Sein Name ist dieser: οηαζωζαι.
+@rule
+@fig 265 435 1345 1130 | large diagram of ruled rows with letter strings, curved brackets at right, vertical rule at left
+¶Die erste Ordnung (τάξις) des Schatzes (θησαυρός) nun ist die
+{5} erste, welche er als Emanation (προβολή) gemacht hat. Ich werde mir
+zwölf aus jenen Ordnungen (τάξεις) nehmen und sie mir zu meinem
+Dienste (διακονεῖν) einsetzen.
+¶<sc>Cap.</sc> 8. Jeû 3.
+@fig 175 1410 765 2310 | framed box: nested rectangles with letters, below it a rectangle with a small circle
+Dies ist sein Merkmal
+(χαρακτήρ):
+@fig 285 2165 620 2255 | rectangle with small concentric circle
+{ms 54} Diese Wächter (φύλακες) gehören
+nämlich (γάρ) nicht zu den Ord-
+nungen (τάξεις) der Lichtschätze (θη-
+σαυροί):
+μηοζανιουω
+ειθωωεζα
+φαωζαζαι
+αωζαμαζα
+ζ(αι)ωζα
+φαζαξαιω
+βηωηιο
+νασαξασαι<sup>?</sup>
+θωνασαζε
+@fig 1031 1620 1291 1901 | open box (curved lower line) with letters
+Die Wächter (φύλακες),
+welche innerhalb der
+Thore (πύλαι) stehen,
+sind diese. Ihre Namen:
+ιωζιαα
+ζηαξαι
+σηεζα<sup>?</sup>
+
+@page 266
+Und es sind zwölf Häupter in jedem Orte (τόπος) der Ordnung
+(τάξις) jedes Schatzes (θησαυρός), d. h. diese Namen, welche in den
+Örtern (τόποι) sind, — diese Namen, abgesehen (χωρίς) von denen,
+welche in ihnen sein werden. Dies sind die drei Wächter (φύλακες):
+{5} ωζααιω· ζοαωρ· ωναφαιω·
+@fig 205 515 1545 650 | long horizontal rule with letters above and three vertical strokes below
+¶Diese sind es, welche ζωαιωνι emaniert (προβάλλειν) hat, als die
+Kraft in ihm aufstrahlte. Er hat zwölf Emanationen (προβολαί) ema-
+{ms 55} niert (προβάλλειν), d. h. seine zwölf Häupter in | jeder Emanation (προ-
+βολή); und es ist den Zwölf dieser Name entsprechend (κατά) einer
+{10} jeden der Ordnungen (τάξεις), d. h. diese: eine ausserhalb der andern
+in unendlicher Weise. Dies sind die Namen der Emanationen (προβολαί).
+¶<sc>Cap.</sc> 9. Jeû 4.
+@fig 255 1040 750 1570 | nested rectangles with letters and a central inscription, framed box with vertical dividing rule at right
+Sein Merkmal (χαρακτήρ)
+ist dieses:
+@fig 300 1710 660 1840 | concentric circles flanked by two small signs
+Dies sind die Namen der drei Wächter
+(φύλακες): ουχ<sup>?</sup>ειοεαευ· αισε· α<sup>υ</sup>ζαζ ...
+Dies sind die Namen der Emanationen <sup>1</sup>)
+(προβολαί):
+ζωζαιωιωαι<sup>?</sup>·
+θωιαωζα· ‖ ιεταζαζα·
+χωζαμαρεζ· ‖ ανωξν<sup>?</sup>α·
+ωιωσασαο· ‖ ιεσωω<sup>?</sup>δα·
+θεωζνεια· ‖ βηωζαζ·
+¶Und es sind zwölf Häupter in dem Orte (τόπος) des Schatzes (θησαυρός)
+von seinen Ordnungen (τάξεις), d. h. diese Namen, die in jedem Orte
+(τόπος) sind; und es sind zwölf in jeder Ordnung (τάξις), und es ist
+{15} den Zwölf dieser Name, abgesehen (χωρίς) von denen, die in ihnen sein
+werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche ζωζωια emaniert (προβάλλειν) hat, als die
+@app 1) Es fehlen drei Namen.
+
+@page 267
+Kraft in ihm aufstrahlte. Er emanierte (προβάλλειν) zwölf Emanationen
+(προβολαί), d. h. zwölf Häupter in jeder Emanation (προβολή), und es
+ist den Zwölf dieser Name entsprechend (κατά) einer jeden der Ord-
+{ms 56} nungen (τάξεις), d. h. diese: eine | ausserhalb der andern in unendlicher
+{5} Weise, abgesehen (χωρίς) von ihren Wächtern (φύλακες). Die Namen
+der drei Wächter (φύλακες): ωχηιωζ· ουαιεααιωξ<sup>α</sup>· αιω·
+¶<sc>Cap.</sc> 10. Jeû 5.
+@fig 115 690 680 1255 | nested rectangles with letters in the upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 335 1420 495 1575 | circle with a cross and a small oval at the top
+Dies sind die drei Wächter (φύλακες):
+αιε· σωαυ· ιοεζα·
+Dies sind die Emanationen (προβολαί):
+α<sup>?</sup>ωσαθωιαζ· ‖ ιωαθησααζ·
+ιωζαχωε· ‖ αθαμαιαω·
+ωωω<sup>?</sup>αζαι· ‖ ωιεμαρα·
+ω<sup>?</sup>ζχωναι· ‖ αεθηιαωζ·
+ωζμηζωζ· ‖ θωρμωζα·
+ζαελχωζζα· ‖ θωιωζεια·
+¶Und es sind zwölf Häupter in jedem Orte (τόπος) der Schätze
+(θησαυροί) von seinen Ordnungen (τάξεις), d. h. diese Namen, welche
+{10} in den Örtern (τόποι) sind. Und es sind zwölf in jeder Ordnung
+(τάξις), und es ist den Zwölf dieser Name, abgesehen (χωρίς) von
+denen, die in ihnen sein werden, wenn sie meinen Vater preisen
+(ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ιωθιω emaniert (προβάλλειν) hat, als die
+{15} Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) einer jeden der Ordnungen (τάξεις), und
+eine ist ausserhalb der andern in unendlicher Weise, abgesehen (χωρίς)
+{20} von den Wächtern (φύλακες): ιαωη<sup>α</sup>· ιααι<sup>ε</sup>· εαε·
+
+@page 268
+{ms 57} ¶<sc>Cap.</sc> 11. Jeû 6.
+@fig 200 320 820 965 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 405 1055 630 1290 | circle divided by lines, with a spiral sign inside
+Dies sind die drei Wächter (φύλακες):
+ο<sup>?</sup>ιωαηε· χ<sup>α</sup>ωια·
+ηυιεα·
+⟨Die zwölf Emanationen⟩:
+ηιυοωουω· ‖ ιωαωιζαζωζ·
+βωραθωζ· ‖ αθωαμαιωξ·
+θεωσαχωι· ‖ ζηζαωζα·
+ωνεωσ· ‖ εωννασαχω·
+ουεζαραζ· ‖ αθηρωζασ·
+χωναζωρ· ‖ χωηζωα·
+¶Und es sind zwölf Häupter in dem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. diese Namen, die in den Örtern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf
+{5} dieser Name, abgesehen (χωρίς) von denen, die in ihnen sein werden,
+wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις)
+zu geben.
+¶Dies sind die, welche ιωβαω emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+{10} zwölf Emanationen (προβολαί). Es sind zwölf Häupter in jeder Emana-
+tion (προβολή), und es ist den Zwölf dieser Name; und es sind zwölf
+entsprechend (κατά) jeder von den Ordnungen (τάξεις), d. h. diese,
+und es ist eine ausserhalb der andern in unendlicher Weise, abgesehen
+(χωρίς) von ihren Wächtern (φύλακες) [der Emanationen (προβολαί)].
+{15} Die drei Wächter (φύλακες): ουεια· θω<sup>υ</sup>εα· ωζαι·
+@app <b>2</b> Im Ms. »in jedem Schatze« | <b>14</b> Dieser Genitiv giebt keinen Sinn, daher
+@app zu streichen.
+
+@page 269
+{ms 58} ¶<sc>Cap</sc> 12. Jeû 7.
+@fig 125 350 745 900 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 305 1015 530 1240 | circle with fourteen spokes and an outer ring
+Die drei Wächter (φύλακες):
+ιωιαεω<sup>υ</sup>εαι· ει<sup>ε</sup>ωαηοονε· ωζαιωα...
+⟨Die zwölf Emanationen⟩:
+ιωναζηω· ‖ εθωηωζαιωι·
+ωναζωει· ‖ ζπαζαχωζα·
+η.υζεωζειε· ‖ φωξαιε·
+θωναμαω· ‖ ιαειωζωνε·
+ιβ. χεισ. ααειε· ‖ αωιζηοναι<sup>ω</sup>·
+βαωχαζαιω·
+¶Und es sind zwölf Häupter in dem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf
+{5} dieser Name, abgesehen (χωρίς) von denen, die in ihnen sein werden,
+wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις)
+zu geben.
+¶Diese sind es, welche ζιζυω emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+{10} zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις), und
+ist eine ausserhalb der andern in unendlicher Weise, d. h. die Namen
+{ms 59} der | Emanationen (προβολαί), abgesehen (χωρίς) von ihren Wächtern
+{15} (φύλακες). Die drei Wächter (φύλακες): ναζα· ιου<sup>ε</sup>αι· εηωιχ·
+
+@page 270
+¶<sc>Cap.</sc> 13. Jeû 8.
+@fig 200 340 820 910 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 365 1100 655 1240 | rectangle with five small circles
+Dies sind die Namen der Emana-
+tionen (προβολαί), abgesehen (χωρίς)
+von ihren Wächtern (φύλακες).
+Die drei Wächter (φύλακες):
+ω<sup>η</sup>οεεασ· ωε<sup>ε</sup>εη· νεφ<sup>ο</sup>αω.
+αωχωφωζαε· ‖ θεειοζα<sup>ο</sup>ε·
+β<sup>ι</sup>ηω<sup>ι</sup>φωηωζ· ‖ ψυχωβωαει·
+θαειεωα· ‖ υωφωζειε·
+μοειεζεα· ‖ ουειεαιζ·
+ουεαηε· ‖ ψωιεαι·
+ειηζαφαω· ‖ θωριωζο·
+¶Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf
+dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein werden,
+{5} wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις)
+zu geben.
+¶Diese sind es, welche οαζιω emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) jeder von den Ordnungen (τάξεις), und ist
+eine ausserhalb der andern in unendlicher Weise. Der Name der drei
+Wächter (φύλακες): ο<sup>α</sup>αζφυε· ω<sup>ε</sup>ε|ζηαι· αθα<sup>ζ</sup>κ|ει·
+
+@page 271
+{ms 60} ¶<sc>Cap.</sc> 14. Jeû 9.
+@fig 110 310 715 855 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 278 1025 550 1255 | two concentric circles with short strokes and a small circle inside
+Dies sind die Namen der drei
+Wächter (φύλακες): ειε<sup>α</sup>αε· ωε<sup>β</sup>εια·
+θιεγχων·
+Dies sind die Namen der Emana-
+tionen (προβολαί), abgesehen (χωρίς)
+von ihren Wächtern (φύλακες):
+νωζαειε· ‖ θωνηζεηα·
+αχ<sup>??</sup>ωβοιπωζα· ‖ αφυοζαε·
+ωζαωε· ‖ θωζηειε·
+ειεου· ‖ εζυψοχωνζα·
+παραπηζαω· ‖ βορηζαζει·
+γωζαζεεει· ‖ ειοφυζα·
+¶Und es sind zwölf Häupter in jedem Orte (τόπος), d. h. seine Ordnungen
+(τάξεις), d. h. die Namen, die in den Örtern (τόποι) sind. Und es
+sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf dieser Name,
+abgesehen (χωρίς) von denen, welche in ihnen sein werden, wenn sie
+{5} meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ιοηιθωι emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+{10} zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις),
+und eine umgiebt die andere in unendlicher Weise. Die drei Wächter
+(φύλακες): ει<sup>τ</sup>ξαω· ειζα<sup>ε</sup>η· θωιει<sup>λ</sup>·
+
+@page 272
+{ms 61} ¶<sc>Cap.</sc> 15. Jeû 10.
+@fig 215 345 835 965 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 300 1105 745 1245 | rectangle divided in two, each half with a small concentric circle
+Die drei Wächter (φύλακες):
+ωυσαχηε· σαωσε· εαο<sup>?ι</sup>εε·
+⟨Die zwölf Emanationen⟩:
+ταωζαειε· ‖ χωζαειε·
+πασαχωζαε· ‖ <sup>?</sup>ταζαζεζιεω·
+ωεζαιο· ‖ ο<sup>?</sup>ωεθιε·
+ζηζεωζ· ‖ ζωζειε·
+ψεωχαει· ‖ ζεωζαε<sup>ι</sup>ο·
+αεωηιεε· ‖ ηιεουε·
+¶Und es sind zwölf Häupter in jedem Orte (τόπος), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Ortern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf
+dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein werden,
+{5} wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις)
+zu geben.
+¶Dies sind die, welche θισιων emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις), und
+eine umgiebt die andere in unendlicher Weise, deren Namen diese
+sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες). Die drei Wächter
+(φύλακες): θησ<sup>ο?</sup>αιε· ησαε· χαρσασα·
+@rule
+@app <b>7</b> In der Figur lautet der Name θωσιων | <b>9</b> Im Ms. steht »Emanationen«
+@app st. »Häupter«.
+
+@page 273
+{ms 62} ¶<sc>Cap.</sc> 16. Jeû 11.
+@fig 110 350 730 900 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 270 1110 530 1320 | heart-shaped concentric outlines with a sign inside
+Die drei Wächter (φύλακες):
+ουω<sup>ο</sup>ωζει· υωο<sup>α</sup>α·
+<sup>?ε?</sup>ιαε· Die zwölf Emanationen (προ-
+βολαί):
+ειζητασεια·
+ουειεωουεα·
+ουεωιζ· ‖ ιεαθεζαζειζα·
+ζειεα· ‖ εωιζαζ· ‖ ωιεαιεζ·
+θωιεζαζ· ‖ <sup>?</sup>οζωζωα·
+ειζαεαι· ‖ θωειαεψα·
+θεζωαι·
+¶Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf
+dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein werden,
+{5} wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις)
+zu geben.
+¶Dies sind die, welche ζιωθαωι emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις), und
+es ist eine ausserhalb der andern in unendlicher Weise, deren Namen
+diese sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες). Die drei
+Wächter (φύλακες): νωωειεα· ωνια· αυζ<sup>ο</sup>ειε·
+@app <b>1</b> Im Ms. stehen die beiden Abschnitte in umgekehrter Reihenfolge.
+
+@page 274
+{ms 63} ¶<sc>Cap.</sc> 17. Jeû 12.
+@fig 215 360 840 965 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 272 1120 755 1230 | oval with a small circle inside, a small circle on a stroke at left and a forked stroke at right
+Die drei Wächter (φύλακες):
+ωι<sup>ε</sup>αι· ζιω<sup>ι?</sup>υε· οζη<sup>ο</sup>ιεσ·
+Die zwölf Emanationen (προβολαί):
+ηζηζωια· ‖ ωιεζαιε·
+αιεζαιεσ· ‖ οιεζαζει·
+θωιεζαιε· ‖ ωζωζωζι·
+ζαζαζωι· ‖ ζηεωζε·
+ααωζιζα· ‖ ωζωζεαι·
+ζεζηαιωη· ‖ ζεζηω·
+¶Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι)
+sind. Und es sind zwölf in jeder Ordnung (τάξις), und es ist den
+Zwölf dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein
+{5} werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche ειωθηι emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις), und
+es ist eine ausserhalb der andern in unendlicher Weise, deren Namen
+diese sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες): θρη<sup>ε</sup>σηλ·
+<sup>ε?</sup>αζαζα· ηοι<sup>ι</sup>ζαζ·
+
+@page 275
+{ms 64} ¶<sc>Cap.</sc> 18. Jeû 14.
+@fig 115 310 725 900 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 290 1080 570 1375 | concentric circles crossed by diagonal lines, with a small sign in the centre
+Die drei Wächter (φύλακες):
+θωρ<sup>ο</sup>αζα· ειεα<sup>υ</sup>ζ·
+εα<sup>ο</sup>ζα· Die zwölf Emanationen
+(προβολαί):
+πρωαζαιε· ‖ ζα ... <sup>?</sup>χωα·
+απαωζαζ·
+ωζαζαιεζουζαε·
+ζωφωζα· ‖ φυζασα·
+υωφωζασ· ‖ θωφωζα·
+ειζφιωια· ‖ ουεζυω·
+θεζεαζα· ‖ βασαζαζ·
+¶Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι)
+sind. Und es sind zwölf in jeder Ordnung (τάξις), und es ist ⟨den
+Zwölf⟩ dieser Name, abgesehen (χωρίς) von denen, welche in ihnen
+{5} sein werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche ιζαηια emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις),
+und es ist eine ausserhalb der andern in unendlicher Weise, deren
+Namen diese sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες).
+Die drei Wächter (φύλακες): νωξ<sup>ι</sup>αι· ειξαζα· ειεουε·
+@app * Jeû 13 ist wahrscheinlich durch Versehen des Abschreibers ausgelassen |
+@app <b>3</b> Im Ms. ausgelassen.
+
+@page 276
+{ms 65} ¶<sc>Cap.</sc> 19. Jeû 15.
+@fig 212 338 835 895 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 412 1090 605 1278 | three concentric circles with a divided circle and two small circles in the centre
+Die drei Wächter (φύλακες):
+νασιεο· ια<sup>α</sup>ζα· αιω<sup>ω</sup>·
+Zwölf Emanationen (προβολαί):
+ουεζαιτα· ‖ ζηωμαε·
+ηλμωζαζ· ‖ αευζωζαιε·
+ωζηζηι· ‖ ζηζεαι·
+ζ<sup>?</sup>εζουσ· ‖ ουζουε· ‖ εουζουα·
+ζωζαιε· ‖ ζωωαζα·
+ωζωωαζε·
+¶Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι)
+sind. Und es sind zwölf in jeder Ordnung (τάξις), und es ist den
+Zwölf dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein
+{5} werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche οιηζζα emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις), und
+es ist eine ausserhalb der andern in unendlicher Weise, deren Namen
+diese sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες). Die drei
+Wächter (φύλακες): ναω<sup>ω</sup>ξαιε· ωα<sup>ο</sup>ζ· εταζει·
+
+@page 277
+{ms 66} ¶<sc>Cap.</sc> 20. Jeû 16.
+@fig 130 315 722 880 | nested rectangles with letters in upper left of a framed box
+Sein Merkmal (χαρακτήρ):
+@fig 325 1078 540 1285 | circle containing a grid of strokes with forked ends
+Die drei Wächter (φύλακες):
+ω<sup>ο</sup>φυζαι· ξαιε· φυξαιζαι·
+Die zwölf Emanationen (προβολαί):
+οζζαζηια·
+ειαζαζωαι·
+ειαζωωωαι· ‖ ωζαιεωαε·
+ωξαιαε· ‖ θωξαιεα·
+ωφωξαζαζ· ‖ αζεζαι·
+ουεασζα· ‖ ωουεξαι·
+φωζαζω· ‖ ζωζαχωζ·
+¶Und es sind zwölf Häupter in jedem Orte (τόπος) seines Schatzes
+(θησαυρός), d. h. die Namen, welche in den Örtern (τόποι) sind. Und
+es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf dieser
+Name, abgesehen (χωρίς) von denen, welche in ihnen sein werden,
+{5} wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις)
+zu geben.
+¶Dies sind die, welche αιωζη emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν) zwölf
+Emanationen (προβολαί). Und es sind zwölf Häupter in jeder Ema-
+{10} nation (προβολή), und es ist den Zwölf dieser Name, und es sind zwölf
+entsprechend (κατά) einer jeden von den Ordnungen (τάξεις), und es ist
+eine ausserhalb der andern in unendlicher Weise, deren Namen diese
+sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες). Die drei Wächter
+(φύλακες): ωιαξαα· αζαζ· αζα<sup>ε</sup>ζη·
+
+@page 278
+# <sc>Cap.</sc> 21. Jeû 17.
+{ms 67} @fig 215 395 785 1010 | Seal diagram: nested rectangles with a stem of α-marks above and below, central name block, name strings ιοε / ιεογ ιζ γιε above
+Die drei Wächter (φύλακες):
+φωζαζ<sup>?</sup>· ωιωζα· ξαθω'ξαι·
+Die zwölf Emanationen (προβολαί):
+ω<sup>ω</sup>ιαχωα· ωζωζαω·
+ωζζζαηα· ζαζωμαξε·
+ωζαζεωζ· ωφαξωζα·
+ωιεζωα· φαζωωζ·
+χαζεζωι· ζαζωια·
+ζ<sup>?</sup>ωζηεια· ζωζαφαζι·
+Sein Merkmal (χαρακτήρ):
+@fig 400 1160 620 1400 | Merkmal: three concentric circles with a horizontal diameter and four small δ-like marks at the compass points
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf dieser
+Name, abgesehen (χωρίς) von denen, welche in ihnen sein werden, wenn
+{5} sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ιηωοουζα emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+{10} zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις), und
+es ist eine ausserhalb der andern in unendlicher Weise, deren Namen diese
+sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες). Die drei Wächter
+(φύλακες): ωξ<sup>η?</sup>· αϊου<sup>?</sup>ξαι· ζαζ<sup>α</sup>αι·
+
+@page 279
+# <sc>Cap.</sc> 22. Jeû 18.
+{ms 68} @fig 135 330 665 880 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings ηγλ / ιεογ ιη ιογ above
+Die drei Wächter (φύλακες):
+φωζαζα· εηοιασ· ηξ<sup>v</sup>αισι·
+Die zwölf Emanationen (προβολαί):
+αμαζωιεζ· μαζαζωευ·
+ζωχαζαιε· οειζαζη·
+ζαζωαιε· ζηζζηαι·
+ωωωζαι· φωζαζωι·
+ωζωωιεζ· ειζαζω·
+ουθηζαι· θ<sup>ε</sup>ωουζαζ·
+Sein Merkmal (χαρακτήρ):
+@fig 335 1085 545 1295 | Merkmal: circle divided into six sectors by diameters, with a small central circle and small circles in the sectors
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι)
+sind. Und es sind zwölf in jeder Ordnung (τάξις), und es ist den
+Zwölf dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein
+{5} werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche ιεζημα emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+zwölf entsprechend (κατά) einer jeden von den Ordnungen (τάξεις),
+und es ist eine ausserhalb der andern in unendlicher Weise, deren
+Namen diese sind, abgesehen (χωρίς) von ihren Wächtern (φύλακες).
+Die drei Wächter (φύλακες): ουξαβε· εξ<sup>α</sup>ζαι· αζηξαι·
+
+@page 280
+# <sc>Cap.</sc> 23. Jeû 19.
+{ms 69} @fig 205 320 800 910 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings βαι / ιεογ ιθ ιογ above
+Die drei Wächter (φύλακες):
+ναξ<sup>ι</sup>αζαζ· αηξ<sup>ο</sup>θαφ· ναξ<sup>v</sup>αιε·
+Zwölf Emanationen (προβολαί):
+θ<sup>?</sup>ωσ<sup>?</sup>αζαωζ· ουζαωζ·
+ωειζααι· ουεζαζωι·
+ωζαζιηιε· ωξαζαζωα·
+θησαυζαζω· ζαυζαωζευια·
+ωζαιζηαι· ωξαζαφωζα·
+ζυνωζαζ· νοζωχαζα·
+Sein Merkmal (χαρακτήρ):
+@fig 390 1075 605 1290 | Merkmal: four concentric circles, the innermost with a vertical bar and a circle inside
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι)
+sind. Und es sind zwölf in jedem Orte (τόπος), und es ist den Zwölf
+dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein
+{5} werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche ωηζαοι emaniert hat (προβάλλειν), als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν) zwölf
+Emanationen (προβολαί). Und es sind zwölf in jeder Emanation (προ-
+{10} βολή), und es ist den Zwölf dieser Name; und es sind zwölf entsprechend
+(κατά) jeder von den Ordnungen (τάξεις), und eine umgiebt die andere
+in unendlicher Weise, deren Namen diese sind, abgesehen (χωρίς) von
+ihren Wächtern (φύλακες). Die drei Wächter (φύλακες): ο<sup>ο</sup>υζ<sup>ι</sup>αε· ευθ<sup>ο</sup>-
+ζαιε· ζαιευ·
+
+@page 281
+# <sc>Cap.</sc> 24. Jeû 20.
+{ms 70} @fig 140 330 760 965 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings ιογ / ιεογ κ ιεο above
+Die drei Wächter (φύλακες):
+φιθ<sup>ε</sup>ξαιζα· υυξ<sup>ι</sup>ναι· λιθ<sup>ο</sup>ζαζ·
+Zwölf Emanationen (προβολαί):
+ηλαζαζωιωια· ωιζιωη·
+ζυφωσαωζ· ζουζαιε·
+ωυζωυεζ· φωζεαβ·
+ψ'ωζαφι· ωζαζω<sup>?</sup>σ·
+ζωζεαψ· αζωζεζα·
+ζεζωιασ· αζωφααι·
+Sein Merkmal (χαρακτήρ):
+@fig 235 1105 645 1315 | Merkmal: rectangle containing three concentric circles, the innermost with a vertical bar
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. die Namen, welche in den Örtern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf
+dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein
+{5} werden, wenn sie meinen Vater preisen (ὑμνεύειν}, ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche ζαιζωα emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+zwölf in jeder Ordnung (τάξις), deren Namen diese sind, abgesehen
+(χωρίς) von ihren Wächtern (φύλακες). Die drei Wächter (φύλακες):
+ϣ<sup>ι</sup>α|σαε· α<sup>?</sup>ζθω<sup>ο</sup>ζασ· ιωξ<sup>ι</sup>α·
+@app <b>1</b> Im Ms. »in jedem Schatze«.
+
+@page 282
+# <sc>Cap.</sc> 25. Jeû 21.
+{ms 71} @fig 200 330 820 985 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings ιοι / ιεογ κα εογ above
+Die drei Wächter (φύλακες):
+ωζ<sup>σ</sup>|α<sup>ε</sup>ζ· εωησ· αζαιε<sup>v</sup>σ·
+Zwölf Emanationen (προβολαί):
+ζωζωζεαι· ωζεαιεα·
+ζωχωζαι· ωζαωζα·
+θωζαζαξαι· ωσ<sup>?</sup>χωζωζα·
+ναωζαειαι· υζαιεωζ·
+μαραζαζ· παιεωζαζε·
+ωζααεζ· ουεπαζαζ·
+Sein Merkmal (χαρακτήρ):
+@fig 390 1100 635 1355 | Merkmal: three concentric circles, the innermost containing small o, λ-like mark, o stacked
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. seine
+Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern (τόποι) sind.
+Und es sind zwölf in jeder Ordnung (τάξις), und es ist den Zwölf
+dieser Name, abgesehen (χωρίς) von denen, welche in ihnen sein
+{5} werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft
+(-δύναμις) zu geben.
+¶Dies sind die, welche ωαζιαι emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+zwölf in jeder Ordnung (τάξις), und es ist eine ausserhalb der andern
+in unendlicher Weise, deren Namen diese sind, abgesehen (χωρίς) von
+ihren Wächtern (φύλακες). Die drei Wächter (φύλακες): υζωι·
+ζω<sup>ο</sup>ιξα· ιεο<sup>α</sup>ζθϥ<sup>ε</sup>·
+
+@page 283
+# <sc>Cap.</sc> 26. Jeû 22.
+{ms 72} @fig 140 330 760 900 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings ιοε / ιεογ κβ λτο above
+Die drei Wächter (φύλακες):
+χωσα<sup>ο</sup>ζεα· θηω<sup>ο</sup>σαει· οζα<sup>υ?</sup>εζα·
+Zwölf Emanationen (προβολαί):
+χωζαζαιε· ωζαειεωσ·
+ωζωχωζαε· ωφυωζαζ·
+β βαωθωιωζα· ωζαεειε·
+απαυζωζα· αζαζειεα·
+ωεαζαι· θεωζωζα·
+ασαζωχα· θυσαιεωζ·
+Sein Merkmal (χαρακτήρ):
+@fig 325 1075 565 1320 | Merkmal: circle divided by two diagonals into four sectors
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h.
+seine Ordnungen (τάξεις), d. h. die Namen, welche in den Örtern
+(τόποι) sind. Und es sind zwölf in jeder Ordnung (τάξις), und es ist
+den Zwölf dieser Name, abgesehen (χωρίς) von denen, welche in ihnen
+{5} sein werden, wenn sie meinen Vater preisen (ὑμνεύειν), ihnen Licht-
+kraft (-δύναμις) zu geben.
+¶Dies sind die, welche ειαζωι emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+{10} Emanation (προβολή)), und es ist den Zwölf dieser Name, und es sind
+zwölf in jeder von den Ordnungen (τάξεις), und eine umgiebt die
+andere in unendlicher Weise, deren Namen diese sind, abgesehen
+(χωρίς) von ihren Wächtern (φύλακες). Die drei Wächter (φύλακες):
+ιεα<sup>θ</sup>αιε· θωζα<sup>ε</sup><sup>τ</sup>ξαφα· ωζσαξε·
+
+@page 284
+# <sc>Cap.</sc> 27. Jeû 23.
+{ms 73} @fig 205 340 825 955 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings ιει / ιεογ κγ ιλ above
+Die drei Wächter (φύλακες):
+εσαξα<sup>σ</sup>α· ιωε<sup>α</sup>σα· εωζαεσα·
+Die zwölf Emanationen (προβολαί):
+ωσαεφωζα· ζυυζωζ·
+ζεζωααιε· θωσαεζαι·
+ωζυυωεζ· θεζαωζ·
+βαωζαεεζε· ὑ<sup>?</sup>ωζυζω·
+ωλαζαεζ· θωζυλαζ·
+ωζαλαζωε· θωζωεζαε·
+Sein Merkmal (χαρακτήρ):
+@fig 385 1110 615 1355 | Merkmal: four concentric circles, the innermost with a horizontal bar
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h.
+die Namen, welche in den Örtern (τόποι) sind. Und es sind zwölf
+in jeder Ordnung (τάξις), und es ist den Zwölf dieser Name, abge-
+sehen (χωρίς) von denen, welche in ihnen sein werden, wenn sie
+{5} meinen Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ιωραζζα emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί) Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+{10} zwölf in jeder der Ordnungen (τάξεις), deren Namen diese sind, abge-
+sehen (χωρίς) von ihren Wächtern (φύλακες). Die drei Wächter (φύ-
+λακες): ωσα<sup>v</sup>· εξθ<sup>ι</sup>ε· σαωσα<sup>ο</sup>σ·
+
+@page 285
+# <sc>Cap.</sc> 28. Jeû 24.
+{ms 74} @fig 135 325 715 935 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings γιο / ιεογ κλ εοι above
+Die drei Wächter (φύλακες):
+θωε<sup>ε</sup>ζαι· σωζ<sup>ο</sup>αεα· ζωζ<sup>ι</sup>αε·
+Die zwölf Emanationen (προβολαί):
+σω<sup>?</sup>χουζωα· ουχα<sup>ι?</sup>αυ·
+ωζιωζαε· νωζυωζ·
+θυζαζεαζ· ωιωζαε·
+ταυζωθαω· βηζαζυω·
+ουεζωαι· θιωζα<sup>??</sup>ιει·
+αυζε†ωε· . . . .
+Sein Merkmal (χαρακτήρ):
+@fig 305 1110 560 1365 | Merkmal: two concentric circles containing a small o above a Y-like arc mark
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h.
+die Namen, welche in den Örtern (τόποι) sind. Und es sind zwölf in
+jeder Ordnung (τάξις), und es ist den Zwölf dieser Name, abgesehen
+(χωρίς) von denen, welche in ihnen sein werden, wenn sie meinen Vater
+{5} preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ωηιωζ emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+{10} zwölf in jeder der Ordnungen (τάξεις), und es ist eine ausserhalb der
+andern in unendlicher Weise, deren Namen diese sind, abgesehen
+(χωρίς) von ihren Wächtern (φύλακες). Die drei Wächter (φύλακες):
+ειξασ· αω<sup>α</sup>ηαζ· θωζ<sup>ο</sup>αι·
+
+@page 286
+# <sc>Cap.</sc> 29. Jeû 25.
+{ms 75} @fig 205 345 830 990 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings ιλε / ιεογ κε ιογ above
+Die drei Wächter (φύλακες):
+μοζ<sup>?</sup>|ξαιαε· σηζαζ·
+λαζαζε·
+Zwölf Emanationen (προβολαί):
+τα<sup>ζ</sup>ωζαζωε· εηευωζαε·
+αεηρζηω· θηχωωζωα·
+θωζιεαζ· βερζαεσα·
+φωψωζεζ· ειεζαεε·
+ωεσυ<sup>?</sup>φυζ· ζειζεωζ·
+ωζωααιε· ουεζηουζ·
+Sein Merkmal (χαρακτήρ):
+@fig 410 1135 655 1375 | Merkmal: three concentric circles, the innermost containing a small circle with a horizontal bar
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h.
+die Namen, welche in den Örtern (τόποι) sind. Und es sind zwölf in
+jeder Ordnung (τάξις), und es ist den Zwölf dieser Name, abgesehen
+(χωρίς) von denen, welche in ihnen sein werden, wenn sie meinen Vater
+{5} preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ζωζαιεω emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name, und es sind
+{10} zwölf in jeder der Ordnungen (τάξεις), und es ist eine ausserhalb der
+andern in unendlicher Weise, deren Namen diese sind, abgesehen
+(χωρίς) von ihren Wächtern (φύλακες): Die drei Wächter (φύλακες):
+δα<sup>ι</sup>υζαε· ουε<sup>ο?</sup>ζζα· θωζω<sup>τ</sup>εα·
+
+@page 287
+# <sc>Cap.</sc> 30. Jeû 26.
+{ms 76} @fig 140 330 775 965 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings τοτ / ιεογ κς above
+Die drei Wächter (φύλακες):
+ωζιοζηξα<sup>ο</sup>ι· . . . . . . . . . .
+Zwölf Emanationen (προβολαί):
+λαωζαζω· η<sup>?</sup>οχ...
+ηζηζαζω· αραζω...
+ουθωζαιψ· αραζω...
+ωζωζαια· θωζα...
+αρηζαωθ· φυζωφ...
+λαξαζωφοζ· ουζουζ...
+Sein Merkmal (χαρακτήρ):
+@fig 265 1065 685 1240 | Merkmal: elongated oval of two concentric outlines containing a small circle with a dot
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h.
+die Namen, welche in den Örtern (τόποι) sind. Und es sind zwölf in
+jeder Ordnung (τάξις), und es ist den Zwölf dieser Name, abgesehen
+(χωρίς) von denen, welche in ihnen sein werden, wenn sie meinen Vater
+{5} preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ωζηζαι emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+{10} zwölf in jeder der Ordnungen (τάξεις), und eine umgiebt die andere in
+unendlicher Weise, deren Namen diese sind, abgesehen (χωρίς) von ihren
+Wächtern (φύλακες). Die drei Wächter (φύλακες): α<sup>??</sup>υσα<sup>α</sup>ε· αηζεαι·
+ουρσαζ<sup>ο</sup>ασ
+
+@page 288
+# <sc>Cap.</sc> 31. Jeû 27.
+{ms 77} @fig 205 320 795 945 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block (damaged, bracketed), name strings λιο / ιεογ κζ above
+Die drei Wächter (φύλακες):
+ζηλαζα· λαζαω<sup>?</sup>· λ<sup>ω</sup>ζ...
+Die zwölf Emanationen (προβολαί):
+ευωζ<sup>ω</sup>ζαζωε· ωζε...
+...αζωζ· θαζηεζ...
+..ζαωζα· θηζεαιε·
+.υσαφωι· βωζαζαπωζ...
+.αιλαζαζ· ειαζα<sup>??</sup>ε·
+μ<sup>?</sup>αζαηζι· θωζω..αζ·
+Sein Merkmal (χαρακτήρ):
+@fig 393 1092 615 1327 | Merkmal: three concentric circles with a small circle and mark in the centre
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h.
+die Namen, welche in den Örtern (τόποι) sind. Und es sind zwölf in
+jeder Ordnung (τάξις), und es ist den Zwölf dieser Name, abgesehen
+(χωρίς) von denen, welche in ihnen sein werden, wenn sie meinen
+{5} Vater preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ωιωνζαζα emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+{10} zwölf in jeder der Ordnungen (τάξεις), und eine umgiebt die andere in
+unendlicher Weise, deren Namen diese sind, abgesehen (χωρίς) von ihren
+Wächtern (φύλακες). Die drei Wächter (φύλακες): . . . . . ραζαι-
+ναλαμ<sup>τ</sup>ηι·
+
+@page 289
+# <sc>Cap.</sc> 32. Jeû 28.
+{ms 78} @fig 110 320 735 945 | Seal diagram: nested rectangles with stems of α-marks above and below, central name block, name strings γτ / ιεογ κη above (faint, dotted)
+⟨Die drei Wächter (φύλακες)⟩:
+. . . . . . . . . . . . .
+⟨Die zwölf Emanationen (προβολαί)⟩:
+ο . . . . . . . . . . . .
+θε . . . . . . . . . . . .
+α . . . . . . . . . . . . .
+αζηο . . . . . . . . . . .
+. . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . .
+Sein Merkmal (χαρακτήρ):
+@fig 260 1100 570 1310 | Merkmal: rectangle enclosing four concentric circles with a small mark in the centre
+Und es sind zwölf Häupter in seinem Schatze (θησαυρός), d. h. die
+Namen, welche in den Örtern (τόποι) sind. Und es sind zwölf in jeder
+der Ordnungen (τάξεις), und es ist den Zwölf dieser Name, abgesehen
+(χωρίς) von denen, welche in ihnen sein werden, wenn sie meinen Vater
+{5} preisen (ὑμνεύειν), ihnen Lichtkraft (-δύναμις) zu geben.
+¶Dies sind die, welche ωηζωωζ emaniert (προβάλλειν) hat, als die
+Kraft meines Vaters in ihm aufstrahlte. Er emanierte (προβάλλειν)
+zwölf Emanationen (προβολαί). Und es sind zwölf Häupter in jeder
+Emanation (προβολή), und es ist den Zwölf dieser Name; und es sind
+{10} zwölf in jeder der Ordnungen (τάξεις), und es ist eine ausserhalb der
+andern in unendlicher Weise, deren Namen diese sind, abgesehen (χωρίς)
+von ihren Wächtern (φύλακες). Die drei Wächter (φύλακες): ωιε<sup>ο</sup>θαξ·
+θ<sup>ο</sup>ω<sup>?</sup>ζα<sup>α</sup>εε· ωξ<sup>?</sup>ζ<sup>α</sup>υ....
+@fig 125 2150 1450 2240 | Rule with three short vertical ticks and the letters ο ο λ above them (marks the lacuna)
+# * * * * * * Lücke. * * * * * *
+
+@page 290
+{ms 83} ¶<sc>Cap.</sc> 33. »....⟨Sechs Örter umgeben ihn⟩, (in deren Mitte sich......
+befindet). Wenn ihr nun zu diesem Orte (τόπος) kommt, so besiegelt
+(σφραγίζειν) euch mit diesem Siegel (σφραγίς):
+@fig 220 445 455 715 | Seal-like sign: vertical stem with hooked top, two horizontal bars with end marks, and a triangle at the foot
+Dies ist sein Name: ζαιεωχαζ, indem diese Zahl (ψῆφος):
+{5} 70331(?) sich in eurer Hand befindet. Saget ferner diesen
+Namen: ααιωεω<sup>ζ</sup>αζ dreimal, so ziehen sich die Wächter
+(φύλακες) und die Vorhänge (καταπετάσματα) zurück,
+bis ihr zu dem Orte (τόπος) ihres Vaters gelangt, und er
+(euch seinen Namen und sein Siegel) giebt, und ihr in (das
+{10} Thor innerhalb seines Schatzes) hinübersetzt. Dies nun ist die Stellung
+dieses Schatzes (θησαυρός).«
+¶Wiederum (πάλιν) kamen wir heraus zu dem 55sten Schatze
+(θησαυρός) des αωζαζη, ich und (meine Ordnung, die mich um-
+giebt).
+{15} ¶Es sprachen die Jünger (μαθηταί) Jesu zu ihm: »Die wie vielte
+Ordnung (τάξις) der Vaterschaften ist denn diese, zu der wir heraus-
+gekommen sind?« Er sprach: »Dies ist die zweite Ordnung (τάξις)
+des Schatzes (θησαυρός) der Äusseren; es befinden sich zwei Vater-
+schaftsordnungen (-τάξεις) innerhalb und eine in der Mitte und zwei
+{20} ausserhalb. Deswegen nun siehe sind wir zu den zwei ⟨Ordnungen⟩ der
+Äusseren herausgekommen, indem fünf Vaterschaftsordnungen (-τάξεις)
+in der Mitte sind, die sich in den Örtern (τόποι) des in der Mitte des
+Alls wohnenden Gottes befinden. Deswegen habe ich zwei ausserhalb
+und zwei innerhalb gelegt, indem ihre Ähnlichkeit wiederum innerhalb
+{ms 84} aller ist, aber (ἀλλά), | wenn ich sie emaniere, lege ich zwei ausserhalb
+von ihm und zwei innerhalb von ihm und eine in meine(?) Mitte. Dies
+ist die Aufstellung dieser Vaterschaftsordnungen (-τάξεις) in diesen
+Örtern (τόποι).
+@fig 200 1695 545 1995 | Diagram: two crossing diagonals forming a bow-tie shape with α and ω in the side triangles, hooked ends at the corners, circle-tipped stem above and a small branched sign below
+⟨Ich sprach:⟩ »Vernehmet nun jetzt die Stellung
+{30} dieses Schatzes (θησαυρός). Wenn ihr zu diesem
+Schatze (θησαυρός) herauskommt, so besiegelt (σφρα-
+γίζειν) euch mit diesem Siegel (σφραγίς), d. h.:
+¶Dies ist sein Name: ζωξαεζωζ, saget ihn nur einmal,
+indem diese Zahl (ψῆφος): 600515(?) sich in eurer Hand
+@app <b>1</b> Der kopt. Schreiber hat das Zeichen [?] zur Abkürzung für ver-
+@app schiedene häufig vorkommende Wendungen gebraucht. Hier steht es wahrschein-
+@app lich für das kopt. ⲉⲣⲉ . . . . ⲛϩⲟⲩⲛ ϩⲛ ⲧⲉⲩⲙⲏⲧⲉ. Die Abkürzungen sind in runde
+@app Klammern gesetzt | <b>12</b> Ms. fälschlich »56ster« | <b>26</b> Das kopt. ϩⲛ ⲧⲁⲙⲏⲧⲉ auffällig,
+@app da sich «meine« auf Jesus beziehen muss im Gegensatz zum Gott des Alls. Viel-
+@app leicht ϩⲛ ⲧⲉϥⲙⲏⲧⲉ zu lesen und »in die Mitte von ihm« zu übersetzen.
+
+@page 291
+befindet, und saget diesen Namen: ωωιεηζαζαμαζα dreimal, so ziehen
+sich die Wächter (φύλακες) und die Ordnungen (τάξεις) und die Vor-
+hänge (καταπετάσματα) zurück, bis ihr zu dem Orte (τόπος) ihres
+Vaters gelangt, und er (euch seinen Namen und sein Siegel) giebt, bis ihr
+{5} zu (dem Thor innerhalb seines Schatzes) gelangt. Dies nun ist die Stellung
+dieses Schatzes (θησαυρός) und aller seiner Insassen.«
+¶<sc>Cap.</sc> 34. Wiederum (πάλιν) kamen wir zu dem 56sten Schatze
+(θησαυρός) des ηειωωζζιοα heraus, ich und meine Ordnung (τάξις),
+die mich umgiebt. Ich sprach: »Vernehmet die Stellung dieses Schatzes
+{10} (θησαυρός) und aller seiner Insassen: sechs Örter (τόποι) umgeben
+ihn, (in deren Mitte sich ηειωωζζιοα befindet). Wenn ihr zu diesem
+Orte (τόπος) kommt, so besiegelt (σφραγίζειν) euch
+mit diesem Siegel (σφραγίς):
+@fig 1150 1180 1445 1420 | Seal-like sign: vertical stem with a small ringed top and two curved arms, a horizontal bar with two short drops ending in marks, and a small branched foot
+¶Dies ist sein Name, saget ihn nur einmal: ζωα-
+{15} ζεουε, indem diese Zahl (ψῆφος): 90410(?) sich in eurer
+Hand befindet, und saget diesen Namen: ουειεζωαζ
+dreimal, so ziehen sich die Wächter (φύλακες) und
+die Ordnungen (τάξεις) und die Vorhänge (καταπετάσματα) zurück,
+bis ihr zu dem Orte (τόπος) ihres Vaters gelangt, und er (euch seinen
+{20} Namen und sein Siegel) giebt, und ihr (in das Thor innerhalb seines
+Schatzes) hinübersetzt. Dies nun ist die Stellung dieses Schatzes
+(θησαυρός).«
+¶<sc>Cap.</sc> 35. Wiederum (πάλιν) kamen wir zu dem 57sten Schatze
+{ms 85} (θησαυρός) heraus, ich und | meine Ordnung (τάξις), (die mich umgiebt).
+{25} Wir kamen zu dem Orte (τόπος) des οιωζωω. ⟨Ich sprach:⟩ »Ver-
+nehmet nun jetzt seine Emanation und all seiner Insassen:
+@fig 1170 1530 1415 1770 | Seal-like sign: six-armed star of crossing lines (vertical and diagonals plus a horizontal bar) with small branched marks at the ends
+sechs Örter (τόποι) umgeben ihn. Wenn ihr zu diesem
+Orte (τόπος) kommt, so besiegelt (σφραγίζειν) euch mit
+diesem Siegel (σφραγίς):
+{30} ¶Dies ist sein Name: ιεαζωηηζασαεζ, saget ihn nur
+einmal, indem diese Zahl (ψῆφος): 90419(?) sich in eurer
+Hand befindet, und saget auch diesen Namen: ζωζωζωιεηζωα dreimal, so
+ziehen sich die Wächter (φύλακες) und die Ordnungen (τάξεις) und die
+Vorhänge (καταπετάσματα) zurück, bis ihr zu ihrem Vater gelangt,
+{35} und er (euch seinen Namen und sein Siegel) giebt, und ihr in (das Thor
+innerhalb seines Schatzes) hinübersetzt. Dies nun ist die Stellung dieses
+Schatzes (θησαυρός) und seiner Insassen.«
+¶<sc>Cap.</sc> 36. Wiederum (πάλιν) kamen wir zu dem 58sten Schatze
+(θησαυρός) des εωζεωζα heraus, ich (und meine Ordnung, die mich
+{40} umgiebt). Ich sprach: »Vernehmet nun jetzt die Stellung dieses Schatzes
+(θησαυρός) und aller seiner Insassen: sechs Örter (τόποι) umgeben ihn.
+
+@page 292
+Wenn ihr zu diesem Orte (τόπος) gelangt, so besiegelt (σφραγίζειν)
+euch mit diesem Siegel (σφραγίς):
+@fig 230 400 845 1030 | Seal-like sign: vertical line with eight-rayed star at top and bottom, horizontal bar with a star at each end, and a double circle at the crossing
+Dies ist sein Name: ζααιυζωαζ,
+saget ihn nur einmal, indem diese Zahl
+{5} (ψῆφος): 70122(?) sich in eurer Hand
+befindet, und saget auch diesen Namen:
+εεεειεηζηω.ααιζε dreimal, so ziehen
+sich die Wächter (φύλακες) und die
+Ordnungen (τάξεις) und die Vorhänge
+{10} (καταπετάσματα) zurück, bis ihr zu
+dem Orte (τόπος) ihres Vaters gelangt,
+und er (euch seinen Namen und sein
+Siegel) giebt, und ihr in (das Thor inner-
+halb seines Schatzes) hinübersetzt. Dies
+{15} nun ist die Stellung dieses Schatzes
+(θησαυρός) und aller seiner Insassen.«
+{ms 86} ¶<sc>Cap.</sc> 37. Wiederum (πάλιν) kamen wir zu dem 59sten Schatz (θησαυ-
+ρός) des ουιηζαζωη heraus, ich (und meine Ordnung, die mich umgiebt).
+⟨Ich sprach:⟩ »Vernehmet nun jetzt die Stellung dieses Schatzes (θησαυρός)
+{20} und aller seiner Insassen: sechs Örter (τόποι)
+@fig 235 1270 685 1610 | Seal-like sign: vertical stem with a curved bowl and a bar across the top, horizontal bar with hooked marks at both ends, and a triangle below
+umgeben ihn, (in deren Mitte sich ουιηζα-
+ζωη befindet). Wenn ihr nun zu diesem Orte
+(τόπος) kommt, so besiegelt (σφραγίζειν)
+euch mit diesem Siegel (σφραγίς), d. h.:
+{25} ¶Dies ist sein Name: ζηηαωεζωαζ, saget
+ihn nur einmal, indem diese Zahl (ψῆφος):
+90187(?) sich in eurer Hand befindet. Wiederum
+(πάλιν) rufet (ὀνομάζειν) diesen Namen: ζωοοινωηζα dreimal, so ziehen
+sich die Wächter (φύλακες) und die Ordnungen (τάξεις) und die Vor-
+{30} hänge (καταπετάσματα) zurück, bis ihr zu dem Orte (τόπος) ihres
+Vaters gelangt, und er (euch seinen Namen und sein Siegel) giebt, und
+ihr in (das Thor innerhalb seines Schatzes) hinübersetzt. Dies nun ist
+die Stellung dieses Schatzes (θησαυρό ).«
+¶<sc>Cap.</sc> 38. Wiederum (πάλιν) kamen wir zu dem sechzigsten Schatz
+{35} (θησαυρός) des ωαζαηζω heraus, ich (und meine Ordnung, die mich um-
+giebt). Ich sprach zu meinen Jüngern (μαθηταί): »Vernehmet in-
+betreff der Stellung dieses Schatzes (θησαυρός): sechs Örter (τόποι) um-
+geben ihn, in deren Mitte sich ωαζαηζω befindet. Diese zwei Striche
+welche unterhalb seiner Örter (τόποι) also [?] gezogen sind, sie sind
+{40} die Wurzel seiner Örter (τόποι), in welchen er steht. Auch diese
+beiden Striche, in welchen diese Alpha's von diesem Typus (τύπος)
+
+@page 293
+sind, nämlich zwei oberhalb und zwei unterhalb, sie sind die Strassen,
+wenn du zu dem Vater in seinen Ort (τόπος) und in sein Inneres gehen
+willst. Diese Alpha's dagegen sind die Vorhänge (καταπετάσματα), die
+vor ihn gezogen sind.
+{5} ¶Wiederum (πάλιν) befinden sich zwölf Örter (τόποι) in seinem
+Schatze (θησαυρός), und es sind in jedem Orte (τόπος) zwölf Häupter,
+indem den Zwölf dieser Name ist, und es sind zwölf Ordnungen (τάξεις)
+{ms 87} in | seinem Schatze (θησαυρός), und es wird ausser diesen noch eine
+Menge anderer Ordnungen (τάξεις) in diesem Schatze (θησαυρός) vor-
+{10} handen sein, und sie werden ein Haupt über sich herrschen (ἄρχειν)
+lassen und werden es ›das erste Gebot‹ und ›das erste Mysterium‹
+(μυστήριον) nennen.
+¶Wiederum (πάλιν) giebt es nur ein Thor (πύλη) innerhalb dieses
+Schatzes (θησαυρός); wiederum (πάλιν) an seinem Äussern, welches
+{15} ausserhalb von ihm ist, hat er (sc. der Schatz) drei Thore (πύλαι), an
+deren Eingängen sich neun Wächter (φύλακες) befinden, drei sind an
+jedem Thore (πύλη), und einem jeden von ihnen ist ein einziger Name.
+¶Jetzt nun, wenn ihr zu diesem Orte (τόπος) kommt, so besiegelt
+(σφραγίζειν) euch mit diesem Siegel (σφραγίς), d. h.; dies ist sein
+{20} Name: ξαξαφαζαζωζαη, saget ihn nur
+einmal, indem diese Zahl (ψῆφος): 30885(?)
+sich in eurer Hand befindet. Dies ist das
+Siegel (σφραγίς):
+@fig 925 1205 1445 1705 | seal: central set of concentric circles with ten radiating lines, each ending in a small double circle with an asterisk-like star beside it
+¶Wiederum (πάλιν) saget auch diesen
+{25} Namen: ηηζομαζαζωαλαωζαηζ dreimal,
+so ziehen sich die Ordnungen (τάξεις)
+und die Vorhänge (καταπετάσματα) zu-
+rück, bis ihr zu dem Orte (τόπος) des
+Vaters gelangt, und er (euch seinen Namen
+{30} und sein Siegel) giebt, und ihr hineingeht,
+bis ihr zu dem Thore (πύλη) innerhalb seines Schatzes (θησαυρός)
+gelangt. Und es werden jene Wächter (φύλακες) das Siegel (σφραγίς)
+ihres Vaters sehen und sich zurückziehen, — denn sie haben es er-
+kannt — bis ihr zu dem Orte (τόπος), der innerhalb von ihm ist, gelangt.
+{35} Dies nun ist die Stellung dieses Schatzes (θησαυρός) und seiner In-
+sassen, abgesehen (χωρίς) von denen, welche in ihm sein werden.
+{ms 88} | Siehe nun habe ich euch die Stellung aller Schätze (θησαυροί)
+und derer, welche in ihnen allen sein werden, von dem Schatze (θησαυρός)
+des wahren (ἀλήθεια) Gottes, dessen Name dieser ist: ιοαιεωθωυιχωλμιω,
+{40} bis zu dem Schatze (θησαυρός) des ωαζαηζω gesagt. Siehe nun habe
+ich euch die Stellung von ihnen allen gesagt, abgesehen (χωρίς) von denen,
+
+@page 294
+welche in ihnen allen sein werden, wenn sie meinen Vater preisen (ὑμνεύειν),
+ihnen Lichtkraft (-δύναμις) zu geben.«
+¶<sc>Cap.</sc> 39. Da (τότε) sprachen die Jünger (μαθηταί) Jesu zu ihm:
+»Unser Herr, weshalb sind denn alle diese Örter (τόποι) entstanden,
+{5} oder (ἤ) weshalb sind diese in ihnen befindlichen Vaterschaften ent-
+standen, und weshalb sind auch alle ihre Ordnungen (τάξεις) entstanden,
+oder (ἤ) weshalb standen wir?«
+¶Es sprach Jesus zu ihnen: »Sie sind wegen dieser kleinen Idee ent-
+standen, eine hat der Vater zurückgelassen und nicht an sich gezogen.
+{10} Er hat sich in sich ganz zurückgezogen bis auf diese kleine Idee,
+welche er zurückgelassen und nicht an sich gezogen hat. Ich strahlte
+in dieser kleinen Idee auf, der ich durch meinen Vater entstanden bin,
+ich wallte auf und entband mich aus ihr. Ich strahlte in ihr auf, und
+sie emanierte (προβάλλειν) mich, indem ich die erste Emanation (προ-
+{15} βολή) aus ihr und ihr ganzes Ebenbild und ihr Abbild (εἰκών) war.
+Als sie mich emaniert (προβάλλειν) hatte, stand ich vor ihr.
+¶Wiederum (πάλιν) strahlte diese kleine Idee auf und gab eine
+andere Stimme von sich, d. h. die zweite Stimme. Sie wurde darnach
+all diese Örter (τόποι), d. h. die zweite Emanation (προβολή).
+{ms 89} ¶| Wiederum (πάλιν) ging sie (sc. die zweite Emanation) nach ein-
+ander heraus und wurde all diese Örter (τόποι), indem sie nach ein-
+ander herausgingen. Sie (sc. Idee) liess sie (pl.) all diese Örter (τόποι)
+werden.
+¶Wiederum (πάλιν) gab sie (sc. die kleine Idee) die dritte Stimme von
+{25} sich und liess sie (sc. die Em.) die Kraft der Schätze (θησαυροί) bewegen
+und liess sie (plur.) alle diese Häupter entsprechend (κατά) den Ortern
+(τόποι) werden, und sie standen entsprechend (κατά) allen Örtern (τόποι)
+vom ersten bis zum letzten von ihnen allen. Er aber, mein Vater, bewegte
+wiederum alle diese Häupter und liess ein jedes zwölf Emanationen
+{30} (προβολαί) emanieren (προβάλλειν). Er breitete sie in diesen Örtern
+(τόποι) der Schätze (θησαυροί) vom ersten bis zum letzten von ihnen
+allen aus.
+¶Euch selbst, meine Jünger (μαθηταί), habe ich in die Örter (τόποι)
+der ›Inneren‹ getragen, indem ihr eine Ordnung (τάξις) seid, damit ihr
+{35} mit mir in allen Örtern (τόποι) wandelt, zu welchen wir gehen wollen,
+damit ihr mir in allen Örtern (τόποι), zu welchen ich gehen will, dient
+(διακονεῖν), und ich euch ›Jünger‹ (μαθηταί) nenne.
+¶Jetzt nun, wenn ihr aus all diesen Örtern (τόποι) herauskommt, so
+saget diese Namen, welche ich euch gesagt habe, und ihre Siegel
+{40} (σφραγῖδες), auf dass ihr euch mit ihnen besiegelt (σφραγίζειν), und
+
+@page 295
+saget den Namen ⟨ihrer⟩ Siegel (σφραγῖδες), indem ihre Zahl (ψῆφος)
+in eurer Hand ist, so ziehen sich die Wächter (φύλακες) und die
+Ordnungen (τάξεις) und die Vorhänge (καταπετάσματα) zurück, bis
+ihr zu dem Orte (τόπος) ihres Vaters gelangt.
+{5} ¶Wiederum (πάλιν) werdet ihr in sie alle, in die Örter (τόποι) der
+Inneren hinübersetzen, bis (ἕως) ihr zu dem Orte (τόπος) des wahren
+(ἀλήθεια) Gottes gelangt. Dies nun ist die gesamte Stellung der Schätze
+(θησαυροί), die ich euch soeben auseinandergesetzt habe«.
+{ms 90} ¶| <sc>Cap.</sc> 40. Da (τότε) sprachen die Jünger (μαθηταί) Christi zu
+{10} ihm: »O Herr, als (ἐπειδή) wir zu Dir also sagten: ›Gieb uns nur einen
+Namen, damit er für alle Örter (τόποι) genüge‹, da (τότε) hast Du zu
+uns gesagt: ›Bis dass ich euch alle Örter (τόποι) habe schauen lassen,
+so werde ich ihn euch sagen.‹ Siehe, wir haben sie alle und alle ihre
+Insassen geschaut, und Du hast uns ihren Namen und den Namen ihrer
+{15} Siegel (σφραγῖδες) und all ihre Zahlen (ψῆφοι) gesagt, auf dass alle
+Örter (τόποι) vom ersten bis zum letzten von ihnen allen sich zurück-
+ziehen. Jetzt nun gieb uns den Namen, von dem Du zu uns gesagt
+hast: ›Wenn ich euch die Schätze (θησαυροί) habe schauen lassen, so
+werde ich ihn euch sagen‹. Jetzt nun, unser Herr, sage ihn uns, damit
+{20} wir ihn in allen Örtern (τόποι) der Schätze (θησαυροί) sagen, und sie
+vom ersten bis zum letzten von ihnen allen sich zurückziehen«.
+¶Da (τότε) sprach Jesus zu ihnen: »Höret, auf dass ich ihn euch
+sage und ihr ihn in euer Herz legt und ihn behaltet«.
+¶Da (τότε) sprachen sie zu ihm: »Ist es der grosse Name Deines
+{25} Vaters, der von Anfang existiert, oder (ἤ) der ihm . . .?«
+¶Es sprach Christus: »Nein, sondern (ἀλλά) wenn du den Namen
+der grossen, in allen Örtern (τόποι) befindlichen Kraft (δύναμις) sagst,
+so ziehen alle Örter (τόποι) sich zurück, die sich in den Schätzen
+(θησαυροί) befinden, vom ersten bis zum letzten von ihnen allen bis
+{30} zum Schatze (θησαυρός) des wahren (ἀλήθεια) Gottes; die Wächter
+(φύλακες) und die Ordnungen (τάξεις) und die Vorhänge (καταπετάσ-
+ματα) ziehen sich alle zurück. Dies ist der Name, den du sagst:
+ααα ωωω ζεζωραζαζζζαιεωζαζα εεε ιιι ζαιεωζωαχωε οοο υυυ
+θωηζαοζαεζ ηηη ζζηηζαοζα χωζαϑ-χευδ᾿ τυξααλεθυχ.
+{35} ¶Dies nun ist der Name, den ihr sagen sollt, wenn ihr in dem Orte
+(τόπος) der ›Inneren‹ seid, dem Orte (τόπος) des wahren (ἀλήθεια)
+{ms 91} Gottes, | der zu den Örtern (τόποι) der ›Äusseren‹ gehört. Stellet euch
+@app <b>1</b> Im Ms. ⲛⲧⲉⲧⲛϫⲓ »empfanget« statt ⲛⲧⲉⲧⲛϫⲱ »saget« | <b>25</b> Das kopt. Wort
+@app ⲕⲏⲧ scheint verderbt zu sein, viell. ⲕⲏ.
+
+@page 296
+auf in dem Orte (τόπος) der ›Äusseren‹ und rufet (ὀνομάζειν) ihn an
+und besiegelt (σφραγίζειν) euch mit diesem Siegel (σφραγίς), d. h.:
+@fig 200 370 850 1000 | seal: circle-like outline of ten spokes meeting at a central point, with small characters and marks at the rim
+Dies ist sein Name: ζζηηωω-
+χαααηζαζα, saget ihn zuerst vor jenem,
+{5} ergreifet diese Zahl (ψῆφος): 7856
+mit eurer Hand.
+¶Wenn ihr ihn anrufen (ὀνομά-
+ζειν) wollt, so saget diesen zuerst;
+darnach wendet euch zu den vier
+{10} Ecken des Schatzes (θησαυρός), in
+welchem ihr seid, besiegelt (σφραγί-
+ζειν) euch mit diesem Siegel (σφρα-
+γίς) und saget seinen Namen, indem
+diese Zahl (ψῆφος) sich in eurer
+{15} Hand befindet. Darnach saget auch
+diesen Namen nur einmal, indem ihr
+ihn anrufet (ὀνομάζειν) und euch zu den vier Ecken des Schatzes
+(θησαυρός), in welchem ihr seid, wendet. Wenn ihr ihn angerufen
+(ὀνομάζειν) habt, so saget: ›Mögen die Wächter (φύλακες) der sechzig
+{20} Schätze (θησαυροί) innerhalb in unendlicher Weise und ausserhalb
+und alle Ordnungen (τάξεις) der ........ Schätze (θησαυροί)
+und die Vorhänge (καταπετάσματα) der ....... Schätze (θησαυροί)
+und die Örter (τόποι) der Strassen ihrer gesamten Vaterschaft sich
+zurückziehen, — denn ich habe den grossen Namen, den der Gott aller
+{25} Örter (τόποι) aller Schätze (θησαυροί) uns gesagt hat, angerufen
+(ὀνομάζειν), — bis ich zu dem Orte (τόπος) des wahren (ἀλήθεια)
+Gottes gelange.‹
+¶In dem Augenblick, wo ihr diesen Namen und diese Worte und
+dieses Mysterium (μυστήριον) sagen und euch zu den vier Ecken des
+{30} Schatzes (θησαυρός) wenden werdet, oder (ἤ) wenn ihr in dem Orte
+(τόπος) sein werdet, in dem ihr seid, so werden die Wächter (φύλακες)
+der Thore (πύλαι) und die Ordnungen (τάξεις) der Schätze (θησαυροί)
+{ms 92} und ihre Vorhänge (καταπετάσματα), | die vor diesen Vätern gezogen
+sind, alle von innen bis aussen von ihnen allen, vom ersten bis zum
+{35} letzten von ihnen allen sich zurückziehen; sie werden sich in ihre eigene
+Gestalt zurückziehen, bis ihr in die Örter (τόποι) aller Schätze (θησαυροί)
+hinübersetzt und bis zum Orte (τόπος) des wahren (ἀλήθεια) Gottes,
+der ausserhalb der Örter (τόποι) meines Vaters ist, gelangt.
+@app <b>21</b> An dieser und der folgenden Stelle stehen mir unbekannte Abkürzungs-
+@app zeichen.
+
+@page 297
+¶Siehe ich habe euch den Namen gesagt, von dem ich zuvor zu
+euch gesagt habe, dass ich ihn euch sagen werde, bis dass alle Örter
+(τόποι) der Schätze (θησαυροί) sich zurückziehen, und ihr bis zum Ort
+(τόπος) des wahren (ἀλήθεια) Gottes, der ausserhalb der Örter (τόποι)
+{5} meines Vaters ist, gelangt.
+¶Siehe nun habe ich ihn euch gesagt, haltet an euch und saget ihn
+nicht beständig, damit nicht alle Örter (τόποι) wegen seiner Grösse,
+die sich in ihm befindet, beunruhigt werden. Siehe nun habe ich
+ihn euch, den Zwölfen, die ihr mich alle umgebet, gesagt und das
+{10} Siegel (σφραγίς) und die Zahl (ψῆφος). Siehe nun habe ich euch den
+Namen, nach dem ihr mich gefragt habt, gesagt, damit ihr ihn in euer
+Herz leget.«
+¶<sc>Cap.</sc> 41. Als er aber (δέ) ihn zu ihnen gesagt hatte, sprach er zu
+ihnen, indem er in dem Schatze (θησαυρός) der ›Innern‹ stand: »Folget
+{15} mir.« Sie aber (δέ) folgten ihm. Er ging in die Schätze (θησαυροί) hinein
+und kam zu dem siebenten Schatz (θησαυρός) innerhalb und blieb an
+jenem Orte (τόπος) stehen.
+¶Er aber (δέ) sprach zu ihnen, den Zwölfen: »Umgebet mich alle«.
+Sie aber (δέ) umgaben ihn alle. Er sprach zu ihnen: »Antwortet mir
+{20} und preiset mit mir, auf dass ich meinen Vater wegen der Emanation
+aller Schätze (θησαυροί) preise.« Er aber (δέ) begann (ἄρχεσθαι) einen
+{ms 93} Lobgesang anzustimmen (ὑμνεύειν), indem er | seinen Vater pries und
+also sprach:
+¶»Ich preise Dich, d. h. den mit dem grossen
+{25} Namen des Vaters, dessen Zeichen von diesem Typus
+@fig 1155 1425 1395 1555 | two small cursive signs, a "2" with slashes through it and a "2" with a double slash after it
+(τύπος) sind:
+¶Denn Du hast Dich in Dich ganz in Wahrheit (ἀλήθεια) zurück-
+gezogen, bis Du den Ort dieser kleinen Idee losliessest, indem Du sie
+nicht an Dich zogest, denn was nun ist Dein Wille, o unnahbarer Gott?«
+{30} ¶Da (τότε) liess er seine Jünger (μαθηταί) antworten: Amen, Amen,
+Amen (ἀμήν, ἀμήν, ἀμήν) dreimal.
+¶Er sprach von neuem zu ihnen: »Wiederholet nach mir: Amen
+(ἀμήν) bei (κατά) jedem Lobpreis«.
+¶Wiederum (πάλιν) sprach er: »Ich preise (ὑμνεύειν) Dich, o (ὦ)
+{35} Gott, mein Vater, denn Du hast den Ort dieser kleinen Idee in Dir
+aufstrahlen lassen, denn was nun, o (ὦ) unnahbarer Gott?«
+@app <b>29</b> Die Partikel ⲟⲩ ϭⲉ »was ferner« resp. »was nun« | <b>36</b> Der Satz muss
+@app vollständig also lauten: Denn was nun ist Dein Wille, dass alles dies entstehe,
+@app o unnahbarer Gott?
+
+@page 298
+¶Da (τότε) sprachen sie: (Amen, Amen, Amen) dreimal.
+¶Da (τότε) sprach er: »Ich preise (ὑμνεύειν) Dich, o (ὦ) unnahbarer
+Gott, denn Du strahltest in Dir selber auf, indem Dein Wille war, dass
+er aufstrahlte, denn was nun, o (ὦ) unnahbarer Gott?«
+{5} ¶Sie sprachen wiederum: (Amen, Amen, Amen) dreimal.
+¶Ich preise (ὑμνεύειν) Dich, o (ὦ) unnahbarer Gott, denn auf Deinen
+eigenen Wunsch strahlte ich in Dir auf, indem ich eine einzige Ema-
+nation (προβολή) war, und entband mich aus Dir, denn was nun ist
+Dein Wille, dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+{10} ¶Da (τότε) antworteten sie: (Amen, Amen, Amen) dreimal, o (ὦ)
+unnahbarer Gott.
+{ms 94} ¶| Ich preise (ὑμνεύειν) Dich, o (ὦ) (unnahbarer Gott), denn du hast
+mich emaniert (προβάλλειν), indem ich eine einzige Emanation (προ-
+βολή) war, denn was nun ist Dein Wille, dass alles dies entstehe, o (ὦ)
+(unnahbarer Gott)?
+{15} ¶Da (τότε) antworteten sie: Amen, Amen, Amen (ἀμήν, ἀμήν, ἀμήν)
+dreimal, o (ὦ) (unnahbarer Gott).
+¶Ich preise (ὑμνεύειν) Dich, denn Du hast mich vor Dir aufgestellt,
+indem ich Dein ganzes Ebenbild und Dein ganzes Abbild (εἰκών) war,
+und warst mit mir zufrieden, denn was nun ist Dein Wille, dass alles
+{20} dies entstehe, o (ὦ) (unnahbarer Gott)?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen) dreimal, o (ὦ)
+(unnahbarer Gott).
+¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott, denn Du strahltest
+in Dir selber als diese kleine Idee auf. Du hast die zweite Ema-
+{25} nation (προβολή) emaniert (προβάλλειν) und sie zu Örtern (τόποι)
+ausgebreitet, die Dich umgeben, denn was nun ist Dein Wille, dass
+alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o un-
+nahbarer Gott.
+{30} ¶Ich preise (ὑμνεύειν) Dich, o (ὦ) (unnahbarer Gott), denn Du
+strahltest in Dir selber auf. Du hast die dritte Emanation (προβολή)
+emaniert (προβάλλειν), d. h. diese, welche Du entstehen liessest, indem
+Du Dich zu all diesen Örtern (τόποι) ausbreitetest, denn was nun, o (ὦ)
+unnahbarer Gott), ist ferner Dein Wille, dass alles dies entstehe?
+{35} ¶Da (τότε) sprachen sie: (Amen, Amen, Amen) dreimal, o (ὦ) (un-
+nahbarer Gott).
+@app <b>1</b> Hier steht wiederum das Abkürzungszeichen, daher hier und im Folgenden
+@app die runde Klammer.
+
+@page 299
+¶Ich preise (ὑμνεύειν) Dich, ⟨o unnahbarer Gott, denn Du strahltest
+{ms 95} in Dir⟩ selber ⟨auf⟩. Du hast | auch diese Emanation (προβολή)
+emaniert (προβάλλειν) und hast sie über alle Örter (τόποι) gesetzt
+(καθιστάναι), denn was nun, o (ὦ) (unnahbarer Gott)?
+{5} ¶Da (τότε) sprachen sie: (Amen, Amen, Amen) dreimal, o (ὦ) (un-
+nahbarer Gott).
+¶Ich preise (ὑμνεύειν) Dich, denn Du strahltest in Dir selber auf.
+Du hast Namen emaniert (προβάλλειν) und hast ihnen den Namen
+›Schatz‹ (θησαυρός) gegeben, denn was nun, o (ὦ) (unnahbarer Gott)?
+{10} ¶Sie sprachen: (Amen, Amen, Amen dreimal), o (ὦ) (unnahbarer
+Gott).
+¶Ich preise (ὑμνεύειν) Dich, denn Du strahltest in Dir selber auf.
+Du hast Örter (τόποι) emaniert (προβάλλειν) und hast sie in allen
+Schätzen (θησαυροί) entstehen lassen, denn was nun ist Dein Wille,
+{15} dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen) dreimal, o (ὦ)
+(unnahbarer Gott).
+¶Ich preise (ὑμνεύειν) Dich, o (ὦ) (unnahbarer Gott), denn Du
+strahltest in Dir selber auf. Du hast eine Kraft (δύναμις) emaniert
+{20} (προβάλλειν), sie bewegte diese Häupter, damit Du jedem von ihnen
+den Namen ›wahrer (ἀλήθεια) Gott‹ gebest, denn was nun ist Dein
+Wille, dass alles dies entstehe, ⟨o unnahbarer Gott⟩?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen) dreimal, o (ὦ)
+(unnahbarer Gott).
+{25} ¶Ich preise (ὑμνεύειν) Dich, Du (unnahbarer Gott), denn Du
+strahltest in Dir selber auf. Du hast eine Kraft (δύναμις) emaniert
+(προβάλλειν), sie bewegte den wahren (ἀλήθεια) Gott, auch die übrigen
+Emanationen (προβολαί), die über den Schätzen (θησαυροί) sind, zu be-
+wegen, dass sie andere Emanationen (προβολαί) emanieren (προβάλλειν),
+{30} und Du sie alle als Ordnungen (τάξεις) in den Schätzen (θησαυροί) auf-
+stelltest, denn was nun ist Dein Wille, dass alles dies entstehe, o (ὦ)
+(unnahbarer Gott)?
+{ms 96} ¶| Da (τότε) antworteten sie: (Amen, Amen, Amen) dreimal, o (ὦ)
+(unnahbarer Gott).
+{35} ¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott, denn Du strahltest
+in Dir selber auf. Du hast eine Emanation (προβολή) emaniert (προβάλ-
+λειν), damit sie Wächter (φύλακες) entprechend (κατά) den Schätzen
+(θησαυροί) hervorbringe vom ersten bis zum letzten von ihnen allen,
+
+@page 300
+denn was nun ist Dein Wille, dass alles dies entstehe, o (ὦ) (unnah-
+barer Gott)?
+¶Sie antworteten: (Amen, Amen, Amen dreimal), o (ὦ) (unnah-
+barer Gott).
+{5} ¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott, denn Du strahltest
+in Dir selber auf. Du hast eine Emanation (προβολή) emaniert (προβάλ-
+λειν) und hast sie sechzig Emanationen (προβολαί) hervorbringen lassen,
+d. h. diese Vaterschaften, und hast eine jede als Gott(?) entsprechend (κατά)
+den Schätzen (θησαυροί) eingesetzt (καθιστάναι), vom ersten bis zum
+{10} letzten von ihnen allen, d. h. die, welche Du den Namen Ordnungen
+(τάξεις) der fünf Bäume gegeben hast, denn was nun ist Dein Wille,
+dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o (ὦ)
+(unnahbarer Gott).
+{15} ¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott, denn Du strahltest
+in Dir selber auf. Du hast eine grosse Kraft emaniert (προβάλλειν) und
+sie bewegt, Siegel (σφραγῖδες) hervorzubringen, denn was nun ist Dein
+Wille, dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o (ὦ)
+{20} (unnahbarer Gott).
+¶Ich preise (ὑμνεύειν) Dich, Du (unnahbarer Gott), denn Du strahltest
+in Dir selber auf. Du hast für uns diesen grossen Namen, welchen Du
+{ms 97} uns gegeben, hervorgebracht, d. h. den, welchen Du | gesagt hast, damit
+alle Örter (τόποι) sich zurückziehen, denn was nun, o (ὦ) (unnah-
+{25} barer Gott)?
+¶Sie antworteten: (Amen, Amen, Amen) dreimal, o (ὦ) (unnah-
+barer Gott).
+¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott, denn Du strahltest
+in Dir selber auf. Du hast ein Mysterium (μυστήριον) aus Dir emaniert
+{30} (προβάλλειν), denn was nun ist dein Wille, dass alles dies entstehe,
+o (ὦ) unnahbarer Gott?
+¶Sie antworteten: (Amen, Amen, Amen dreimal), o (ὦ) (unnahbarer
+Gott).
+¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott, denn Du strahltest
+{35} in Dir selber auf. Du hast ein Lichtbild (-εἰκών) emaniert (προβάλλειν)
+@app <b>8</b> Im Ms. ist diese Stelle nicht mehr sichtbar, die Abschrift ist unzu-
+@app verlässig.
+
+@page 301
+und es aufgestellt, indem es Dich selbst umgiebt, denn was nun ist Dein
+Wille, dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o (ὦ)
+(unnahbarer Gott).
+{5} ¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott in anderen Örtern
+(τόποι), Du bist unnahbar in ihnen in diesen Örtern (τόποι) dieser
+grossen κατὰ μυστήριον λόγοι. Deine Grösse hast Du in sie ge-
+legt, indem wiederum Dein Wille ist, dass man Dir in ihnen naht, denn
+was nun ist Dein Wille, dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+{10} ¶Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o (ὦ)
+(unnahbarer Gott).
+¶Ich preise (ὑμνεύειν) Dich, o (ὦ) Du unnahbarer Gott, denn Du
+strahltest in Dir selber auf. Du hast eine Emanation (προβολή) von
+Anfang an emaniert (προβάλλειν), indem Du alle Örter (τόποι) aus-
+{15} breiten wolltest. Du nanntest sie (sc. die Emanation) ›Jeû‹, damit die
+in allen Örtern (τόποι) Befindlichen ›Jeû‹ genannt werden, auf dass
+sie zu Königen über sie alle gemacht werden, denn was nun ist Dein
+Wille, dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+{ms 98} ¶| Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o (ὦ)
+{20} (unnahbarer Gott).
+¶Ich preise (ὑμνεύειν) Dich, Du unnahbarer Gott, denn Du strahltest
+in Dir selber auf. Du hast Dein eigenes Mysterium (μυστήριον) emaniert
+(προβάλλειν), der Du ein unnahbarer Gott in den λόγοι bist; du bist
+ein Unnahbarer in ihnen in diesem grossen κατὰ μυστήριον λόγος des
+{25} Jeû, des Vaters aller Jeû's, welches Du selber bist, denn was nun ist
+Dein eigener Wille, dass man Dir in ihnen naht, o (unnahbarer Gott),
+welchem man in diesem grossen κατὰ μυστήριον λόγος des Jeû, des
+Grössten aller Väter, genaht ist, o (ὦ) (unnahbarer Gott).
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o (ὦ)
+{30} (unnahbarer Gott).
+¶(Ich preise Dich, Du unnahbarer Gott), denn Du strahltest in
+Dir selber auf. Du hast Dich in Dich ganz in Dein ganzes Abbild
+und Deine ganze Idee zurückgezogen und eine kleine Idee zurück-
+gelassen, damit Du Deine grossen Reichtümer und Deine ganze Grösse
+{35} und Deine grossen Mysterien (μυστήρια) offenbartest, denn was nun ist
+Dein Wille, dass alles dies entstehe, o (ὦ) (unnahbarer Gott)?
+¶Da (τότε) antworteten sie: (Amen, Amen, Amen dreimal), o (ὦ)
+(unnahbarer Gott).
+
+@page 302
+¶Ich preise (ὑμνεύειν) Dich, Du von Anfang an existierender Vater,
+der die Wurzel aller dieser Grösse dieser kleinen Idee emaniert (προ-
+βάλλειν) hat, denn was nun ist Dein Wille, dass alles dies entstehe,
+o (ὦ) (unnahbarer Gott)?
+{5} ¶Da (τότε) antworteten sie: ⟨Du bist⟩ der unnahbare ⟨Gott⟩, Amen,
+Amen, Amen (ἀμήν, ἀμήν, ἀμήν) dreimal, (o unnahbarer Gott).
+@fig 455 755 1240 1090 | rectangular title frame made of rows of ">" signs above and below and columns of "^" signs at the sides
+
+@page 303
+# (Das Buch vom grossen κατὰ μυστήριον λόγος).
+@rule
+# [Das zweite Buch des Jeû.]
+{ms 99} ¶<sc>Cap.</sc> 42. Es sprach Jesus zu seinen Jüngern (μαθηταί), die um ihn
+versammelt waren, zu den Zwölfen und den Jüngerinnen (μαθήτριαι):
+{5} »Umgebet mich, meine zwölf Jünger (μαθηταί) und Jüngerinnen
+(μαθήτριαι), damit ich euch die grossen Mysterien (μυστήρια) des
+Lichtschatzes (-θησαυρός) verkündige, die niemand an dem unsicht-
+baren (ἀόρατος) Gotte kennt. Weder (οὔτε) können sie die Aeonen
+(αἰῶνες) des unsichtbaren (ἀόρατος) Gottes, wenn ihr sie vollzieht,
+{10} ertragen, weil sie die grossen Mysterien (μυστήρια) des Schatzes
+(θησαυρός) des Inneren der Inneren sind. Und es können sie auch
+nicht die Aeonen (αἰῶνες) der Archonten (ἄρχοντες), wenn ihr sie voll-
+zieht, ertragen, noch (οὔτε) können sie dieselben erfassen, sondern
+(ἀλλά) es kommen die παραλήμπται des Lichtschatzes (-θησαυρός)
+{15} und führen die Seele (ψυχή) aus dem Körper (σῶμα), bis sie alle
+Aeonen (αἰῶνες) und die Örter (τόποι) des unsichtbaren (ἀόρατος)
+Gottes durchwandern, und führen sie in den Lichtschatz (-θησαυρός).
+Und alle Sünden, die sie wissentlich, und die sie unwissentlich be-
+gangen haben, löschen sie sämtlich aus und machen sie zu reinem
+{20} (εἰλικρινής) Lichte. Und die Seele (ψυχή) springt beständig von Ort
+zu Ort (κατὰ τόπον), bis sie zu dem Lichtschatze (-θησαυρός) gelangt.
+Und sie wandert hinein in das Innere der Wächter (φύλακες) des
+Lichtschatzes (-θησαυρός), und sie wandern hinein in das Innere der
+drei Amen (ἀμήν), und sie wandern hinein in das Innere der Zwillinge,
+{ms 100} und sie wandern hinein | in das Innere der Dreimalgewaltigen (τριδύνα-
+μοι), und sie wandern hinein in das Innere der Ordnungen (τάξεις) der
+fünf Bäume, und sie wandern hinein in das Innere der sieben Stimmen
+(φωναί), und sie befinden sich in dem Orte (τόπος), der innerhalb von
+ihnen ist, d. h. in dem Orte (τόπος) der Unfassbaren (ἀχώρητοι) des
+@app <b>25</b> St. Singul. steht der Plural.
+
+@page 304
+Lichtschatzes (-θησαυρός). Und es geben ihnen auch alle diese Ordnungen
+(τάξεις) ihre Siegel (σφραγῖδες) und ⟨ihre⟩ Mysterien (μυστήρια), weil
+sie, bevor sie aus dem Körper (σῶμα) gekommen waren, Mysterien
+(μυστήρια) empfangen haben.«
+{5} ¶<sc>Cap.</sc> 43. Als er aber (δέ) dieses gesagt hatte, sprach er zu ihnen
+von neuem: »Diese Mysterien (μυστήρια), die ich euch geben werde,
+bewahret und gebet sie keinem Menschen, sie seien denn (εἰ μήτι) ihrer
+würdig. Nicht gebet sie Vater noch (οὐδέ) Mutter, noch (οὐδέ) Bruder,
+noch (οὐδέ) Schwester, noch (οὐδέ) Verwandten (συγγενής), nicht (οὐδέ) für
+{10} Speise noch (οὐδέ) Trank, nicht (οὐδέ) für eine Weibsperson, nicht (οὐδέ)
+für Gold noch (οὐδέ) Silber, noch (οὐδέ) überhaupt für irgend etwas dieser
+Welt (κόσμος). Bewahret sie und gebet sie überhaupt niemandem um
+der Güter dieser ganzen Welt (κόσμος) willen. Gebet sie keinem Weibe
+oder (ἤ) irgend einem Menschen, der in irgend einem Glauben (πίστις)
+{15} an diese 72 Archonten (ἄρχοντες) steht, oder (ἤ) die ihnen dienen, noch
+(οὐδέ) gebet sie denen, die der achten Kraft (δύναμις) des grossen
+Archonten (ἄρχων) dienen, d. h. denen, welche das Blut von der
+Menstruation ihrer Unreinigkeit (ἀκαθαρσία) und den Samen der
+Männer verzehren, indem sie sagen: ›Wir haben die wahre (ἀλήθεια)
+{20} Erkenntnis erkannt und beten zum wahren (ἀλήθεια) Gott.‹ Ihr Gott
+aber ist schlecht (πονηρός). Höret nun jetzt, damit ich euch seine
+Stellung (Beschaffenheit) verkündige. Er ist die dritte Kraft (δύναμις)
+des grossen Archonten (ἄρχων), dies ist aber sein Name: Taricheas,
+{ms 101} Sohn des Sabaoth, des Adamas; | er ist der Feind des Himmelreiches,
+{25} und sein Gesicht ist das eines Wildschweines, seine Zähne stehen ausser-
+halb seines Mundes und ein anderes Gesicht, das eines Löwen, befindet
+sich rückwärts.
+¶Haltet nun an euch, nicht gebet (sie) irgend einem, der in
+jenem Glauben (πίστις) steht, noch (οὐδέ) saget ihnen den Ort
+{30} (τόπος) des Lichtes und das, was in ihm ist, denn er ist der Licht-
+schatz (-θησαυρός) und das, was in ihm ist, und er ist es, den der un-
+nahbare Gott emaniert (προβάλλειν) hat. Nicht saget ihnen diese
+Mysterien (μυστήρια) des Lichtschatzes (-θησαυρός), ausser (εἰ μήτι)
+denen, welche ihrer würdig sein werden, welche die ganze Welt
+{35} (κόσμος) und all ihre Dinge und ihre Götter und ihre Gottheiten hinter
+sich gelassen haben und keinen andern Glauben (πίστις) besitzen,
+ausser (εἰ μήτι) den Glauben (πίστις) an das Licht nach (κατά) Weise
+der Kinder des Lichtes, indem sie aufeinander hören und sich einander
+wie (ὡς) Kinder des Lichtes unterordnen (ὑποτάσσειν). Jetzt nun siehe
+@ref <b>17</b> Vgl. Pistis Sophia o. S. 251, Z. 15. — <b>38. 39</b> Vgl. Ephes. 5, 8.
+
+@page 305
+habe ich mit euch inbetreff der Mysterien (μυστήρια) geredet: ›Bewahret sie
+und gebet sie keinem Menschen, ausser (εἰ μήτι) denen, die ihrer würdig sind.
+¶Jetzt nun, da (ἐπειδή) ihr eure Väter und eure Mütter und
+eure Brüder und die ganze Welt (κόσμος) verlassen habt und mir
+{5} gefolgt seid und alle Befehle (ἐντολαί), die ich euch aufgetragen,
+vollführt habt, jetzt nun höret mich, auf dass ich euch die Mysterien
+(μυστήρια) sage. Wahrlich, wahrlich (ἀμήν, ἀμήν) ich sage euch: ›Ich
+werde euch das Mysterium (μυστήριον) der zwölf göttlichen Äonen
+(αἰῶνες) geben und ihrer παραλήμπτορες und die Art ihrer Anrufung
+{10} (ἐπικαλεῖσθαι), um in ihre Örter (τόποι) zu gelangen; und ich werde
+{ms 102} euch | geben das Mysterium (μυστήριον) des unsichtbaren (ἀόρατος) Gottes
+und der παραλήμπται jenes Ortes (τόπος) und die Art (ihrer Anrufung),
+um in ihre Örter (τόποι) zu gelangen. Und darnach werde ich euch lehren
+das Mysterium (μυστήριον) derer von der Mitte (μέσος) und der παρα-
+{15} λήμπται und die Art (ihrer Anrufung, um in ihre Örter zu gelangen);
+und ich werde euch geben das Mysterium (μυστήριον) derer von der
+Rechten und ihrer παραλήμπται und die Art (ihrer Anrufung, um
+in ihre Örter zu gelangen).
+¶Aber (ἀλλά) vor alledem werde ich euch die drei Taufen (βαπτίσ-
+{20} ματα) geben: die Wassertaufe (-βάπτισμα) und die Feuertaufe (-βάπτισμα)
+und die Taufe (βάπτισμα) des heiligen Geistes (πνεῦμα). Und ich werde
+euch das Mysterium (μυστήριον) geben, die Bosheit (κακία) der Archonten
+(ἄρχοντες) in euch zu beseitigen, und darnach werde ich euch das Myste-
+rium (μυστήριον) der geistigen Salbung (χρῖσμα πνευματικόν) geben. Und
+{25} vor allen Dingen befehlet demjenigen, welchem ihr diese Mysterien (μυστή-
+ρια) geben werdet, nicht falsch zu schwören noch (οὐδέ) überhaupt zu
+schwören, nicht (οὐδέ) zu huren (πορνεύειν), nicht (οὐδέ) zu ehebrechen,
+nicht (οὐδέ) zu stehlen, nicht (οὐδέ) irgend etwas zu begehren (ἐπιθυμεῖν),
+nicht (οὐδέ) Silber noch (οὐδέ) Gold zu lieben, nicht (οὐδέ) den Namen der
+{30} Archonten (ἄρχοντες) noch (οὐδέ) den Namen ihrer Engel (ἄγγελοι) um
+irgend eine Sache anzurufen (ὀνομάζειν), nicht (οὐδέ) zu rauben, nicht (οὐδέ)
+zu fluchen, nicht (οὐδέ) fälschlich zu verleumden noch (οὐδέ) zu beschul-
+digen (καταλαλεῖν), sondern (ἀλλά) ihr Ja sei Ja und ihr Nein Nein, mit
+einem Wort (ἀπαξαπλῶς) sie sollen die guten Gebote (ἐντολαί) vollführen.«
+{ms 103} ¶<sc>Cap.</sc> 44. Es geschah nun, dass, nachdem Jesus diese Worte | zu
+seinen Jüngern (μαθηταί) gesagt hatte, dieselben sehr betrübt (λυπεῖ-
+σθαι) wurden, und schreiend und weinend Jesus zu Füssen fielen und
+@ref <b>3</b> Vgl. Matth. 19, 27. 29. Mark. 10, 28sq. Luk. 14, 28sq. — <b>33</b> Vgl. Matth.
+@ref 5, 37. Jak. 5, 12.
+@app <b>12</b> Hier u. im Folgenden Abkürzungszeichen.
+
+@page 306
+sprachen: »O Herr, weshalb hast Du nicht zu uns gesagt: Ich werde
+euch die Mysterien (μυστήρια) des Lichtschatzes (-θησαυρός) geben?«
+¶Das Herz Jesu war aber (δέ) betrübt über seine Jünger (μαθηταί), weil
+sie ihre Eltern und ihre Brüder und ihre Frauen und ihre Kinder und alle
+{5} Güter (βίος) dieser Welt (κόσμος) verlassen hatten und ihm zwölf Jahre ge-
+folgt waren und alle Gebote (ἐντολαί), die er ihnen befohlen, befolgt hatten.
+¶Er antwortete und sprach zu seinen Jüngern (μαθηταί): »Wahr-
+lich (ἀμήν) ich sage euch: Ich werde euch die Mysterien (μυστήρια)
+der neun Wächter (φύλακες) der drei Thore (πύλαι) des Lichtschatzes
+{10} (-θησαυρός) und die Art (ihrer Anrufung, um in ihre Örter zu gelangen),
+geben; und ich werde euch ferner die Mysterien (μυστήρια) des ›Kindes
+des Kindes‹ geben und die Art (ihrer Anrufung, um in ihre Örter zu
+gelangen). Und darnach werde ich euch ferner das Mysterium (μυστή-
+ριον) der drei Amen (ἀμήν) geben und die Art (ihrer Anrufung, um
+{15} in ihre Örter zu gelangen); und ich werde euch ferner das Mysterium
+(μυστήριον) der fünf ⟨Bäume⟩ des Lichtschatzes (-θησαυρός) geben und
+die Art (ihrer Anrufung, um in ihre Örter zu gelangen); und darnach
+werde ich euch ferner das Mysterium (μυστήριον) der sieben Stimmen
+(φωναί) und den Willen (θέλημα) der 49 Kräfte (δυνάμεις) geben; und
+{20} ferner werde ich euch das Mysterium (μυστήριον) des grossen Namens
+aller Namen geben, d. h. des grossen Lichtes, das den Lichtschatz
+(-θησαυρός) umgiebt, und die Art (ihrer Anrufung), um in das Innere
+der sieben Stimmen (φωναί) zu gelangen.
+¶Und wahrlich (ἀμήν) ich sage euch und befehle euch, dass ihr
+{25} das Mysterium (μυστήριον) der fünf Bäume und das Mysterium (μυστή-
+ριον) der sieben Stimmen (φωναί) und das Mysterium (μυστήριον) des
+grossen Namens, d. h. des grossen Lichtes, das den Lichtschatz
+(-θησαυρός) umgiebt, vollzieht. Denn (γάρ) der, welcher diese voll-
+ziehen wird, bedarf (-χρεία) keiner weiteren Mysterien (μυστήρια) des
+{30} Lichtreiches, ausgenommen (εἰ μήτι) des Mysteriums (μυστήριον) der
+{ms 104} Sündenvergebung. | Denn (γάρ) jeder Mensch, der an das Lichtreich
+glaubt (πιστεύειν), muss das Mysterium (μυστήριον) der Sünden-
+vergebung nur einmal vollziehen. Denn (γάρ) jedem Menschen, der
+das Mysterium (μυστήριον) der Sündenvergebung vollziehen wird,
+{35} werden alle Sünden, die er wissentlich, und die er unwissentlich begangen
+hat seit seiner Kindheit bis (ἕως) zum heutigen Tage, und die er seit
+der Erschaffung (καταβολή) der Welt (κόσμος) bis (ἕως) zum heutigen
+Tage begangen, alle ausgetilgt werden, und er wird zu einem reinen
+(εἰλικρινής) Licht gemacht und in das Licht der Lichter aufgenommen
+{40} werden. Und ich sage euch, dass sie, seit sie auf der Erde sind, bereits
+@ref <b>4</b> Vgl. Matth. 19, 27. 29. Mark. 10, 28sq. Luk. 18, 28sq.
+
+@page 307
+das Reich Gottes ererbt haben (κληρονομεῖν); sie haben Anteil (μερίς) an
+dem Lichtschatze (-θησαυρός) und sind unsterbliche (ἀθάνατοι) Götter.
+Und wenn diejenigen, die diese Mysterien (μυστήρια) und das Mysterium
+(μυστήριον) der Sündenvergebung empfangen haben, aus dem Körper
+{5} (σῶμα) kommen, so ziehen sich alle Aeonen (αἰῶνες) nach einander
+zurück und fliehen nach Westen nach links wegen der Seele (ψυχή),
+die das Mysterium (μυστήριον) der Sündenvergebung empfangen hat,
+bis sie (sc. die Seelen) zu den Thoren (πύλαι) des Lichtschatzes (-θησαυρός)
+gelangen und die Wächter (φύλακες) der Thore (πύλαι) ihnen öffnen.
+{10} ¶Wenn sie zu den Ordnungen (τάξεις) des Schatzes (θησαυρός) ge-
+langen, so besiegeln (σφραγίζειν) auch die Ordnungen (τάξεις) sie mit
+ihrem Siegel (σφραγίς) und geben ihnen den grossen Namen ihres
+Mysteriums (μυστήριον), und sie wandern in ihr Inneres hinein.
+¶Wenn sie zu der Ordnung (τάξις) der fünf Bäume des Licht-
+{15} schatzes (-θησαυρός) gelangen, so geben sie ihnen den grossen Namen
+und besiegeln (σφραγίζειν) sie mit ihrem Siegel (σφραγίς) und geben
+ihnen ihr Mysterium (μυστήριον), bis sie in das Innere der sieben
+Stimmen (φωναί) wandern.
+¶Wenn sie zu jener Ordnung (τάξις) gelangen, so geben sie ihnen
+{20} den grossen Namen und besiegeln (σφραγίζειν) sie mit ihrem Siegel
+(σφραγίς) und geben ihnen ihr Mysterium (μυστήριον), bis sie in das
+Innere der Ordnungen (τάξεις) der Vaterlosen (ἀπάτορες) bis zu (ἕως) der
+Ordnung (τάξις) der Örter (τόποι) ihres Erbteils (κληρονομία) wan-
+{ms 105} dern. | Es geben ihnen jene Ordnungen (τάξεις) den grossen Namen
+{25} und besiegeln (σφραγίζειν) sie mit ihrem Siegel (σφραγίς) und geben
+ihnen ihr Mysterium (μυστήριον), und sie wandern in das Innere hinein
+bis zu der Ordnung (τάξις) der τριπνεύματοι. Und sie geben ihnen
+den grossen Namen und ihr Mysterium (μυστήριον) und besiegeln
+(σφραγίζειν) sie mit ihrem Siegel (σφραγίς), bis sie zu dem Orte (τόπος)
+{30} des Jeû gelangen, der zu dem Schatz (θησαυρός) der Äusseren gehört,
+der über den ganzen Schatz (θησαυρός) erhaben ist.
+¶Wenn sie aber (δέ) zu jenem Orte (τόπος) gelangen, so giebt er
+ihnen den grossen Namen und sein Mysterium (μυστήριον) und be-
+siegelt (σφραγίζειν) sie mit seinem Siegel (σφραγίς), bis sie in sein
+{35} Inneres zu dem Schatze (θησαυρός) der Innern, zu den Örtern (τόποι)
+des Innern der Innern, d. h. zu dem Schweigen (σιγαί) und der Ruhe
+gelangen und sich in jenen Örtern (τόποι) zur Ruhe begeben, weil sie
+das Mysterium (μυστήριον) der Sündenvergebung empfangen haben.
+Und ich werde euch alle Mysterien (μυστήρια) geben, damit ich euch in
+{40} allen Mysterien (μυστήρια) des Lichtreiches vollende, und ihr ›Kinder der
+Fülle (πλήρωμα), vollendet in allen Mysterien (μυστήρια)‹ genannt werdet.«
+
+@page 308
+¶<sc>Cap.</sc> 45. Es geschah ferner nach diesen Worten, dass Jesus seine Jünger
+(μαθηταί) herbeirief und zu ihnen sprach: »Kommet alle und empfanget
+die drei Taufen (βαπτίσματα), bevor ich euch das Mysterium (μυστήριον)
+der Archonten (ἄρχοντες) sage.« Es kamen nun alle Jünger (μαθηταί)
+{5} und Jüngerinnen (μαθήτριαι) und umgaben Jesus alle zugleich. Jesus
+sprach nun zu ihnen: »Gehet hinauf nach Galiläa (Γαλιλαία) und findet
+{ms 106} einen Mann | oder (ἤ) eine Frau, in denen der grösste Teil an Bos-
+heit (κακία) gestorben ist, — wenn es ein Mann ist, der keinen Bei-
+schlaf (συνουσία) ausübt, oder (ἤ) wenn es eine Frau ist, die mit der
+{10} Weise (κοινωνία) der Frauen aufgehört hat und keinen Beischlaf
+(συνουσία) ausübt — und empfanget zwei Krüge (ἀγγεῖα) Weins aus
+den Händen solcher und bringet sie mir zu diesem Ort (τόπος) und
+holt mir Weinzweige herbei.«
+¶Die Jünger (μαθηταί) brachten aber (δέ) die beiden Krüge (ἀγγεῖα)
+{15} Weins und die Weinzweige herbei. Jesus legte aber (δέ) ein Opfer
+(θυσία) auf, stellte einen Weinkrug (-ἀγγεῖον) zur Linken des Opfers
+(θυσία) und den andern Weinkrug (-ἀγγεῖον) zur Rechten des Opfers
+(θυσία) und legte Wachholderbeeren (ἀρκευθίς) und Kasdalanthos
+(κασδάλανθος) und Narden (ναρδόσταχυς) auf; er liess alle Jünger
+{20} (μαθηταί) sich in leinene Kleider einhüllen, steckte Flohkraut (κυνοκέ-
+φαλον) in ihren Mund und legte die Zahl (ψῆφος) der sieben Stimmen
+(φωναί), nämlich 9879, in ihre beiden Hände und legte das Sonnen-
+kraut (ἡλίακον) in ihre beiden Hände und stellte seine Jünger (μαθηταί)
+vor das Opfer (θυσία). Jesus aber (δέ) stand bei dem Opfer (θυσία),
+{25} breitete an einem Orte (τόπος) leinene Gewänder aus und stellte einen
+Becher Weins darauf und Brote gemäss (κατά) der Anzahl der Jünger
+(μαθηταί), legte Olivenzweige (-κλάδοι) auf den Ort (τόπος) des Opfers
+@fig 245 1635 555 1895 | seal: a vertical stem with curved branches at several levels, each branch ending in a small cross-stroke
+(προσφορά) und bekränzte (στεφανοῦν) sie alle
+{ms 107} mit | Olivenzweigen (-κλάδοι). Und Jesus be-
+{30} siegelte (σφραγίζειν) seine Jünger (μαθηταί) mit
+diesem Siegel (σφραγίς):
+¶Seine Auslegung (ἑρμηνεία) ist diese: θηζωζαζ;
+sein Name ist: σαζαφαρας.
+¶Jesus wandte sich mit seinen Jüngern (μαθηταί) zu den vier Ecken
+{35} der Welt (κόσμος), befahl ihnen, dass ein jeder von ihnen seine Füsse
+dicht aneinander stelle (κολλᾶν), und sprach folgendes Gebet (εὐχή):
+ιωαζαζηθ αζαζη ασαζηθ, Amen, Amen, Amen (ἀμήν, ἀμήν, ἀμήν)
+ειαζει ειαζει [?]ηθ ζαηθ ζαηθ Amen, (Amen, Amen ἀμήν, ἀμήν, ἀμήν)
+αρβαζαζα βαωζαζζαζ ζαζζοως Amen, (Amen, Amen ἀμήν, ἀμήν,
+{40} ἀμήν) αζααχαζαραχα ζαραχα ζαρβαθω ζαρβαθωζ ζαραει ζαραει ζαραει
+αζαραχα χαρζα βαρχα θαζαθ θαζαθ θαζαθ Amen, (Amen, Amen ἀμήν,
+
+@page 309
+ἀμήν, ἀμήν). Erhöre mich, mein Vater, Du Vater aller Vaterschaft,
+Du unendliches (ἀπέραντος) Licht, welches sich im Lichtschatze (-θη-
+σαυρός) befindet. Mögen die fünfzehn Helfer (παραστάται) kommen,
+die den sieben Lichtjungfrauen (-παρθένοι), die der Lebenstaufe (-βάπ-
+{5} τισμα) vorgesetzt, dienstbar sind (διακονεῖν), deren unaussprechliche
+(ἄρρητοι) Namen diese sind: Astrapa, Tesphoiode, Ontonios, Sinetos,
+Lachon, Poditanios, Opakis, Phädros, Odontuchos, Diaktios, Knesion,
+{ms 108} Dromos, Euidetos(?), Polypaidos, Entropon. Mögen sie kommen | und
+meine Jünger (μαθηταί) mit dem Lebenswasser der sieben Lichtjung-
+{10} frauen (-παρθένοι) taufen (βαπτίζειν), ihre Sünden vergeben und ihre
+Missethaten (ἀνομίαι) reinigen (καθαρίζειν), dass sie zu dem Erbe
+(κλῆρος) des Lichtreiches gerechnet werden. Wenn Du nun mich erhört
+und Mitleid mit meinen Jüngern (μαθηταί) gehabt hast, und wenn sie
+ferner zu dem Erbe (κλῆρος) des Lichtreiches gezählt worden sind, und
+{15} wenn Du ihre Sünden vergeben und ihre Missethaten (ἀνομίαι) ausgetilgt
+hast, so möge ein Wunder geschehen und Zorokothora kommen und
+das Wasser der Lebenstaufe (-βάπτισμα) in einen von diesen Wein-
+krügen (-ἀγγεῖα) herausbringen.«
+¶Und in demselben Augenblick geschah das Wunder, das Jesus
+{20} gesagt hatte, und der Wein zur Rechten des Opfers (θυσία) wurde zu
+Wasser; und die Jünger (μαθηταί) traten zu Jesus, er taufte (βαπτίζειν)
+sie, gab ihnen von dem Opfer (προσφορά) und besiegelte (σφραγίζειν)
+sie mit diesem Siegel (σφραγίς):
+@fig 760 1355 985 1410 | seal: a short horizontal line with a small hook at the left end and a small circle at the right end
+¶Und die Jünger (μαθηταί) waren in sehr grosser Freude, dass ihre
+{25} Sünden vergeben, ihre Missethaten (ἀνομίαι) bedeckt und sie zu dem
+Erbe (κλῆρος) des Lichtreiches gerechnet waren, und dass sie mit dem
+Lebenswasser der sieben Lichtjungfrauen (-παρθένοι) getauft (βαπτίζειν)
+und das heilige Siegel (σφραγίς) empfangen hatten.
+¶<sc>Cap.</sc> 46. Es geschah ferner, dass Jesus in der Rede fortfuhr und zu
+{30} seinen Jüngern (μαθηταί) sprach: »Bringet mir Weinzweige, auf dass
+ihr die Feuertaufe (-βάπτισμα) empfanget.« Und die Jünger (μαθηταί)
+{ms 109} brachten ihm die Weinzweige, er legte ein | Räucherwerk auf, gab
+darauf Wachholderbeeren (ἀρκευθίς), Myrrhen, Weihrauch (λίβανος),
+Harz vom Mastixbaum (μαστίχη), Narden (ναρδόσταχυς), Kasdalanthos
+{35} (κασδάλανθος), Terpentin (τερέβινθος) und Zimmtöl (στακτή); und er
+breitete ferner an dem Orte (τόπος) des Opfers (προσφορά) leinene Ge-
+wänder aus und stellte einen Becher Weins darauf und legte Brote darauf
+gemäss (κατά) der Anzahl der Jünger (μαθηταί). Und er liess alle
+seine Jünger (μαθηταί) sich in leinene Kleider einhüllen, bekränzte
+{40} (στεφανοῦν) sie mit aufrecht stehendem Taubenkraut (περιστερεὼν
+ὀρθός) und steckte Flohkraut (κυνοκέφαλον) in ihren Mund, und
+
+@page 310
+liess sie die Zahl (ψῆφος) der sieben Stimmen (φωναί), d. h. 9879 in
+ihre beiden Hände legen, und er legte die Goldblume (χρυσάνθεμον)
+in ihre beiden Hände und legte Knöterich (πολύγονον) unter ihre
+@fig 205 435 535 735 | seal: a vertical stem with slanting and horizontal branches, each ending in a small circle
+Füsse und stellte sie vor das Räucherwerk, das er
+{5} aufgelegt hatte, und liess sie ihre Füsse dicht anein-
+ander stellen (κολλᾶν). Und Jesus trat hinter das
+Räucherwerk, das er aufgelegt hatte, und besiegelte
+(σφραγίζειν) sie mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: θωζαεηζ, dies ist seine Aus-
+{10} legung (ἑρμηνεία): ζωζαζηζ.
+¶Jesus wandte sich mit seinen Jüngern (μαθηταί) zu den vier Ecken
+der Welt (κόσμος) und rief aus (ἐπικαλεῖσθαι) folgendes Gebet (εὐχή):
+¶»Erhöre mich, mein Vater, Du Vater aller Vaterschaft, Du unend-
+liches (ἀπέραντος) Licht, lass meine Jünger (μαθηταί) würdig sein,
+{ms 110} die Feuertaufe (-βάπτισμα) zu empfangen, | und mögest Du ihre Sünden
+vergeben und ihre Missethaten (ἀνομίαι) reinigen (καθαρίζειν) lassen,
+die sie wissentlich und unwissentlich begangen haben, die sie von ⟨ihrer⟩
+Kindheit bis zum heutigen Tage begangen, und ihre Verleumdungen
+(καταλαλιαί), ihre Flüche, ihre falschen Eide, ihre Diebstähle, ihre
+{20} Lügen, ihre falschen Beschuldigungen, ihre Unzucht (πορνεῖαι), ihre
+Ehebrüche, ihre Begierden (ἐπιθυμίαι), ihre Habgier und das, was sie
+seit ihrer Kindheit bis zum heutigen Tage begangen haben. Mögest
+Du alles austilgen und sie alle reinigen (καθαρίζειν) und den Zoroko-
+thora Melchisedek im Verborgenen kommen lassen, dass er das Wasser
+{25} der Feuertaufe (-βάπτισμα) der Lichtjungfrau (-παρθένος), der Richterin
+(κριτής), herausbringe. Wohlan erhöre mich, mein Vater, der ich
+Deine unvergänglichen (ἄφθαρτοι) Namen, die sich im Lichtschatze
+(-θησαυρός) befinden, anrufe (ἐπικαλεῖσθαι): αζαρακαζα α . . αμαθ-
+κρατιταθ ιω ιω ιω Amen, Amen, (ἀμήν, ἀμήν) ιαωθ ιαωθ ιαωθ
+{30} φαωφ φαωφ. φαωφ χιωεφοζπε χενοβινυθ ζαρλαι λαζαρλαι λαιζαι
+Amen, Amen, Amen (ἀμήν, ἀμήν, ἀμήν) ζαζιζαναχ νεβεουνισφ φαμου
+φαμου φαμου αμονναι αμονναι Amen Amen, Amen (ἀμήν, ἀμήν, ἀμήν)
+ζαζαζαζι εταζαζα ζωθαζαζαζ. Erhöre mich, mein Vater, Du Vater
+aller Vaterschaft, Du unendliches (ἀπέραντος) Licht, dessen unvergäng-
+{ms 111} liche (ἄφθαρτοι) Namen, die sich im | Lichtschatze (-θησαυρός) be-
+finden, ich angerufen (ἐπικαλεῖσθαι) habe; mögest Du den Zorokothora
+kommen lassen, auf dass er das Wasser der Feuertaufe (-βάπτισμα)
+der Lichtjungfrau (-παρθένος) bringe, damit ich meine Jünger (μα-
+θηταί) mit demselben taufe (βαπτίζειν). Wohlan, erhöre mich, mein
+{40} Vater, Du Vater aller Vaterschaft, Du unendliches (ἀπέραντος) Licht,
+möge die Lichtjungfrau (-παρθένος) kommen und meine Jünger
+
+@page 311
+(μαθηταί) mit der Feuertaufe (-βάπτισμα) taufen (βαπτίζειν), ihre
+Sünden vergeben und ihre Missethaten (ἀνομίαι) reinigen (καθαρίζειν),
+denn ich rufe (ἐπικαλεῖσθαι) ihre (sc. der Lichtjungfrau) unvergänglichen
+(ἄφθαρτοι) Namen an, nämlich ζοθωωζα θοιθα ζαζζαωθ Amen, Amen,
+{5} Amen (ἀμήν, ἀμήν, ἀμήν). Wohlan, erhöre mich, o Lichtjungfrau
+(-παρθένος), o Richterin (κριτής), vergieb die Sünden meiner Jünger
+(μαθηταί) und reinige (καθαρίζειν) ihre Missethaten (ἀνομίαι), die sie
+wissentlich und unwissentlich begangen, die sie seit ihrer Kindheit
+bis zum heutigen Tage begangen haben, dass sie zu dem Erbe
+{10} (κλῆρος) des Lichtreiches gerechnet werden. Wenn Du nun, mein
+Vater, ihre Sünden vergeben, ihre Missethaten (ἀνομίαι) ausgetilgt und
+sie zum Lichtreiche hast rechnen lassen, so mögest Du mir ein Zeichen
+in dem Feuer dieses duftenden Räucherwerkes geben.«
+¶Und in demselben Augenblick geschah das Zeichen, das Jesus ge-
+{15} sagt hatte, in dem Feuer; und Jesus taufte (βαπτίζειν) seine Jünger
+(μαθηταί), gab ihnen von dem Opfer (προσφορά) und besiegelte
+{ms 112} (σφραγίζειν) sie auf ihrer Stirn mit dem Siegel (σφραγίς) der | Licht-
+jungfrau (-παρθένος), das sie zu dem Lichtreiche rechnen lässt.
+¶Und es freuten sich die Jünger (μαθηταί), dass sie die Feuertaufe
+{20} (-βάπτισμα) und das Siegel (σφραγίς), welches die Sünden vergiebt,
+@fig 1225 1265 1500 1395 | seal: a horizontal line with an arrowhead at the left, a short cross-stroke in the middle, and a vertical bar with small circles at both ends on the right
+empfangen hatten, und dass sie zu dem Erbe (κλῆρος)
+des Lichtreiches gerechnet wurden. Dies ist das Siegel
+(σφραγίς):
+¶<sc>Cap.</sc> 47. Es geschah nun darnach, dass Jesus zu seinen Jüngern
+{25} (μαθηταί) sprach: »Siehe, ihr habt die Wassertaufe (-βάπτισμα) und
+die Feuertaufe (-βάπτισμα) empfangen, kommet auch, damit ich euch
+die Taufe (βάπτισμα) des heiligen Geistes (πνεῦμα) gebe.«
+¶Er legte das Räucherwerk der Taufe (βάπτισμα) des heiligen
+Geistes (πνεῦμα) auf, gab darauf Weinzweige, Wachholderbeeren
+{30} (ἀρκευθίς), Kasdalanthos (κασδάλανθος), Überbleibsel von Safran
+(κροκομάγματος), Harz vom Mastixbaum (μαστίχη), Zimmt (κινάμωμον),
+Myrrhen, Balsam und Honig und stellte zwei Krüge (ἀγγεῖα) Weins
+@fig 1130 1870 1475 2200 | seal: eight radiating lines from a centre, each ending in a small circle with a dot or a small double circle
+auf, einen zur Rechten des Räucherwerkes, das er
+aufgelegt hatte, und den andern zur Linken und
+{35} legte Brote darauf gemäss (κατά) der Anzahl der
+Jünger (μαθηταί). Und Jesus besiegelte (σφραγί-
+ζειν) die Jünger (μαθηταί) mit diesem Siegel
+(σφραγίς):
+¶Dies ist sein Name: ζακζωζα, dies ist seine
+{40} Auslegung (ἑρμηνεία): θωζωνωζ.
+{ms 113} ¶| Es geschah nun, als Jesus sie mit diesem Siegel (σφραγίς) be-
+
+@page 312
+siegelt (σφραγίζειν) hatte, stand er bei dem Räucherwerk, das er auf-
+gelegt hatte, stellte seine Jünger (μαθηταί) vor das Räucherwerk und
+hüllte sie alle in leinene Gewänder, indem sich die Zahl (ψῆφος) der
+sieben Stimmen (φωναί) in ihren beiden Händen befand, nämlich 9879.
+{5} ¶Es rief Jesus aus, indem er also sprach: »Erhöre mich, mein Vater,
+Du Vater aller Vaterschaft, Du unendliches (ἀπέραντος) Licht, denn
+ich rufe (ἐπικαλεῖσθαι) Deine unvergänglichen (ἄφθαρτοι) Namen des
+Lichtschatzes (-θησαυρός) an: ζαζαζαον ζωθζαζωθ θωζαξαζωθ χενο-
+βινυθ αθαηην ωζη ωζαηωζ κροβιαλαθ. Erhöre mich, mein Vater, Du
+{10} Vater aller ⟨Vaterschaft⟩, Du unendliches (ἀπέραντος) Licht, denn ich
+habe Deine unvergänglichen (ἄφθαρτοι) Namen des Lichtschatzes
+(-θησαυρός) angerufen (ἐπικαλεῖσθαι). Vergieb die Sünden meiner
+Jünger (μαθηταί), lösche aus ihre Missethaten (ἀνομίαι), die sie
+wissentlich und unwissentlich begangen, die sie seit ihrer Kindheit bis
+{15} zum heutigen Tage begangen haben, und lass sie zu dem Erbe (κλῆρος)
+des Lichtreiches gerechnet werden. Wenn Du nun, mein Vater, die
+Sünden meiner Jünger (μαθηταί) vergeben und ihre Missethaten (ἀνομίαι)
+gereinigt (καθαρίζειν) und sie zu dem Erbe (κλῆρος) des Lichtreiches
+hast rechnen lassen, so gieb mir ein Zeichen in dem Opfer (προσφορά).«
+{20} ¶Und in demselben Augenblick geschah das Wunder, das Jesus ge-
+{ms 114} sagt hatte, und er taufte (βαπτίζειν) alle seine Jünger (μαθηταί) | mit
+der Taufe (βάπτισμα) des heiligen Geistes (πνεῦμα), gab ihnen von dem
+Opfer (προσφορά) und besiegelte (σφραγίζειν) ihre Stirn mit dem Siegel
+(σφραγίς) der sieben Lichtjungfrauen (-παρθένοι), das sie zu dem Erbe
+{25} (κλῆρος) des Lichtreiches rechnen lässt. Und es freuten sich die Jünger
+(μαθηταί) in sehr grosser Freude, dass sie die Taufe (βάπτισμα) des
+heiligen Geistes (πνεῦμα) und das Siegel (σφραγίς) empfangen hatten, das
+die Sünden vergiebt und ihre Missethaten (ἀνομίαι) reinigt (καθαρίζειν)
+und sie zu dem Erbe (κλῆρος) des Lichtreiches rechnen lässt. Dies ist
+{30} das Siegel (σφραγίς):
+@fig 598 1715 758 1792 | small seal: a bracket-like figure with a v-shaped mark between two uprights, a small circle above each upright
+¶Jesus vollzog aber (δέ) dieses Mysterium (μυστήριον), indem alle
+seine Jünger (μαθηταί) in leinene Kleider eingehüllt und mit Myrten
+(μυρσίνη) bekränzt (στεφανοῦν) waren; und es befand sich in ihrem
+Mund Flohkraut (κυνοκέφαλον) von der κριστη(?) und Einspross vom
+{35} Beifuss (μονόκλαδος ἀρτεμισίας) in ihren beiden Händen, und ihre
+Füsse waren dicht aneinander gestellt (κολλᾶν), indem sie sich zu den
+vier Ecken der Welt (κόσμος) wandten.
+¶<sc>Cap.</sc> 48. Es geschah ferner nach diesem, dass Jesus das Räucherwerk
+@app <b>7</b> Im Ms. »seine unverg. Namen« | <b>34</b> Die Stelle ist im Ms. schlecht erhalten.
+
+@page 313
+für das Mysterium (μυστήριον), das die Bosheit (κακία) der Archonten
+(ἄρχοντες) in den Jüngern (μαθηταί) beseitigt, auflegte. Er liess sie
+einen Weihrauchaltar auf Harnischkraut(?) (θαλασσία) bauen, legte darauf
+Weinzweige, Wachholderbeeren (ἀρκευθίς), Betel (μαλάβαθρον), Ku-
+{5} oschi(?), Asbest (ἀμίαντον), Achatstein (ἀχάτης-) und Weihrauch (λί-
+βανος) und liess alle seine Jünger (μαθηταί) sich in leinene Kleider
+einhüllen. Er liess sie sich mit Beifuss (ἀρτεμισία) bekränzen
+{ms 115} (στεφανοῦν) und legte | Weihrauch (λίβανος) in ihren Mund und die
+Zahl (ψῆφος) des ersten Amens
+{10} (ἀμήν): 530 in ihre Hand; sie stellten
+(κολλᾶν) ihre Füsse dicht anein-
+ander und verharrten vor dem
+Räucherwerk, das er aufgelegt hatte.
+Jesus besiegelte (σφραγίζειν) seine
+{15} Jünger (μαθηταί) mit diesem Siegel
+(σφραγίς), d. h.:
+¶Dies ist sein wahrer (ἀλή-
+θεια) Name: ζηζηζω ιαζωζ; dies
+ist seine Auslegung (ἑρμηνεία): ζω-
+{20} ζωζαι.
+@fig 820 690 1465 1185 | seal: large oval with a central vertical stem and branching lines, many radiating lines with small forked ends around the outside
+¶Nachdem Jesus seine Jünger (μαθηταί) mit diesem Siegel (σφραγίς)
+besiegelt (σφραγίζειν) hatte, stand er wiederum (πάλιν) bei dem
+Räucherwerk, das er aufgelegt hatte, und sprach folgendes Gebet (εὐχή):
+¶»Erhöre mich, mein Vater, Du Vater aller Vaterschaft, Du unend-
+{25} liches (ἀπέραντος) Licht, denn ich rufe (ἐπικαλεῖσθαι) Deine unver-
+gänglichen (ἄφθαρτοι) Namen des Lichtschatzes (-θησαυρός) an:
+νηρηπηρ ζοφονηρ ζοιλθιζουβαω ξουβαω Amen, Amen, Amen (ἀμήν,
+ἀμήν, ἀμήν). Erhöre mich mein Vater, Du Vater aller Vaterschaft,
+Du unendliches (ἀπέραντος) Licht. Erhöre mich und zwinge (ἀναγκάζειν)
+{30} den Sabaoth, den Adamas, und all seine Anführer (ἀρχηγοί), dass sie
+kommen und ihre Bosheit (κακία) in meinen Jüngern (μαθηταί) weg-
+nehmen.«
+{ms 116} ¶| Als er aber (δέ) dieses Gebet (εὐχή) gegen die vier Ecken der ganzen
+Welt (κόσμος) gesprochen hatte, er und seine Jünger
+{35} (μαθηταί), besiegelte (σφραγίζειν) er sie alle mit die-
+sem Siegel (σφραγίς) des zweiten Amens (ἀμήν), d. h.:
+¶Dies ist sein wahrer (ἀλήθεια) Name: ζαχωζα-
+κως, dies ist seine Auslegung (ἑρμηνεία): ζχωζοζω.
+@fig 1120 1915 1468 2092 | seal: elongated rounded oval with a horizontal line, two vertical forked strokes and two small circles between them
+@app <b>3</b> Im Ms. ⲑⲁⲗⲁⲥⲓⲁ, v. Lemm will ⲑⲁⲗⲁⲥⲥⲁ »am Meere« lesen | <b>4</b> Im Ms.
+@app ⲕⲟⲩⲱϣⲓ schlecht erhalten, der Name der Pflanze ist mir unbekannt.
+
+@page 314
+¶Und als Jesus sie mit diesem Siegel (σφραγίς) besiegelt (σφραγίζειν)
+hatte, in demselben Augenblick nahmen die Archonten (ἄρχοντες) ihre
+gesamte Bosheit (κακία) in den Jüngern (μαθηταί) fort. Und sie
+freuten sich in sehr grosser Freude, dass die gesamte Bosheit (κακία)
+{5} der Archonten (ἄρχοντες) in ihnen abgelassen hatte. Und als die
+Bosheit (κακία) der Archonten (ἄρχοντες) in ihnen abgelassen hatte,
+wurden die Jünger (μαθηταί) unsterblich (ἀθάνατοι), indem sie Jesus
+in alle Örter (τόποι), zu denen sie gehen wollten, folgten.
+¶<sc>Cap.</sc> 49. Jesus aber (δέ) sprach zu seinen Jüngern (μαθηταί):
+{10} »Ich werde euch die Apologie (ἀπολογία) aller dieser Örter (τόποι)
+geben, der ich euch ihr Mysterium (μυστήριον), ihre Taufen (βαπτίσματα),
+ihre Opfergaben (προσφοραί), ihre Siegel (σφραγῖδες), alle ihre
+παραλήμπτορες, ihre Zahlen (ψῆφοι), ihre wahren (ἀλήθεια) Namen
+und ihre Apologien (ἀπολογίαι) wegen der Art ihrer Anrufung
+{15} (ἐπικαλεῖσθαι), um in ihre Orter (τόποι) zu gelangen, gegeben habe,
+damit ihr in das Innere aller dieser hineinwandert; ich werde euch die
+Namen ihrer Apologien (ἀπολογίαι) und ihre Zahlen (ψῆφοι) sagen.
+¶Jetzt nun höret, auf dass ich zu euch inbetreff des Herausgehens
+eurer Seele (ψυχή) rede, nachdem (ἐπειδή) ich euch alle diese Mysterien
+{20} (μυστήρια) und ihre Siegel (σφραγῖδες) und ihre Namen gesagt habe.
+Wenn ihr aus dem Körper (σῶμα) kommt und diese Mysterien (μυστήρια)
+vollzieht, so werden alle Aeonen (αἰῶνες) und alle ihre Insassen sich
+{ms 117} zurückziehen, bis ihr zu | diesen sechs grossen Aeonen (αἰῶνες) ge-
+langt. Diese aber (δέ) werden nach Westen nach links mit all ihren
+{25} Archonten (ἄρχοντες) und all ihren Insassen fliehen.
+¶Wenn ihr aber (δέ) zu den sechs Aeonen (αἰῶνες) gelangt, so
+werden sie euch festhalten (κατέχειν), bis ihr das Mysterium (μυστήριον)
+der Sündenvergebung empfangt, denn es ist das grosse Mysterium
+(μυστήριον), das sich in den Schätzen (θησαυροί) des Innern der Innern
+{30} befindet, und es ist das gesamte Heil der Seele (ψυχή). Und ein jeder,
+der jenes Mysterium (μυστήριον) empfangen wird, ist vorzüglicher als
+alle Götter und alle Herrschaften aller dieser Aeonen (αἰῶνες), d. h.
+der zwölf Aeonen (αἰῶνες) des unsichtbaren (ἀόρατος) Gottes, denn es
+ist das grosse Mysterium (μυστήριον) des Unnahbaren, der sich in den
+{35} Schätzen (θησαυροί) des Innern der Innern befindet. Deshalb nun
+muss jeder Mensch, der an den Sohn des Lichtes glaubt (πιστεύειν),
+das Mysterium (μυστήριον) der Sündenvergebung empfangen, damit
+er ganz vollkommen (παντέλειος) und in allen Mysterien (μυστήρια)
+vollendet sei, denn es ist das Mysterium (μυστήριον) der Sünden-
+{40} vergebung. Wer nun von diesen Mysterien (μυστήρια) empfangen wird,
+muss das Mysterium (μυστήριον) der Sündenvergebung empfangen.
+
+@page 315
+Deswegen nun sage ich euch: Wenn ihr das Mysterium (μυστήριον)
+der Sündenvergebung empfangt, so werden alle Sünden, die ihr bewusst
+und unbewusst begangen, die ihr seit eurer Kindheit bis (ἕως) zum
+heutigen Tage und bis zur Auflösung des Bandes des Fleisches (σάρξ)
+{5} der Heimarmene (εἱμαρμένη) begangen habt, sämtlich ausgetilgt werden,
+weil ihr das Mysterium (μυστήριον) der Sündenvergebung empfangen
+habt. Und wenn ihr im Begriff seid, aus dem Körper (σῶμα) zu
+kommen, und sein Mysterium (μυστήριον) und auch seine Apologie
+(ἀπολογία) vollzogen habt, so ziehen sich alle Aeonen (αἰῶνες) und
+{ms 118} alle ihre Insassen zurück. Wiederum (πάλιν) | fliehen sie nach Westen
+nach links, weil ihr das Mysterium (μυστήριον) der Sündenvergebung
+empfangen habt. Und wenn alle Aeonen (αἰῶνες) sich zurückgezogen
+haben, dann reinigt das Licht des Schatzes (θησαυρός) den zwölften
+Aeon (αἰών), damit alle Wege, auf welchen ihr hinaufkommt, gereinigt
+{15} werden. Und es wird der Lichtschatz (-θησαυρός) sichtbar, und ihr
+werdet den Himmel von unten schauen und sehen, dass die Wege der
+Örter (τόποι) aller Aeonen (αἰῶνες) sämtlich gereinigt sind, weil alle
+Aeonen (αἰῶνες) mit all ihren Insassen nach Westen nach links ge-
+flohen sind. Wiederum (πάλιν) werde ich euch, wenn die Wege ge-
+{20} reinigt sind, das Mysterium (μυστήριον) der Sündenvergebung, seine
+Apologien (ἀπολογίαι), seine Siegel (σφραγῖδες), seine Zahlen (ψῆφοι)
+und ihre Deutungen (ἑρμηνεῖαι) geben. Ihr aber, meine Jünger
+(μαθηταί), wenn ihr diese empfanget und aus dem Körper (σῶμα)
+gehen werdet, werdet reines (εἰλικρινής) Licht werden und nach oben
+{25} nach einander hinaufeilen und in die Örter hinaufgehen, in welchen
+alle Aeonen (αἰῶνες) ausgebreitet sind, bis dass (ἕως) sich niemand auf
+den Wegen befindet, bis ihr zu den Lichtschätzen (-θησαυροί) gelangt.
+Dann (τότε) sehen die Wächter (φύλακες) der Thore (πύλαι) des Licht-
+schatzes (-θησαυρός) das Mysterium (μυστήριον) der Sündenvergebung,
+{30} das ihr vollzogen habt, und seine Apologien (ἀπολογίαι) und all seine
+Gebote (ἐντολαί), und sie erblicken das Siegel (σφραγίς) auf eurer
+Stirn und sehen die Zahl (ψῆφος) in euren Händen. Dann (τότε) öffnen
+euch die neun Wächter (φύλακες) die Thore (πύλαι) des Lichtschatzes
+{ms 119} (-θησαυρός), und ihr geht in den Lichtschatz (-θησαυρός) hinein. |
+{35} Nicht reden die Wächter (φύλακες) mit euch, sondern (ἀλλά) sie werden
+euch ⟨ihre⟩ Siegel (σφραγῖδες) und ihr Mysterium (μυστήριον) geben.
+¶<sc>Cap.</sc> 50. Wiederum (πάλιν), wenn ihr zu der Ordnung (τάξις) der
+drei Amen (ἀμήν) gelangt, so geben euch die drei Amen (ἀμήν) ihr
+Siegel (σφραγίς) und ihr Mysterium (μυστήριον). Und sie werden
+{40} euch auch den grossen Namen geben, und ihr werdet ihr Inneres durch-
+wandern.
+
+@page 316
+¶Wenn ihr zu der Ordnung (τάξις) des ›Kindes des Kindes‹ kommt,
+so werden sie euch ihr Mysterium (μυστήριον), ihr Siegel (σφραγίς)
+und den grossen Namen geben. Wiederum (πάλιν) werdet ihr in ihr
+Inneres gehen.
+{5} ¶Wenn ihr zu der Ordnung (τάξις) der Zwillingserlöser (-σωτῆρες)
+gelangt, so werden sie euch ihr Mysterium (μυστήριον), ihr Siegel
+(σφραγίς) und den grossen Namen geben. Wiederum (πάλιν) werdet
+ihr in ihr Inneres bis zu der Ordnung (τάξις) des grossen Sabaoth, der
+zum Lichtschatze (-θησαυρός) gehört, hineingehen.
+{10} ¶Wenn ihr zu seiner Ordnung (τάξις) gelangt, wird er euch mit
+seinem Siegel (σφραγίς) besiegeln (σφραγίζειν) und euch sein Mysterium
+(μυστήριον) und den grossen Namen geben.
+¶Wiederum werdet (πάλιν) ihr in sein Inneres bis zu der Ordnung
+(τάξις) des grossen Jaô, des Guten (ἀγαθός), der zum Lichtschatz
+{15} (-θησαυρός) gehört, hineingehen; er wird euch sein Mysterium (μυστή-
+ριον), sein Siegel (σφραγίς) und den grossen Namen geben.
+¶Wiederum werdet (πάλιν) ihr in sein Inneres bis zu der Ordnung
+(τάξις) der sieben Amen (ἀμήν) hineingehen. Wiederum (πάλιν) werden
+sie euch ihr Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den grossen
+{20} Namen geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der fünf Bäume des Lichtschatzes (-θησαυρός), d. h. der un-
+erschütterlichen (ἀσάλευτοι) Bäume, hineingehen. Sie werden euch ihr
+Mysterium (μυστήριον) geben, d. h. das grosse Mysterium (μυστήριον)
+{25} und ihr grosses Siegel (σφραγίς) und den grossen Namen des Licht-
+schatzes (-θησαυρός), der über den Lichtschatz (-θησαυρός) König ist.
+{ms 120} ¶| Wiederum (πάλιν) werdet ihr in ihr Inneres hineingehen bis zu
+der Ordnung (τάξις) der sieben Stimmen (φωναί). Sie werden euch
+ihr grosses Mysterium (μυστήριον) und den grossen Namen des Licht-
+{30} schatzes (-θησαυρός) und ihr Siegel (σφραγίς) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres hineingehen bis zu der
+Ordnung (τάξις) der Unfassbaren (ἀχώρητοι). Sie werden euch ihr
+Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen
+des Lichtschatzes (-θησαυρός) geben.
+{35} ¶Wiederum (πάλιν) werdet ihr in ihr Inneres hineingehen bis zu der
+Ordnung (τάξις) der Unendlichen (ἀπέραντοι). Sie werden euch ihr
+Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen
+des Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres hineingehen bis zu der
+@app <b>8</b> Im Ms. »sein Inneres«.
+
+@page 317
+Ordnung (τάξις) der προυπεραχώρητοι. Sie werden euch ihr Mysterium
+(μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen des Licht-
+schatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres hineingehen bis zu der
+{5} Ordnung (τάξις) der προυπεραπέραντοι. Sie werden euch ihr Mysterium
+(μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen des Licht-
+schatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der Unbefleckten (ἀμίαντοι) hineingehen. Sie werden euch ihr
+{10} Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen
+des Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres hineingehen bis zu der
+Ordnung (τάξις) der προυπεραμίαντοι. Sie werden euch ihr Mysterium
+(μυστήριον), den grossen Namen des Lichtschatzes (-θησαυρός) und ihr
+{15} Siegel (σφραγίς) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der Unerschütterlichen (ἀσάλευτοι) hineingehen. Sie werden
+euch ihr Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den grossen
+Namen des Lichtschatzes (-θησαυρός) geben.
+{20} ¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der ὑπερασάλευτοι hineingehen. Wenn ihr zu jener Ordnung
+{ms 121} (τάξις) gelangt, | so werden sie euch ihr Mysterium (μυστήριον), ihr
+Siegel (σφραγίς) und den grossen Namen des Lichtschatzes (-θησαυρός)
+geben.
+{25} ¶⟨Wiederum⟩ werdet ihr in ihr Inneres bis zu der Ordnung (τάξις)
+der Vaterlosen (ἀπάτορες) hineingehen. Sie werden euch ihr Mysterium
+(μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen des Licht-
+schatzes (-θησαυρός) geben.
+¶⟨Wiederum⟩ werdet ihr in ihr Inneres bis zu der Ordnung (τάξις)
+{30} der προαπάτορες hineingehen. Sie werden euch ihr Mysterium
+(μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen des Licht-
+schatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der fünf Einschnitte (χαραγμαί) des Lichtes hineingehen. Sie
+{35} werden euch ihr Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den
+grossen Namen des Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der drei Räume (χωρήματα) hineingehen. Wenn ihr zu jener
+Ordnung (τάξις) gelangt, so werden sie euch ihr Mysterium (μυστήριον),
+{40} ihr Siegel (σφραγίς) und den grossen Namen des Lichtschatzes (-θησαυρός)
+geben.
+
+@page 318
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der fünf Helfer (παραστάται) des Lichtschatzes (-θησαυρός)
+hineingehen. Wenn ihr zu jener Ordnung (τάξις) gelangt, so werden
+sie euch ihr Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den grossen
+{5} Namen des Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der τριπνεύματοι des Lichtschatzes (-θησαυρός) hineingehen.
+Wenn ihr zu jener Ordnung (τάξις) gelangt, so werden sie euch ihr
+Mysterium (μυστήριον), den grossen Namen des Lichtschatzes (-θησαυρός)
+{10} und ihr Siegel (σφραγίς) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) der Dreimalgewaltigen (τριδυνάμεις) des grossen Königs des
+Lichtschatzes (-θησαυρός) hineingehen. Sie werden euch ihr Mysterium
+(μυστήριον), ihr Siegel (σφραγίς) und den grossen Namen des Licht-
+{15} schatzes (-θησαυρός) geben.
+{ms 122} ¶| Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+(τάξις) des ersten Gebotes hineingehen. Es wird euch sein Mysterium
+(μυστήριον), sein Siegel (σφραγίς) und den grossen Namen des Licht-
+schatzes (-θησαυρός) geben.
+{20} ¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu dem Orte (τόπος)
+der Ordnung (τάξις) des Erbteils (κληρονομία) hineinwandern. Sie
+werden euch ihr Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den
+grossen Namen des Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+{25} (τάξις) des Ortes (τόπος) des Schweigens (σιγαί) und der Ruhe hinein-
+gehen. Wenn ihr zu jener Ordnung (τάξις) gelangt, so werden sie
+euch ihr Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den grossen
+Namen des Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+{30} (τάξις) der Vorhänge (καταπετάσματα), die vor den grossen König des
+Lichtschatzes (-θησαυρός) gezogen sind, hineinwandern. Sie werden
+euch ihr grosses Mysterium (μυστήριον), ihr Siegel (σφραγίς) und den
+grossen Namen des Lichtschatzes (-θησαυρός) geben und sich zurück-
+ziehen, bis ihr hineinsetzt und sie durchwandert, und bis ihr zu dem
+{35} grossen Menschen gelangt, d. h. zu dem König dieses ganzen Licht-
+schatzes (-θησαυρός), dessen Name ›Jeû‹ ist.
+¶Wenn ihr zu jenem Orte (τόπος) gelangt, so wird er sehen,
+dass ihr das Mysterium (μυστήριον) des ganzen Lichtschatzes
+(-θησαυρός) und das Mysterium (μυστήριον) der Sündenvergebung,
+{40} seine Apologien (ἀπολογίαι), seine Räucherwerke, die ihr aufgelegt,
+und all seine Werke getan habt, und dass ihr alle Gebote (ἐντολαί)
+
+@page 319
+des Mysteriums (μυστήριον) und all seine Werke vollzogen habt.
+Dann (τότε) wird sich Jeû, der Vater des Lichtschatzes (-θησαυρός),
+{ms 123} über euch freuen; er aber (δέ) wiederum wird | euch sein Mysterium
+(μυστήριον), sein Siegel (σφραγίς) und den grossen Namen des Licht-
+{5} schatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr zu dem Orte (τόπος) des grossen
+Lichtes hineingehen, das den ganzen Lichtschatz (-θησαυρός) und alle
+seine Insassen umgiebt. Wenn ihr aber (δέ) zu jenem Orte (τόπος)
+gelangt, so ist Jeû wieder in jenem Orte (τόπος). Er aber (δέ), das
+{10} grosse Licht, wird euch sein Mysterium (μυστήριον), sein Siegel (σφραγίς)
+und den grossen Namen des Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in sein Inneres durch die Thore
+(πύλαι) des Lichtschatzes (-θησαυρός) hineingehen, d. h. des zweiten
+Lichtschatzes (-θησαυρός).
+{15} ¶Wenn ihr aber (δέ) zu den Wächtern (φύλακες) der Thore (πύλαι)
+jenes zweiten Schatzes (θησαυρός) gelangt, so saget das Mysterium
+(μυστήριον) ⟨der Sündenvergebung⟩ und seine Apologie (ἀπολογία). Und
+wenn die Wächter (φύλακες) euch die Thore (πύλαι) des zweiten Licht-
+schatzes (-θησαυρός) öffnen, so werdet ihr in ihr Inneres bis zu der
+{20} Ordnung (τάξις) der Dreimalgewaltigen (τριδυνάμεις) des Lichtes hinein-
+gehen, deren Namen diese sind: ηαζαζω ζωωαζ ειωζ νιμ ηωζαζωζ.
+Dies nun sind die Namen der Dreimalgewaltigen (τριδυνάμεις) des
+Lichtes des zweiten Lichtschatzes (-θησαυρός).
+¶Wiederum (πάλιν) wenn ihr zu der Ordnung (τάξις) jener Drei-
+{25} malgewaltigen (τριδυνάμεις) des Lichtes gelangt, so werden auch sie
+euch ihr grosses Mysterium (μυστήριον) des zweiten Lichtschatzes
+(-θησαυρός), ihr Siegel (σφραγίς) und den grossen Namen des zweiten
+Lichtschatzes (-θησαυρός) geben.
+¶Wiederum (πάλιν) werdet ihr in ihr Inneres bis zu der Ordnung
+{30} (τάξις) der zwölften Ordnung (τάξις) der zwölften grossen Kraft
+(δύναμις) von den Emanationen (προβολαί) des wahren (ἀλήθεια) Gottes,
+die er emaniert (προβάλλειν) hat, hineingehen.
+{ms 124} ¶Wenn ihr zu jener Ordnung (τάξις) gelangt, so saget | das Mysterium
+(μυστήριον) der Sündenvergebung und seine Apologie (ἀπολογία). Sie
+{35} aber (δέ), die zu jener Ordnung (τάξις) gehören, werden auch euch ihr
+grosses Mysterium (μυστήριον), ihre grosse Apologie (ἀπολογία) und
+ihr Siegel (σφραγίς) geben.
+¶Sie aber (δέ) gehören auch zu jener Ordnung (τάξις), d. h. zu den
+zwölf Kräften (δυνάμεις) des wahren (ἀλήθεια) Gottes. Dies sind ihre
+@app <b>17</b> Im Ms. ausgefallen | <b>20</b> Im Ms. Singular wie vorher.
+
+@page 320
+wahren (ἀλήθεια) Namen. Es giebt aber (δέ) zwölf Häupter (κεφαλαί)
+in jener Ordnung (τάξις). Dies nun sind die Namen jener Ordnung
+(τάξις): ζωζηζωζα ζωζεζαζ θωζωζαζ θηζηζωζ αζωηζωζηα θηζωζαη
+ηζωηζαζ αθωζωησ ηζωηζ ζηηηψωζ ζαζοζ . . ζααζηιωζ. Dies nun
+{5} ⟨sind⟩ ihre wahren (ἀλήθεια) Namen.
+¶Diese werden nun in ihrem Orte (τόπος) allein stehen und mit
+diesen Namen den wahren (ἀλήθεια) Gott anrufen (ἐπικαλεῖσθαι), in-
+dem sie sagen: ›Erhöre uns, unser Vater, Du Vater aller Vaterschaft:
+ις ζα . . . . . . . . ζως ωωωωωωωω ⟨εεε⟩εεεε οοοοοοο υυυυυυυ ιζη ζωζω
+{10} ζεζωζω ζωζωοι εζωιω ειαπτθα ειαπτθα, d. h. Vater aller Vater-
+schaft, denn das All ist aus dem Alpha herausgekommen und wird zu
+dem Omega zurückkehren, wenn die Vollendung aller Vollendung statt-
+haben wird. Wir werden nun diese unvergänglichen (ἄφθαρτοι) Namen
+anrufen (ἐπικαλεῖσθαι), damit Du diese grosse Lichtkraft (-δύναμις)
+{15} herausschickst, und sie diesen zwölf Unfassbaren (ἀχώρητοι) folge, d. h.
+den zwölf Jüngern (μαθηταί), da (ἐπειδή) sie ja das Mysterium (μυστή-
+{ms 125} ριον) | der Sündenvergebung empfangen haben. Deswegen gerade sind
+sie unhaltbar (-κατέχειν), sich dem Lichtschatze (-θησαυρός) zu nähern.‹
+¶Sofort nun, als sie diese Namen angerufen (ἐπικαλεῖσθαι) hatten,
+{20} indem sie zum wahren (ἀλήθεια) Gott riefen, da schickte er aber (δέ),
+der wahre (ἀλήθεια) Gott, eine grosse Kraft (δύναμις) von sich heraus,
+deren Name θωρζωζ ζαζαωζ ist. In demselben Augenblick aber (δέ)
+kam diese grosse Lichtkraft (-δύναμις) hinter den Jüngern (μαθηταί)
+heraus, und in demselben Augenblick wird sie die Lichtschätze (-θη-
+{25} σαυροί), wird sie ihre Ordnungen (τάξεις) sich zurückziehen lassen,
+bis ihr in das Innere hineinwandert und zu dem Schatze (θησαυρός)
+des wahren (ἀλήθεια) Gottes gelangt. Er aber (δέ), der wahre (ἀλήθεια)
+Gott, wird euch sein grosses Mysterium (μυστήριον), sein grosses Siegel
+(σφραγίς) und seinen grossen Namen geben, welcher König über seinen
+{30} Schatz (θησαυρός) ist.
+¶Wiederum (πάλιν) wird er preisen (ὑμνεύειν) und den unnahbaren
+Gott, d. h. diese alleinige Existenz, anrufen (ἐπικαλεῖσθαι). Er aber
+(δέ), der unnahbare Gott, wird eine Lichtkraft (-δύναμις) von sich
+absondern, dass sie zu euch zu dem Orte (τόπος) des wahren
+{35} (ἀλήθεια) Gottes komme und euch das Merkmal (χαρακτήρ) des
+Schatzes (θησαυρός) des wahren (ἀλήθεια) Gottes gebe und euch in aller
+Fülle (πλήρωμα) vollende und euch zu einer Ordnung (τάξις) in jenem
+Schatze (θησαυρός) mache. Und ihr werdet preisen den unnahbaren
+Gott, weil ihr, seit ihr im Körper (σῶμα) seid, das Mysterium (μυστήριον)
+@ref <b>11</b> Vgl. die ähnliche Erklärung in P. S. o. S. 233, Z. 24.
+
+@page 321
+der Sündenvergebung empfangen habt, und ihr werdet in dem Orte
+(τόπος) des wahren (ἀλήθεια) Gottes sein, weil ihr das Mysterium
+(μυστήριον) der Sündenvergebung und seine Apologie (ἀπολογία) und
+sein Siegel (σφραγίς) und seine Zahl (ψῆφος) und alle seine Befehle
+{5} (ἐντολαί), die ich euch befohlen habe, empfangen habt.
+{ms 126} ¶| Jetzt nun, meine Jünger (μαθηταί), seid geduldig, so werde
+ich euch auch das Mysterium (μυστήριον) der Sündenvergebung und
+seine Apologien (ἀπολογίαι) und sein Siegel (σφραγίς) geben.«
+¶<sc>Cap.</sc> 51. Als aber (δέ) Jesus alles dies zu seinen Jüngern
+{10} (μαθηταί) gesagt und ihnen alle diese Mysterien (μυστήρια), welche
+er soeben vollzogen, gegeben hatte, sprach Jesus zu seinen Jüngern
+(μαθηταί): »Es ist nämlich (γάρ) notwendig, dass ihr auch das
+Mysterium (μυστήριον) der Sündenvergebung empfanget, damit ihr
+›Kinder des Lichtes‹, vollendet in allen Mysterien (μυστήρια), werdet.«
+{15} ¶Als aber (δέ) Jesus alles dies zu seinen Jüngern (μαθηταί) gesagt
+und sie die Mysterien (μυστήρια) gelehrt hatte, sprachen die Jünger
+(μαθηταί) Jesu zu ihm: »Unser Herr und Meister, wir bitten Dich,
+dass Du in uns das Mysterium (μυστήριον) der Sündenvergebung, seine
+Apologien (ἀπολογίαι), sein Siegel (σφραγίς) und seine Zahl (ψῆφος)
+{20} niederlegst, damit wir ›Kinder des Lichtes‹ werden, und uns die Archonten
+(ἄρχοντες) der Aeonen (αἰῶνες), die sich ausserhalb der Lichtschätze
+(-θησαυροί) befinden, nicht festhalten (κατέχειν), und damit wir zu
+dem Erbe (κλῆρος) des Lichtreiches gerechnet und in allen Mysterien
+(μυστήρια) vollendet werden.«
+{25} ¶Es sprach Jesus zu seinen Jüngern (μαθηταί): »Seid geduldig, so
+werde ich es euch sagen. Da (ἐπειδή) ich nun zuvor, bevor ich euch Myste-
+rien (μυστήρια) gegeben habe, zu euch gesagt habe, dass ich euch das
+Mysterium (μυστήριον) der zwölf Aeonen (αἰῶνες), ihre Siegel (σφραγῖδες)
+und die Art ihrer Anrufung (ἐπικαλεῖσθαι), um in ihre Örter (τόποι) zu
+{30} gelangen, geben werde, so vernehmet nun jetzt, nachdem (ἐπειδή) ihr
+das Mysterium (μυστήριον) der zwölf Aeonen (αἰῶνες) und das My-
+sterium (μυστήριον) der Lebenswassertaufe (-βάπτισμα) und das Myste-
+rium (μυστήριον) der Feuertaufe (-βάπτισμα) und das Mysterium (μυ-
+στήριον) ⟨der Taufe⟩ des heiligen Geistes (πνεῦμα) und das Mysterium
+{35} (μυστήριον) der Beseitigung der Bosheit (κακία) ⟨der Archonten⟩ in
+{ms 127} euch empfangen habt, — da (ἐπειδή) ich nun | zu euch gesagt habe,
+dass ich euch ihre Apologien (ἀπολογίαι) und die Art (ihrer Anrufung,
+um in ihre Örter zu gelangen), und auch diese Siegel (σφραγῖδες) geben
+werde, so vernehmet nun, auf dass ich euch ihre Apologien (ἀπολογίαι),
+@ref <b>14</b> Vgl. Ephes. 5, 8. — <b>20</b> Vgl. Ephes. 5, 8.
+
+@page 322
+mit denen ihr vor ihnen Rechenschaft ablegen (ἀπολογίζεσθαι) werdet,
+verkündige.«
+¶<sc>Cap.</sc> 52. »Wenn ihr aus dem Körper
+(σῶμα) kommt und zu dem ersten Aeon (αἰών)
+{5} gelangt, und die Archonten (ἄρχοντες) jenes
+Aeons (αἰών) vor euch treten, so besiegelt
+(σφραγίζειν) euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: ζωζεζη, saget ihn
+nur einmal, ergreifet diese Zahl (ψῆφος): 1119
+{10} mit euren beiden Händen. Wenn ihr euch
+mit diesem Siegel (σφραγίς) besiegelt (σφρα-
+γίζειν) und seinen Namen nur einmal aus-
+gesprochen habt, so saget diese Apologien
+(ἀπολογίαι): ›Weichet zurück (ἀναχωρεῖν) προτεθπερσομφων χους, ihr
+{15} Archonten (ἄρχοντες) des ersten Aeons (αἰών), denn ich rufe (ἐπικα-
+λεῖσθαι) ηαζα ζηωζαζ ζωζεως an.‹ Wenn aber (ὅταν δέ) die Archonten
+(ἄρχοντες) des ersten Aeons (αἰών) diese Namen hören, so werden sie
+sich sehr fürchten und sich zurückziehen und nach Westen nach links
+fliehen, und ihr werdet nach oben gehen.
+{20} ¶Wenn ihr zu dem zweiten Aeon (αἰών) gelangt, so
+wird χουνχεωχ vor euch treten. Besiegelt (σφραγίζειν)
+euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: θωζωαζ, saget ihn nur einmal,
+{ms 128} ergreifet diese Zahl (ψῆφος): | 2219 mit euren beiden
+{25} Händen. Wenn ihr euch mit diesem Siegel (σφραγίς) besiegelt (σφρα-
+γίζειν) und seinen Namen nur einmal ausgesprochen habt, so saget diese
+Apologien (ἀπολογίαι): ›Weiche zurück (ἀναχωρεῖν) χουνχεωχ, o Archon
+(ἄρχων) des zweiten Aeons (αἰών), denn ich rufe (ἐπικαλεῖσθαι)
+ηζαως ζωηζα ζωοζαζ an.‹ Wiederum (πάλιν) werden die Archonten
+{30} (ἄρχοντες) des zweiten Aeons (αἰών) sich zurückziehen und nach Westen
+nach links fliehen, und ihr werdet nach oben gehen.
+¶Wenn ihr zu dem dritten Aeon (αἰών) gelangt, so treten ιαλδα-
+βαωθ und χουχω vor euch. Besiegelt (σφραγίζειν) euch
+mit diesem Siegel (σφραγίς):
+{35} ¶Dies ist sein Name: ζωζεαζ, saget ihn nur einmal,
+ergreifet diese Zahl (ψῆφος): 3349 mit euren Händen.
+Wenn ihr euch mit diesem Siegel (σφραγίς) besiegelt (σφραγίζειν) und
+seinen Namen nur einmal gesagt habt, so saget diese Apologien (ἀπο-
+λογίαι): ›Weichet zurück (ἀναχωρεῖν) ιαλδαβαωθ und χουχω, ihr
+{40} Archonten (ἄρχοντες) des dritten Aeons (αἰών), denn ich rufe (ἐπι-
+καλεῖσθαι) ζωζηζαζ ζαωζως χωζως an.‹ Wiederum (πάλιν) werden
+@fig 195 395 662 838 | seal: eight-armed star of long lines radiating from a common centre, each line ending in a small circle
+@fig 205 1222 445 1415 | seal: cross-shaped sign with a long horizontal bar and vertical strokes, small circles and forked ends
+@fig 195 1868 435 2040 | seal: cross-shaped sign with a horizontal bar with forked ends and two vertical strokes ending in small circles
+
+@page 323
+die Archonten (ἄρχοντες) des dritten Aeons (αἰών) sich zurückziehen
+und nach Westen nach links fliehen, und ihr werdet nach oben gehen.
+¶Wenn ihr zu dem vierten Aeon (αἰών) gelangt, so
+treten σαμαηλω und χωχωχουχα vor euch. Besiegelt
+{5} (σφραγίζειν) euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: αζωζηω, saget ihn nur einmal,
+ergreifet diese Zahl (ψῆφος): 4555 mit euren Händen.
+Wenn ihr euch mit diesem Siegel (σφραγίς) besiegelt
+(σφραγίζειν) und seinen Namen nur einmal ausge-
+{10} sprochen habt, so saget diese Apologien (ἀπολογίαι): ›Weichet zurück
+{ms 129} (ἀναχωρεῖν) | σαμαηλω und χωχωχουχα, ihr Archonten (ἄρχοντες)
+des vierten Aeons (αἰών), denn ich rufe (ἐπικαλεῖσθαι) ζωζηζα χωζω-
+ζαζζα ζαζηζω an.‹ Wenn ihr diese Apologien (ἀπολογίαι) gesagt habt,
+so werden die Archonten (ἄρχοντες) des vierten Aeons (αἰών) nach
+{15} Westen nach links sich zurückziehen. Ihr aber (δέ) gehet nach oben.
+¶Wenn ihr zu dem fünften Aeon (αἰών) gelangt,
+so treten ιαλθω und αιωκα(?) und νσωαλ(?) vor euch.
+Besiegelt (σφραγίζειν) euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: αζηωζα, saget ihn nur ein-
+{20} mal, ergreifet diese Zahl (ψῆφος): 5369 mit euren
+Händen. Wenn ihr euch mit diesem Siegel (σφραγίς) besiegelt (σφρα-
+γίζειν) und seinen Namen nur einmal ausgesprochen habt, so saget
+diese Apologien (ἀπολογίαι): ›Weichet zurück (ἀναχωρεῖν) ιαλθω αιωχ
+αισωαλ, denn ich rufe (ἐπικαλεῖσθαι) ζωμαηωζ ηχωαζ ζω . . ωωζη
+{25} an.‹ Wenn ihr diese Apologien (ἀπολογίαι) gesagt habt, so werden
+die Archonten (ἄρχοντες) des fünften Aeons (αἰών) sich zurückziehen
+und nach Westen nach links fliehen. Ihr aber (δέ) gehet nach oben.
+¶Wenn ihr zu dem sechsten Aeon (αἰών) gelangt, der ›die kleine
+Mitte‹ (μέσος) genannt wird, denn (γάρ) sie gehört zu den sechs
+{30} Aeonen (αἰῶνες), die geglaubt (πιστεύειν) haben — die Archonten
+(ἄρχοντες) aber (δέ) jener Örter (τόποι) haben ein
+kleines Gut (-ἀγαθός), weil die Archonten (ἄρχον-
+τες) jener Örter (τόποι) geglaubt (πιστεύειν)
+haben — so treten vor euch ζω . . ζαωχ χω-
+{35} ζωαζαω ωβαωθ, die Archonten (ἄρχοντες) der
+kleinen Mitte (μέσος), in dem Gedanken, ob ihr
+{ms 130} vielleicht | Mysterien (μυστήρια) nicht empfangen
+habt. Saget das Mysterium (μυστήριον) und be-
+siegelt (σφραγίζειν) euch mit diesem Siegel (σφρα-
+{40} γίς), d. h.:
+@fig 1195 410 1435 690 | seal: six-armed star of lines through a centre, small circles at the ends of the arms
+@fig 1158 1088 1365 1247 | seal: cross with a long horizontal bar with forked ends and a vertical stroke forked at both ends
+@fig 1045 1825 1462 2168 | seal: twelve-armed star of long lines radiating from a centre, each ending in a small circle marked with a cross or X
+
+@page 324
+¶Dies ist sein Name: ζαχωωωμαζοζ, saget ihn nur einmal, er-
+greifet diese Zahl (ψῆφος): 6915 mit euren Händen. Wenn ihr euch
+mit diesem Siegel (σφραγίς) besiegelt (σφραγίζειν) und seinen Namen
+nur einmal ausgesprochen habt, so saget diese Apologien (ἀπολογίαι):
+{5} ›Weichet zurück (ἀναχωρεῖν) ζωζαωχα χωζωαζαω ωβαωθ, ihr Archonten
+(ἄρχοντες) der kleinen Mitte (μέσος); wir haben nämlich (γάρ) das Myste-
+rium (μυστήριον) der zwölf Aeonen (αἰῶνες) und ihre Apologien (ἀπολο-
+γίαι) empfangen, denn wir rufen (ἐπικαλεῖσθαι) ζωζηαζα χωζαεζ αχωζωηζ
+an.‹ In dem Augenblick, wo ihr auch diese Namen sagen werdet, werden
+{10} jene Archonten (ἄρχοντες) sich zurückziehen und euch den Weg ge-
+statten und euch nicht ergreifen. Denn (γάρ) sie sind vor euch ge-
+treten in der Meinung, ob ihr vielleicht Mysterien (μυστήρια) nicht
+empfangen habt. Sie werden aber (δέ) sich mit euch in grosser
+Freude freuen, weil ihr das Mysterium (μυστήριον), seit ihr im Körper
+{15} (σῶμα) seid, empfangen habt. Wiederum (πάλιν) werden sie euch be-
+neiden, weil ihr sie durchwandert habt. Wiederum (πάλιν) werdet
+ihr nach oben gehen.
+¶Wenn ihr zu dem siebenten Aeon (αἰών) gelangt,
+so treten χωζωαζαχω ιαζω vor euch. Besiegelt (σφρα-
+{20} γίζειν) euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: χωζωφραζαζ, saget ihn nur
+{ms 131} einmal, ergreifet diese Zahl (ψῆφος): | 7889 mit euren
+Händen. Wenn ihr euch mit diesem Siegel (σφραγίς)
+besiegelt (σφραγίζειν) und seinen Namen nur einmal
+{25} ausgesprochen habt, so saget diese Apologien (ἀπολογίαι): ›Weichet
+zurück (ἀναχωρεῖν) χωζωαζαχω ιαζω, denn wir rufen (ἐπικαλεῖσθαι)
+ζωηζω ζαχωζω ζηαζω an.‹ Wiederum (πάλιν) werden die Archonten
+(ἄρχοντες) des siebenten Aeons (αἰών) sich zurückziehen, und ihr werdet
+nach oben gehen.
+{30} ¶Wenn ihr aber (δέ) zu dem achten Aeon (αἰών) ge-
+langt, so treten jene Archonten (ἄρχοντες), d. h. ιαω
+ασαχω (sic!) αωειω vor euch. Besiegelt (σφραγίζειν)
+euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name ζωξαωζ, saget ihn nur einmal,
+{35} ergreifet diese Zahl (ψῆφος): 8054 mit euren Händen.
+Wenn ihr euch mit diesem Siegel (σφραγίς) besiegelt (σφραγίζειν) und
+seinen Namen nur einmal ausgesprochen habt, so saget diese Apologien
+(ἀπολογίαι): ›Weichet zurück (ἀναχωρεῖν) ιαως ναχοι αωειω, denn wir
+rufen (ἐπικαλεῖσθαι) ζααζωζ ζηιω ζηαωωωζωαζ an.‹ Wiederum (πάλιν)
+{40} werden die Archonten (ἄρχοντες) des achten Aeons (αἰών) sich zurück-
+ziehen, und ihr werdet nach oben gehen.
+@fig 200 1120 468 1408 | seal: eight-armed star of thin lines through a centre, arms ending in arrowheads and small hooks
+@fig 190 1750 412 1985 | seal: eight-armed star of thin lines through a centre, arms ending in small forks and ticks
+
+@page 325
+¶Wenn ihr zu dem neunten Aeon (αἰών) gelangt,
+so treten βωζηωθ ωζαι ηξαναθα, die Archonten
+(ἄρχοντες) des neunten Aeons (αἰών) vor euch. Be-
+siegelt (σφραγίζειν) euch mit diesem Siegel (σφραγίς):
+{5} ¶Dies ist sein Name: ζωφρακας, saget ihn nur
+einmal, leget diese Zahl (ψῆφος): 2889 in eure Hände.
+{ms 132} Wenn ihr euch aber (δέ) | mit diesem Siegel (σφραγίς) besiegelt (σφρα-
+γίζειν) und seinen Namen nur einmal ausgesprochen habt, so saget
+diese Apologien (ἀπολογίαι): ›Weichet zurück (ἀναχωρεῖν) βωζηωθ
+{10} ωζαι ηξαναθα, denn wir rufen (ἐπικαλεῖσθαι) ζωη ζωζα ηηζηζωζ
+χωζωηζ an.‹ Wiederum (πάλιν) werden die Archonten (ἄρχοντες) des
+neunten Aeons (αἰών) sich zurückziehen, und ihr werdet nach oben gehen.
+¶Wenn ihr aber (δέ) zu dem zehnten Aeon (αἰών)
+gelangt, so treten ωβαθωι οωσαωθ θωιαζ, die Archonten
+{15} (ἄρχοντες) jenes Aeons (αἰών) vor euch. Besiegelt
+(σφραγίζειν) euch mit diesem Siegel (σφραγίς), d. h.:
+¶Dies ist sein Name: θωζαωζ, saget ihn nur einmal, leget diese
+Zahl (ψῆφος): 4559 in eure Hände. Wenn ihr euch mit diesem Siegel
+(σφραγίς) besiegelt (σφραγίζειν) und seinen Namen nur einmal ausge-
+{20} sprochen und euch nur einmal besiegelt (σφραγίζειν) habt, so saget
+diese Apologien (ἀπολογίαι): ›Weichet zurück (ἀναχωρεῖν) ωεβθωι
+ιωσαωθ (sic!) θωιαζ, denn wir rufen (ἐπικαλεῖσθαι) ζηωζαζι ωωωζωαζ
+χωζωαζ an.‹ Wiederum (πάλιν) werden die Archonten (ἄρχοντες) des
+zehnten Aeons (αἰών) sich zurückziehen, und ihr werdet nach oben gehen.
+{25} ¶Wenn ihr zu dem elften Aeon (αἰών) gelangt,
+so treten αγεωνε ζωτεωζ ζησεων, die Archonten
+(ἄρχοντες) jenes Aeons (αἰών) vor euch. Besiegelt
+(σφραγίζειν) euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: ζωξαζη, saget ihn nur einmal, ergreifet diese
+{30} Zahl (ψῆφος): 5558 mit euren Händen. Wenn ihr euch aber (δέ) mit
+diesem Siegel (σφραγίς) besiegelt (σφραγίζειν) und seinen Namen nur
+einmal ausgesprochen habt, so saget diese Apologien (ἀπολογίαι):
+{ms 33} ›Weichet zurück (ἀναχωρεῖν) γενηζω αυτοζωχ πιατενζαχω (sic!), denn |
+wir rufen (ἐπικαλεῖσθαι) ηωαζαη ζαηζωζ χωζαμαω an.‹ Wiederum
+{35} (πάλιν) werden die Archonten (ἄρχοντες) des elften Aeons (αἰών) sich
+zurückziehen, und ihr werdet nach oben gehen.
+¶Wenn ihr aber (δέ) zu dem zwölften Aeon (αἰών) gelangt, so be-
+findet sich an jenem Orte (τόπος) der unsichtbare (ἀόρατος) Gott und
+die Barbelos und der ungezeugte (ἀγέννητος) Gott. Und der unsicht-
+{40} bare (ἀόρατος) Gott befindet sich an einem Orte (τόπος) allein in dem
+zwölften Aeon (αἰών), und es sind Vorhänge (καταπετάσματα) vor ihn
+@fig 1158 259 1472 510 | seal: cross-like sign with long horizontal bar and three vertical strokes ending in small diamonds, forks and arrowheads
+@fig 1195 835 1478 1027 | seal: cross-like sign with a horizontal bar ending in small circles and two vertical strokes with forked ends and circles
+@fig 1125 1438 1478 1630 | seal: cross-like sign with a long horizontal bar and three vertical strokes with forked tops and small circles or arrowheads at the bottom
+
+@page 326
+gezogen. Denn (γάρ) es befinden sich in jenem Aeon (αἰών) viele
+andere Götter, welche in dem Lichtschatz (-θησαυρός) ›Archonten‹
+(ἄρχοντες) genannt werden, d. h. die grossen Archonten (ἄρχοντες),
+die über alle Aeonen (αἰῶνες) herrschen (ἄρχειν), sie, welche dem un-
+{5} sichtbaren (ἀόρατος) Gott, der Barbelos und dem
+Ungezeugten (ἀγέννητος) dienen. Wiederum (πά-
+λιν) treten die Archonten (ἄρχοντες) jenes Aeons
+(αἰών) vor euch, deren Namen diese sind: χαρ-
+βυωθω αρζωζα ζαζαξαωθ. Besiegelt (σφραγί-
+{10} ζειν) euch mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: ζφρκα....α, saget ihn
+nur einmal, ergreifet diese Zahl (ψῆφος): 9885
+mit euren Händen. Wenn ihr euch aber
+(δέ) mit diesem Siegel (σφραγίς) besiegelt (σφραγίζειν) und seinen
+{15} Namen nur einmal ausgesprochen habt, so saget diese Apologien
+(ἀπολογίαι): ›Weichet zurück (ἀναχωρεῖν) ζαμηωαι εωνιζα βαρβωην,
+denn wir rufen (ἐπικαλεῖσθαι) ζηηζω ζαως χωζωαζ αχαζωη an‹. Wieder-
+um (πάλιν) werden die Archonten (ἄρχοντες) des zwölften Aeons (αἰών)
+des unsichtbaren (ἀόρατος) Gottes sich zurückziehen, weil ihr die zwölf
+{ms 134} | Apologien (ἀπολογίαι) der zwölf Aeonen (αἰῶνες) empfangen habt.
+Wiederum (πάλιν) werdet ihr nach oben gehen.
+¶Wenn ihr zu dem dreizehnten Aeon (αἰών) gelangt, so befindet
+sich dort der grosse unsichtbare (ἀόρατος) Gott und der grosse jung-
+fräuliche (παρθενικός) Geist (πνεῦμα) und die vierundzwanzig Emana-
+{25} tionen (προβολαί) des unsichtbaren (ἀόρατος) Gottes, die sich an jenem
+Orte (τόπος) befinden. Es treten aber (δέ) die vierundzwanzig Ema-
+nationen (προβολαί) des unsichtbaren (ἀόρατος) Gottes vor euch, um
+euch wegen der Mysterien (μυστήρια), die ihr empfangen habt, zu er-
+greifen. Dies sind die unvergänglichen (ἄφθαρτοι) Namen der vier-
+{30} undzwanzig Emanationen (προβολαί), welche vor euch treten: Die erste
+ist αυτογεθω, die zweite αυτοχωα, die dritte αγενηζω, die vierte αηαα,
+die fünfte ωσω, die sechste ιεω, die siebente ωια, die achte σαωεβω,
+die neunte ωαθω, die zehnte σασωθωεσ, die elfte αλθωζω, die zwölfte
+ιωαβωη, die dreizehnte θαισαβω, die vierzehnte ναωι, die fünfzehnte
+{35} ιαωσαε, die sechzehnte αισωρα, die siebzehnte ιααεωσ, die achtzehnte
+....αω, die neunzehnte εραβ, die zwanzigste βαραω, die einundzwanzigste
+αλαεβα, die zweiundzwanzigste χα..., die dreiundzwanzigste αριρα...,
+die vierundzwanzigste αλ...β... Dies sind die Namen der vierundzwanzig
+Emanationen (προβολαί) des unsichtbaren (ἀόρατος) Gottes, d. h. die,
+{40} welche ich soeben gesagt habe. Sie treten vor euch, um euch zu
+ergreifen, da sie euch wegen dieser Mysterien (μυστήρια), die ihr
+@fig 205 490 592 888 | seal: ten-armed star of thin lines through a centre, each arm ending in a small double circle
+
+@page 327
+empfangen habt, beneiden. Saget diese Apologien (ἀπολογίαι): ›Weichet
+zurück (ἀναχωρεῖν), ihr vierundzwanzig Emanationen
+(προβολαί) des unsichtbaren (ἀόρατος) Gottes‹ und
+sprechet den Namen der vierundzwanzig ⟨Emana-
+{5} tionen⟩ aus. Besiegelt (σφραγίζειν) euch mit diesem
+Siegel (σφραγίς):
+{ms 135} ¶| Dies ist sein Name: ζαξαφαρας, saget ihn nur einmal und leget
+diese Zahl (ψῆφος): 8855 in eure Hände. Wenn ihr euch mit diesem
+Siegel (σφραγίς) besiegelt (σφραγίζειν) und seinen Namen nur einmal
+{10} ausgesprochen habt, so saget diese Apologien (ἀπολογίαι): ›Wir rufen
+(ἐπικαλεῖσθαι) σαζαζα αιωωζαηζη ζωζωμαζα θρωζωεζ αχωζηω ζωη
+ζαη ωωω ωωω ωωω ωωω ηηη ηηη ηηη ηηη εεε ζαηζωαζ ζηωζωε
+ζηζη ζηωζ ζωιζη χωζωεζω ζηεζω an‹. Wenn ihr aber (δέ) diese
+Namen des Lichtschatzes (-θησαυρός) angerufen (ἐπικαλεῖσθαι) habt, so
+{15} saget: ›Weichet zurück (ἀναχωρεῖν), ihr vierundzwanzig Emanationen
+(προβολαί) des unsichtbaren (ἀόρατος) Gottes, deren Namen wir soeben
+von Anfang an ausgesprochen haben‹. In dem Augenblick aber (δέ),
+wo man die Namen des Lichtschatzes (-θησαυρός) und seine Apologie
+(ἀπολογία) ausgesprochen haben wird, werden sie sich zurückziehen, und
+{20} ihr werdet nach oben gehen.
+¶Wenn ihr aber (δέ) zu dem vierzehnten Aeon (αἰών) gelangt,
+so befindet sich daselbst der zweite grosse unsichtbare (ἀόρατος) Gott
+und der grosse Gott, der in dem vierzehnten Aeon (αἰών) ›der grosse
+gerechte (χρηστός) Gott‹ genannt wird, indem er eine Kraft (δύναμις)
+{25} von diesen drei Archonten (ἄρχοντες) des Lichtes ist, die sich inner-
+halb aller Aeonen (αἰῶνες) befinden, d. h. von den drei Göttern, die
+ausserhalb der Lichtschätze (-θησαυροί) sind. Denn (γάρ) es giebt eine
+Menge Kräfte (δυνάμεις) in jenem Aeon (αἰών), aber (ἀλλά) sie sind
+nicht so zahlreich wie diejenigen, die sich in den Aeonen (αἰῶνες), die
+{30} ausserhalb von ihnen sind, befinden. Es treten aber (δέ) jene Kräfte
+{ms 136} (δυνάμεις) vor euch, | indem sie euch ergreifen wollen, da sie euch
+wegen der Mysterien (μυστήρια), die ihr empfangen habt, beneiden, da-
+mit sie euch festhalten (κατέχειν), und ihr meine
+Mysterien (μυστήρια) in ihren Örtern (τόποι) vollzieht,
+{35} damit auch sie Kräfte (δυνάμεις) von den Kräften
+(δυνάμεις) des Lichtschatzes (-θησαυρός) empfangen.
+Ich aber (δέ) sage euch: Besiegelt (σφραγίζειν) euch
+mit diesem Siegel (σφραγίς):
+¶Dies ist sein Name: ζωεζωζηιαζαχ, saget ihn nur einmal und
+{40} leget diese Zahl (ψῆφος): 8869 in eure Hände. Wiederum (πάλιν)
+saget: ›Weichet zurück (ἀναχωρεῖν), alle ihr Kräfte (δυνάμεις) des
+@fig 1180 320 1468 510 | seal: rectangle containing a circle with a smaller circle and a cross inside, with marks in the four corners
+@fig 1190 1104 1473 1376 | seal: square divided by a cross and both diagonals into eight cells, a small circle at each lower corner
+
+@page 328
+zweiten unsichtbaren (ἀόρατος) Gottes, denn wir rufen (ἐπικαλεῖσθαι)
+ζωωζηαζ αχωηζω ζηηη ζωαζηζ an‹. Und die Kräfte (δυνάμεις) jenes
+Aeons (αἰών) werden sich zurückziehen, und ihr werdet nach oben gehen.
+¶Wenn ihr aber (δέ) zu diesem Orte dieser drei Archonten (ἄρχοντες),
+{5} die innerhalb aller dieser Unsichtbaren (ἀόρατοι) sind, d. h. zu den
+dreimalgewaltigen (τριδύναμοι) Göttern, die ausserhalb des Licht-
+schatzes (-θησαυρός) sind, d. h. zu den Archonten (ἄρχοντες) des
+Lichtes gelangt — es sind nämlich (γάρ) jene drei Archonten (ἄρχοντες)
+innerhalb aller dieser Aeonen (αἰῶνες), und sie, die ausserhalb von allen
+{10} Schätzen (θησαυροί) sich befinden, sind vorzüglicher als alle in allen
+Aeonen (αἰῶνες) befindlichen Götter — wenn ihr aber (δέ) zu jenem
+Orte (τόπος) gelangt, so werden sie an euch sehen, dass ihr diese Mysterien
+(μυστήρια) empfangen habt. Auch sie haben die Mysterien (μυστήρια)
+des Lichtschatzes (-θησαυρός) empfangen, weil sie, als die erste Kraft
+{15} (δύναμις) herauskam, die ersten waren, die in ihr geblieben sind, und
+als sie herabgekommen waren, wurde ihnen das Lichtreich verkündigt
+(κηρύσσειν). Auch sie (sc. die erste Kraft) gab ferner ihnen diese Mysterien
+(μυστήρια), die ich euch gegeben habe, aber (ἀλλά) nicht habe ich das
+Mysterium (μυστήριον) der Sündenvergebung gesehen. Deswegen sind
+{20} sie noch nicht in den Lichtschatz (-θησαυρός) aufgenommen, da sie
+noch nicht das Mysterium (μυστήριον) der Sündenvergebung empfangen
+{ms 137} haben. Deswegen nun sage ich | euch: Wenn ich im Begriff bin, alle
+Aeonen (αἰῶνες) einzusammeln, so werde ich diesen drei Archonten
+(ἄρχοντες) des Lichtes, welche die letzten von allen Aeonen (αἰῶνες)
+{25} sind, das Mysterium (μυστήριον) der Sündenvergebung geben, weil sie
+an das Mysterium (μυστήριον) des Lichtreiches geglaubt (πιστεύειν)
+haben.
+¶Wenn ihr aber (δέ) zu jenem Orte (τόπος) gelangt, so werden sie
+an euch sehen, dass ihr alle diese Mysterien (μυστήρια) bis auf das
+{30} Mysterium (μυστήριον) der Sündenvergebung empfangen habt. Sie
+werden euch in jenem Orte (τόπος) ergreifen, weil sie noch nicht das
+Mysterium (μυστήριον) der Sündenvergebung empfangen haben, damit
+ihr mit ihnen diese Mysterien (μυστήρια), die ihr empfangen habt, voll-
+zieht. Deswegen nun sage ich euch: Nicht könnt ihr in ihr Inneres
+{35} hineingehen, bis ihr zuvor das Mysterium (μυστήριον) der Sünden-
+vergebung empfangen habt. Fürchtet euch nun nicht, weil ich zu euch
+gesagt habe: Nicht könnt ihr in den Lichtschatz (-θησαυρός) hinein-
+gehen, bis dass ihr das Mysterium (μυστήριον) der Sündenvergebung
+empfangen habt, sondern (ἀλλά) sie werden euch in dem Orte (τόπος)
+{40} der drei Archonten (ἄρχοντες) des Lichtes festhalten (κατέχειν). Des-
+wegen nun sage ich euch, dass in jenen Örtern (τόποι) kein Züch-
+
+@page 329
+tigungsort (κολαστήριον) ist, weil die Angehörigen jenes Ortes (τόπος)
+Mysterien (μυστήρια) empfangen haben; und nicht (οὐδέ) können
+sie euch in jenen Ortern (τόποι) züchtigen (κολά-
+ζειν), sondern (ἀλλά) sie werden euch in jenen
+{5} Örtern (τόποι) ergreifen, bis ihr das Mysterium
+(μυστήριον) der Sündenvergebung empfanget. Be-
+siegelt (σφραγίζειν) euch mit diesem Siegel
+(σφραγίς):
+¶Dies ist sein Name: ζωωεζωηζαιω, saget ihn
+{10} nur einmal und ergreifet diese Zahl (ψῆφος): 4554 mit euren Händen.
+Wenn ihr aber (δέ) euch mit diesem Siegel (σφραγίς) besiegelt (σφραγί-
+ζειν) und seinen Namen nur einmal ausgesprochen habt, so saget diese
+{ms 138} Apologien (ἀπολογίαι): ›Wir rufen (ἐπικαλεῖσθαι) | euch ζωεζηαζεχωε-
+ζωη ωεζηαζ ειωζηαω ζαζηω ζαζηωζω an‹. Wenn ihr diese Namen
+{15} angerufen (ἐπικαλεῖσθαι) habt, so erkennen euch die παραλήμπ-
+τορες jener Örter (τόποι) und nehmen euch zu sich, weil ihr ⟨das
+Mysterium der Sündenvergebung empfangen habt⟩. . . . . . . . . . . . .
+# * * * * * * Schluss fehlt * * * * * *
+@rule
+@fig 1120 372 1435 710 | seal: square divided into radial sectors around a central circle with concentric rings, a small cross-mark (x) in each outer cell

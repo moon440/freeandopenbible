@@ -202,6 +202,82 @@ Checked:
     CHANGES, README, LICENSE and the Apocrypha correction table.
   * `release-text.zip` is the same without the photographs.
 
+## 9. The Bruce Codex (new): Lamplugh's *Gnôsis of the Light*, 1918
+
+* New page `gnostic/bruce-codex.html`: the untitled treatise of the Codex Brucianus in F. Lamplugh's
+  translation (London: Watkins, 1918). It has the title page, frontispiece, epigraph, introduction
+  (pp. 7–19), translation (pp. 21–62) and notes (pp. 63–89), with nothing left out.
+* Source: the archive.org scan `1918-lamplugh-the-gnosis-of-light-codex-brucianus` (University of
+  California copy, digitised by Google). The OCR was not trusted. Every page was read against the page
+  image and corrected by hand, and four badly read pages were retyped in full. The proofread text,
+  line for line as printed, is `sources/bruce-lamplugh-1918.txt`, with a page marker per printed page.
+* Corrections to the OCR, all checked against the scan, include:
+  * Greek letters restored: ΑΑΑ ΗΗΗ ΕΕΕ ΙΙΙ ΟΟΟ ΥΥΥ ΩΩΩ; ΑΩ; ΧΜΓ; ΕΙϹ ΘΕΟΣ.
+  * Accents restored: Plêrôma, Gnôsis, Sêtheus, Prôtogennêtôr, Barbêlô, Èlêlthêth, Ôroiaêl.
+  * ÏAÔ is printed with a diaeresis. A low-resolution reading of Ĭ was corrected after checking the
+    full-size scan.
+  * Æ/æ: "Æon" and "æon" are both used in the print, and each place follows the page.
+  * Italics restored (*Cp.*, *locus classicus*, *Ray of the Divine Darkness*), and verse numbers set
+    raised (John 17<sup>16</sup>, Ps. 104<sup>1, 2</sup>).
+* Kept as printed, not corrected: "Irenacus" (p. 13), "was, good" (p. 45), "darkness] of" (p. 54), and
+  the mixed lunate Ϲ in ΕΙϹ ΘΕΟΣ (p. 86). A reader's pencilled χ marks in the margins of the scanned
+  copy are not part of the book and are left out.
+* Layout only, no word changed:
+  * Lines are joined into paragraphs. An end-of-line hyphen is dropped when it only breaks a word
+    (investi-gations), and kept when the word is a compound found elsewhere in the book, or is a name
+    (Alone-begotten, Beyond-the-Deeps, That-which-really-is, super-lucent, pre-existent).
+  * Straight quotes from the OCR become the curly quotes of the print, and the space 1918 printers put
+    before ; : ? ! and inside quotation marks is closed up.
+  * Running heads, page numbers, the printer's imprint and the scanner's stamps are left out. The
+    printed page numbers are shown in brackets instead.
+  * The frontispiece is the scanned drawing, cropped to the figure; its caption is set as text.
+
+## 10. The Books of Jeu (new): Mead's summary, 1906
+
+* New page `gnostic/books-of-jeu.html`: G. R. S. Mead's "Summary of the Fragments of the Book of the
+  Great Logos according to the Mystery" from *Fragments of a Faith Forgotten*, 2nd ed. (London, 1906),
+  pp. 518–546, in full. It ends on p. 546; the next section, "Selections from the Untitled Apocalypse",
+  begins on p. 547 and is not part of it (the full Untitled Apocalypse is on the Bruce Codex page).
+* Source: the archive.org scan `fragmentsoffaith00meaduoft` (University of Toronto copy). Every page was
+  read against the page image and corrected by hand. The proofread text, line for line as printed, with
+  a page marker per printed page and each marginal note at the line it stands beside, is
+  `sources/jeu-mead-1906.txt`.
+* Corrections to the OCR, all checked against the scan, include:
+  * Macrons restored as printed: Plērōma, Barbēlō, Sabaōth, Iabraōth, Iaō, Ōmega.
+  * Æ and æ restored (Æon, Chaldæan, æther), and Greek words restored in italics (ἀγνοία, γνῶσις,
+    χαρακτήρ and others).
+  * The 45 marginal notes are separated from the text they were mixed into, and their wording checked.
+* Kept as printed, not corrected: the closing quotation mark after "unrighteousness and ignorance."
+  (p. 520), which has no opening mark, and the repeated "the the fifty-sixth" (p. 540).
+* Layout only, no word changed: lines are joined into paragraphs, using the same rules for end-of-line
+  hyphens as the Bruce Codex. Compounds that Mead hyphenates elsewhere are kept (store-houses,
+  praise-givings, incense-offering, light-image). The space printed before ; : ? ! and inside quotation marks is
+  closed up. Running heads, page numbers and the signature mark are left out. The marginal notes are set
+  in small type in square brackets where they stand.
+
+## 11. The Books of Jeu (new): Schmidt's German translation, 1905
+
+* New page `gnostic/books-of-jeu-schmidt.html`: "Die beiden Bücher des Jeû" from Carl Schmidt,
+  *Koptisch-gnostische Schriften*, Bd. 1 (Leipzig: Hinrichs, 1905), pp. 257–329, complete. It ends on
+  p. 329 with Schmidt's "Schluss fehlt" (the end is lost in the manuscript). Linked from the Mead page.
+* Source: the archive.org scan `koptischgnostisc01schmuoft` (University of Toronto copy). The OCR garbles
+  every Greek word, so each page was typed from the page image. The text, line for line as printed, is
+  `sources/jeu-schmidt-1905.txt`.
+* The page is set line for line, not joined into paragraphs, because the notes under each page cite lines
+  by the numbers in the margin. Both margin numbers are kept: the manuscript pages (bold) and the line
+  count. Both blocks of notes under each page are kept: the Bible references and the readings.
+* The 96 seal diagrams and drawn signs are cropped from the page scans (`sources/jeu-schmidt-fig/`) and
+  shown where they stand, so the words and letters inside them are exactly as printed and are not retyped.
+  Each printed page marker also gives the address of the page's scan.
+* Typography: Greek in polytonic Unicode (Schmidt's curly ϑ is given as θ), small capitals shown as
+  capitals, and letter-spacing kept. German quotation marks » « and the spelling of 1905 (giebt, Örter,
+  "Ortern" without the umlaut where so printed) are left as printed.
+* Kept as printed: "(θησαυρό )" on p. 292, the manuscript number printed "33" for 133 on p. 325, and
+  readings Schmidt marks "(?)". Letters broken in the print are read from what remains (p. 308 βαπτίσματα).
+* Uncertain readings: the long strings of mystery names (ζωζηζω…) carry small raised letters whose exact
+  place over the line is hard to see in the scan. They are typed as closely as the scan allows; the scan
+  address on each page is given so they can be checked.
+
 ## How it was verified
 
 Independent scripts (not sharing code with `build.js`) compare each page with its source:
@@ -212,6 +288,8 @@ Independent scripts (not sharing code with `build.js`) compare each page with it
 * Aligned corpus: word by word.
 * Hermetica and Pearl: letter by letter.
 * Greek papyri: letter by letter against the edition XML.
+* Bruce Codex and Books of Jeu: letter by letter against the proofread line-for-line sources, with
+  footnotes, marginal notes and apparatus checked as separate streams.
 * Photographs: magic bytes, catalogue codex, captions.
 * Whole site: internal links (83,440 links, none broken) and a scan for leaked markup.
 
