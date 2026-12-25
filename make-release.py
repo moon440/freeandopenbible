@@ -8,9 +8,9 @@ import sys, os, json, zipfile, hashlib, subprocess, datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE, DIST = os.path.join(ROOT, "site"), os.path.join(ROOT, "dist")
 TAG = sys.argv[1]
-SOURCE = ["build.js", "make-release.py", "CHANGES.md", "LICENSE", "apocrypha-1769-corrections.json"]
+SOURCE = ["build.js", "print-corrections.js", "make-release.py", "CHANGES.md", "LICENSE", "apocrypha-1769-corrections.json"]
 PHOTOS = os.path.join("nag-hammadi", "coptic", "images")
-STAMP = (2026, 12, 15, 0, 0, 0)    # fixed timestamps: the same site gives the same zip
+STAMP = (2026, 12, 25, 0, 0, 0)    # fixed timestamps: the same site gives the same zip
 
 def committed(name):   # README as committed (never a local, unsaved edit)
     return subprocess.run(["git", "show", "HEAD:" + name], cwd=ROOT, capture_output=True, check=True).stdout
