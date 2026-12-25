@@ -1,12 +1,12 @@
 {
- "tag": "v1.1.0",
- "date": "15 December 2026",
+ "tag": "v1.2.0",
+ "date": "25 December 2026",
  "full": {
   "name": "freeandopenbible-full.zip",
-  "bytes": 202191665
+  "bytes": 204732299
  },
  "text": {
   "name": "release-text.zip",
-  "bytes": 5633379
+  "bytes": 8157569
  }
 }
