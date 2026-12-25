@@ -1,3 +1,59 @@
+# Changes: audit of 25 December 2026
+
+A second sweep of the whole site. The audit of 15 December proved that each page equals its source file. This
+one also asked whether the source files themselves are right, by comparing them with the printed books and
+with a second copy where one exists.
+
+* **Pistis Sophia: four chapters were in the wrong order.** gnosis.org holds chapters 114/115 and 127/128 under
+  each other's file names, so the site read 113, 115, 114, 116 and 126, 128, 127, 129. The printed page numbers and
+  Mead's own table of contents give the right order. The build now stops if a chapter is out of sequence.
+* **Hermetica I to XIII: replaced.** They came from a web edition with dropped words (*all*, *unmixed*, *one of*),
+  changed words (*Beginning* for *Becoming*, *filled* for *tilled*), typing errors (*toafys*, *laughted*, *cound*, *bacause*) and American
+  spelling. They now come from the page-by-page transcription of Mead's 1906 book, with his notes and page
+  numbers, like the later tractates. Compared with two scans of the book (archive.org `thricegreatesthe02hermuoft` and
+  `MeadGRSThriceGreatestHermesVolII1906`): no word where both scans agree against the text, apart from scanning errors.
+* **Hermetica: two missing pieces added.** XVIII, *The Encomium of Kings*, and Mead's page for (II.) *The General Sermon*,
+  of which only the title survives.
+* **Nag Hammadi: 41 translator's notes restored** in III,2 / IV,2 (16), VII,1 (10), VII,3 (2) and XI,3 (13). The other
+  pages always had their notes; here the notes and their numbers had been left out.
+* **842 broken links fixed** (368 in the Hermetica, 474 in the Pistis Sophia, among them its whole table of contents).
+  They were written `HREF` in capitals, and the link check of 15 December only looked for `href`.
+* **Slips of the web transcriptions: 110 readings corrected to the printed books.** Each was read on the page images of the
+  book, not only in machine-read text. They are listed one by one in `print-corrections.js`; the build stops if one no longer fits.
+  * *Pistis Sophia*, Mead 1921 (39). In the text: ch. 6 *Fulness,.*; 7 *hi soul* (his), *ruler* (rulers); 41 *eon* (æon);
+    46 *therefore fore*; 55 *emanation* (emanations); 57 *thoroughly* (throughly); 63 *Light., and*; 77 *moons* (æons);
+    82 and 95 *Booth* (sooth); 102 *al!* (all), *care* (cares); 104 *be-ginning*; 111 *ceaseth* (casteth); 117 *sine* (sins);
+    122 *cloth* (doth); 140 *Ethiopian* (Æthiopian); 144 *coons* (æons), *Ameute* (Amente); 147 *peons* (æons). The rest are in
+    the margin notes, the contents, the introduction and the German titles of the bibliography.
+  * *Hymn of the Pearl*, Wright 1871 (47). One sentence was missing: *Up and arise from thy sleep, and listen to the words of
+    our letter!* Among the others: *lumber* (slumber), *gain* (again), *treasures* (treasurers), *in his abode* (around his
+    abode), *asserted itself* (asserted its nature), American spellings.
+  * *Hymn of the Pearl*, Mead 1908 (21). A word was missing in line 77 (*I saw it all in all of me*). The web copy had put
+    other place names for Mead's *Gīlān*, *Ganzāk*, *Kūshān* and *Sarbūg*, and had broken letters (*Maish~ n*, *B~ bel-land*).
+  * *Fragments of a Faith Forgotten* (3): *path regard* (hath), *front the realms* (from), *Resell* (Resch).
+  * Misprints of the books themselves stay (*thoughout*, *Irenacus*). Two exceptions: the *Pistis Sophia* pages keep the
+    transcriber's correction of four doubled or misspelt words (*For for*, *the the* twice, *doctines*), and Mead's date
+    *154-122* for Bardaisan is given as 154-222.
+* **Pistis Sophia: thirteen marginal notes** ran into the words beside them (*there shouldHow the Vesture*); they are now set
+  apart.
+* **"[paragraph continues]" removed** from the Mead pages. The web transcribers added it at page breaks; it is not in
+  the books. Sentences cut in two by a page break are joined again, with the page number inside the line.
+* **King James Bible: psalm titles** are upright, so the words the translators supplied (*A Psalm*) show in italics
+  as they do everywhere else. No letter changed.
+* **Apocryphon of John (II,1, III,1, IV,1):** the pages linked to photograph galleries that were empty. They now say
+  that those photographs are not on the site.
+* Smaller: a stray `<r/>` in II,7; `&mdash;` shown as code in four page titles; the Coptic postscript listed after Book 4
+  instead of before Book 1; `download.html` added to the sitemap; the README described old sources and linked to the
+  old release.
+
+Checked, and nothing to change:
+* King James Bible: 31,102 verses, every letter and italic equal to `TEXT-PCE.txt`, to the publisher's database file and to
+  the publisher's typeset edition (`KJB-PCE-RTF.rtf`). The typeset edition also prints hyphens in 758 places (*Beth-el*),
+  the letter æ in names such as *Judæa*, and square brackets round *but* in 1 John 2:23, which the plain text file writes as
+  *Bethel*, *Judaea* and *(but)*. The site follows the plain text file.
+* Apocrypha 5,720 verses; Nag Hammadi 11,539 lines and notes; Books of Jeu; Coptic Pistis Sophia: equal to their source files.
+* Bruce Codex: equal to its source, and word for word the same as the Project Gutenberg edition (no. 30799).
+
 # Changes: audit of 15 December 2026
 
 This release follows a full letter-for-letter audit of every text on the site. The goal is unchanged:
